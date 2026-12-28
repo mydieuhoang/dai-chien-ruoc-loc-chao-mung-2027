@@ -84,43 +84,40 @@ body.host .sound{display:block}
 @media (max-width:600px){.rgrid{grid-template-columns:1fr}}
 
 /* Lobby */
-.lob{width:100%;height:100%;display:flex;flex-direction:column;gap:12px;padding:16px clamp(16px,3vw,42px) 16px}
+.lob{width:100%;height:100%;display:flex;flex-direction:column;gap:10px;padding:14px clamp(16px,3vw,42px) 14px}
 .lob-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;flex:none;padding-right:58px}
-.lob-body{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:28px}
-.lob-left{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;background:rgba(40,13,19,.92);border:1.5px solid rgba(246,196,69,.4);border-radius:26px;padding:16px 24px;flex:none;box-shadow:0 20px 56px rgba(0,0,0,.5)}
-.scan{font-weight:900;font-size:clamp(17px,1.8vw,22px);color:var(--gold);letter-spacing:.05em}
-#qr{background:#fff;border-radius:22px;padding:18px;width:min(54vh,460px);height:min(54vh,460px);display:flex;align-items:center;justify-content:center;color:#333;font-size:13.5px;text-align:center;line-height:1.45;box-shadow:0 0 0 6px rgba(246,196,69,.36),0 18px 46px rgba(0,0,0,.55);cursor:pointer;transition:width .25s,height .25s,transform .2s}
-.lob.qr-hero #qr{width:min(58vh,540px);height:min(58vh,540px)}
-#qr:hover{transform:scale(1.01)}
+.lob-body{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;overflow-y:auto;padding:2px 0}
+.lob-left{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;background:rgba(40,13,19,.92);border:1.5px solid rgba(246,196,69,.42);border-radius:24px;padding:14px 22px;flex:none;box-shadow:0 20px 56px rgba(0,0,0,.5)}
+.scan{font-weight:900;font-size:clamp(16px,1.7vw,21px);color:var(--gold);letter-spacing:.05em}
+#qr{background:#fff;border-radius:20px;padding:16px;width:min(46vh,460px);height:min(46vh,460px);display:flex;align-items:center;justify-content:center;color:#333;font-size:13.5px;text-align:center;line-height:1.45;box-shadow:0 0 0 6px rgba(246,196,69,.36),0 18px 46px rgba(0,0,0,.55);flex:none}
 #qr img,#qr canvas{width:100%!important;height:100%!important;display:block;image-rendering:pixelated}
 .lob-meta{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
 .roomcode{font-size:13px;color:var(--muted);display:flex;align-items:baseline;gap:8px}
-.roomcode b{font-size:clamp(28px,3.2vw,42px);letter-spacing:.18em;color:#fff;font-weight:900;line-height:1}
+.roomcode b{font-size:clamp(26px,3vw,38px);letter-spacing:.18em;color:#fff;font-weight:900;line-height:1}
 .lob-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.lob-right{flex:1;min-width:280px;height:100%;max-height:68vh;display:flex;flex-direction:column;min-height:0}
-.lob.qr-hero .lob-right{display:none}
+.lob-right{width:min(94vw,1120px);flex:1;min-height:92px;display:flex;flex-direction:column}
 .count{display:flex;align-items:baseline;gap:10px}
-.count b{font-size:clamp(42px,5.2vw,68px);font-weight:900;color:var(--gold);line-height:1}
+.count b{font-size:clamp(40px,5vw,64px);font-weight:900;color:var(--gold);line-height:1}
 .count b.bump{animation:bump .45s cubic-bezier(.2,.8,.2,1.6)}
 @keyframes bump{40%{transform:scale(1.3)}}
 .count span{font-size:17px;font-weight:700;color:#f3dfd9}
-.wall{flex:1;min-height:0;overflow-y:auto;display:flex;flex-wrap:wrap;align-content:flex-start;gap:10px;background:rgba(34,10,16,.62);border:1px solid var(--line);border-radius:20px;padding:14px}
-.ptile{display:flex;flex-direction:column;align-items:center;gap:4px;width:82px;animation:popin .4s cubic-bezier(.2,.8,.2,1.5) both}
-.ptile i{font-style:normal;font-size:34px;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#fff8e7,#ffe1a3);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,.45);border:2px solid var(--gold)}
+.wall{flex:1;min-height:86px;overflow-y:auto;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:10px;background:rgba(34,10,16,.62);border:1px solid var(--line);border-radius:20px;padding:12px 16px}
+.ptile{display:flex;flex-direction:column;align-items:center;gap:4px;width:80px;animation:popin .4s cubic-bezier(.2,.8,.2,1.5) both}
+.ptile i{font-style:normal;font-size:32px;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#fff8e7,#ffe1a3);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,.45);border:2px solid var(--gold)}
 .ptile.bot i{background:linear-gradient(135deg,#e5f2ff,#c7ddff);border-color:#7cc4ff}
-.ptile span{font-weight:700;font-size:12.5px;max-width:82px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ptile span{font-weight:700;font-size:12.5px;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @keyframes popin{from{transform:scale(.35);opacity:0}to{transform:none;opacity:1}}
 .hostbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;flex:none}
 @media (max-width:920px){
   #hLobby{overflow-y:auto}
-  .lob{height:auto;min-height:100%;padding:14px 12px 26px;gap:14px}
+  .lob{height:auto;min-height:100%;padding:14px 12px 26px;gap:12px}
   .lob-top{padding-right:48px}
-  .lob-body{flex-direction:column;align-items:stretch;gap:14px}
-  .lob-left{padding:14px 12px;gap:10px}
-  #qr,.lob.qr-hero #qr{width:min(74vw,300px);height:min(74vw,300px);padding:12px}
+  .lob-body{overflow-y:visible;gap:12px}
+  .lob-left{padding:14px 12px;gap:8px;width:100%;max-width:360px}
+  #qr{width:min(72vw,290px);height:min(72vw,290px);padding:12px}
   .roomcode b{font-size:32px}
-  .lob-right{height:auto;max-height:none;min-width:0}
-  .wall{min-height:110px}
+  .lob-right{width:100%;min-height:96px}
+  .wall{min-height:96px}
   .hostbar{justify-content:center}
 }
 
@@ -151,7 +148,7 @@ body.host .sound{display:block}
 .rb-tag{display:inline-flex;gap:8px;align-items:center;background:rgba(246,196,69,.15);border:1px solid var(--gold);color:var(--gold2);padding:6px 18px;border-radius:999px;font-weight:800;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
 .rb-title{margin:0;font-size:clamp(30px,5.5vw,64px);font-weight:900;line-height:1.1}
 .rb-desc{margin:0;font-size:clamp(15px,1.9vw,21px);color:#f3dfd9;line-height:1.5;max-width:680px}
-.rb-tip{background:rgba(26,7,11,.8);border:1px dashed rgba(246,196,69,.45);border-radius:14px;padding:12px 18px;font-size:15px;color:var(--gold2);font-weight:600}
+.rb-tip{background:rgba(26,7,11,.84);border:1.5px dashed rgba(246,196,69,.5);border-radius:16px;padding:14px 22px;font-size:clamp(14.5px,1.65vw,17.5px);color:var(--gold2);font-weight:600;line-height:1.55;max-width:740px}
 
 /* Countdown */
 #count{align-items:center;justify-content:center;background:radial-gradient(circle at center,#52101a,#120407 72%)}
@@ -474,7 +471,7 @@ body.host .msg{font-size:16.5px}
 
 <!-- HOST LOBBY -->
 <section class="screen" id="hLobby">
-  <div class="lob qr-hero" id="lobWrap">
+  <div class="lob" id="lobWrap">
     <div class="lob-top">
       <div>
         <div class="kicker">PHÒNG CHỜ CHÀO 2027</div>
@@ -485,7 +482,7 @@ body.host .msg{font-size:16.5px}
     <div class="lob-body">
       <div class="lob-left">
         <div class="scan">📱 QUÉT MÃ QR ĐỂ VÀO CHƠI</div>
-        <div id="qr" title="Bấm để phóng to / thu gọn mã QR"></div>
+        <div id="qr"></div>
         <div class="lob-meta">
           <div class="roomcode">MÃ PHÒNG <b id="roomcode">----</b></div>
           <div class="lob-btns">
@@ -697,22 +694,22 @@ const ROUND_META = [
   {
     id: 1, code: 'R1', mult: 1.0, icon: '🎨',
     name: 'ĐẠI CHIẾN RƯỚC LỘC',
-    tip: '⚡ Mỗi câu 1 kiểu chơi hoàn toàn khác nhau — nhanh tay & tinh mắt ăn điểm khủng!'
+    tip: '⚡ Cách chơi: Mỗi câu 1 kiểu chơi khác nhau — GÕ đáp án (có hoặc không dấu), CHẠM xếp mảnh từ, hoặc KÉO THẢ ghép tranh / xếp đá ngay trên điện thoại. Hoàn thành càng sớm điểm càng cao!'
   },
   {
     id: 2, code: 'R2', mult: 1.2, icon: '👁️',
     name: 'MẮT THẦN CHÀO 2027',
-    tip: '⌨️ Mỗi câu 30 giây — tự GÕ CON SỐ chính xác (lệch ±1 nhận 35% điểm an ủi) · Hệ số x1.2!'
+    tip: '👁️ Cách chơi: Mỗi câu có 30 giây — Đọc kỹ đề (cẩn thận bẫy hỏi NGƯỢC "KHÔNG PHẢI"), đếm thật chuẩn giữa đèn nhấp nháy rồi TỰ GÕ CON SỐ và bấm ✓ CHỐT (lệch ±1 nhận 35% điểm an ủi) · Hệ số x1.2!'
   },
   {
     id: 3, code: 'R3', mult: 1.5, icon: '🔥',
     name: 'BẮT TREND & BẮT MẠCH 2026',
-    tip: '🚀 Hệ số x1.5 · Trả lời càng nhanh điểm càng cao!'
+    tip: '🔥 Cách chơi: Chạm nhanh chọn 1 trong 4 đáp án A/B/C/D; riêng câu Nối Cặp thì chạm 1 ô bên Trái rồi chạm nghĩa tương ứng bên Phải đủ 4 cặp và bấm ✓ CHỐT · Hệ số x1.5!'
   },
   {
     id: 4, code: 'R4', mult: 1.5, icon: '🧩',
     name: 'XẾP THỨ TỰ THẦN TỐC',
-    tip: '🎯 Chạm lần lượt từng thẻ rồi bấm Chốt · Đúng trọn 4/4 ăn full x1.5, đúng 2/4 nhận 35% điểm an ủi!'
+    tip: '🎯 Cách chơi: Chạm lần lượt 4 thẻ theo đúng thứ tự đề yêu cầu từ 1 → 4 rồi bấm ✓ CHỐT (chạm lại thẻ để bỏ chọn). Đúng trọn 4/4 ăn full x1.5, đúng từ 2/4 nhận 35% điểm an ủi!'
   }
 ];
 
@@ -2545,7 +2542,6 @@ function hostInit(){
 
   $('hOpenPlayer').style.display = isTest ? '' : 'none';
   $('hBots').style.display = isTest ? '' : 'none';
-  $('qr').onclick = () => { if (H.order.length) $('lobWrap').classList.toggle('qr-hero'); };
 
   $('hCopyLink').onclick = () => {
     const done = () => {
@@ -2571,13 +2567,12 @@ function renderLobby(){
   if (c.textContent !== String(H.order.length)){
     c.textContent = H.order.length; c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump');
   }
-  if ($('lobWrap')) $('lobWrap').classList.toggle('qr-hero', H.order.length === 0);
   $('bubbles').innerHTML = H.order.length
     ? H.order.map(id => {
         const p = H.players[id];
         return '<div class="ptile' + (p.bot ? ' bot' : '') + '"><i>' + p.av + '</i><span>' + esc(p.name) + '</span></div>';
       }).join('')
-    : '';
+    : '<div class="muted" style="margin:auto;font-size:15px">⏳ Đang chờ người chơi quét mã QR ở trên để vào phòng...</div>';
   $('hStart').disabled = !H.order.length;
 }
 
