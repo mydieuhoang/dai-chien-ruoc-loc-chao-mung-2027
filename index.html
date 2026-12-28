@@ -460,11 +460,11 @@ body.host .msg{font-size:16.5px}
     <div class="kicker">HƯỚNG DẪN NHANH</div>
     <h1 class="title">THỂ LỆ <span>4 CHẶNG ĐẠI CHIẾN</span></h1>
     <div class="rgrid">
-      <div class="rcard"><i>📱</i><div><b>Quét QR là chiến</b>Quét mã QR, nhập tên &amp; chọn avatar. Chơi đồng bộ thời gian thực trên điện thoại!</div></div>
-      <div class="rcard"><i>🎨</i><div><b>R1 · Liên Hoàn Thử Thách</b>7 mini-game sáng tạo: <em>Đuổi hình bắt chữ · Lái vần · Vẽ từng nét · Ghép hình 3×3 · Xếp đá 4 cục · Lật ô đoán nhân vật</em>!</div></div>
-      <div class="rcard"><i>👁️</i><div><b>R2 · Mắt Thần Chào 2027</b>6 ma trận <em>đèn nhấp nháy random</em> &amp; câu bẫy ngược <em>"KHÔNG PHẢI icon đó"</em>. Bỏ trắc nghiệm — <em>tự gõ con số</em>!</div></div>
-      <div class="rcard"><i>🔥</i><div><b>R3 · Bắt Trend &amp; Sự Kiện 2026</b>10 câu siêu "mặn" (<em>x1.5</em>): <em>Trend giới trẻ (HDPE, Lò vi sóng, Ủ tê...), Sự kiện 2026 &amp; Nối cặp Từ điển HR</em>!</div></div>
-      <div class="rcard"><i>🧩</i><div><b>R4 · Xếp Thứ Tự Thần Tốc</b>5 câu chung kết <em>sắp xếp 1 → 4 không gợi ý</em> (<em>x1.5</em>). Cực hack não &amp; dễ lật kèo Top 5!</div></div>
+      <div class="rcard"><i>📱</i><div><b>Quét QR là chiến</b>Quét mã QR, đặt tên &amp; chọn icon. Chơi đồng bộ thời gian thực trên điện thoại!</div></div>
+      <div class="rcard"><i>🎨</i><div><b>R1 · Đại Chiến Rước Lộc</b>7 thử thách · <em>Hệ số x1.0</em></div></div>
+      <div class="rcard"><i>👁️</i><div><b>R2 · Mắt Thần Chào 2027</b>6 câu (30s/câu) · <em>Hệ số x1.2</em></div></div>
+      <div class="rcard"><i>🔥</i><div><b>R3 · Bắt Trend &amp; Bắt Mạch 2026</b>10 câu · <em>Hệ số x1.5</em></div></div>
+      <div class="rcard"><i>🧩</i><div><b>R4 · Xếp Thứ Tự Thần Tốc</b>5 câu chung kết · <em>Hệ số x1.5</em></div></div>
       <div class="rcard"><i>🏆</i><div><b>Top 5 nhận thưởng</b>Bằng điểm xét <em>tổng thời gian nhanh hơn</em>. 🥇 150k · 🥈 100k · 🥉 Ba, Tư, Năm 50k · <em>Hạng 6: 0đ 😝</em>.</div></div>
     </div>
     <button class="btn gold huge pulse" id="hOpen">▶ MỞ PHÒNG CHƠI</button>
@@ -696,25 +696,21 @@ const ROUND_META = [
   {
     id: 1, code: 'R1', mult: 1.0, icon: '🎨',
     name: 'ĐẠI CHIẾN RƯỚC LỘC',
-    desc: '7 thử thách sáng tạo liên hoàn: Đuổi hình bắt chữ · Lái vần · Vẽ từng nét 30s kiểu Olympia · Ghép tranh Van Gogh 3×3 · Xếp đá cân bằng 4 cục · Lật 16 ô đoán nhân vật!',
     tip: '⚡ Mỗi câu 1 kiểu chơi hoàn toàn khác nhau — nhanh tay & tinh mắt ăn điểm khủng!'
   },
   {
     id: 2, code: 'R2', mult: 1.2, icon: '👁️',
     name: 'MẮT THẦN CHÀO 2027',
-    desc: '6 ma trận siêu dày có đèn nhấp nháy sáng viền random + xen kẽ câu bẫy NGƯỢC ("KHÔNG PHẢI icon đó")!',
-    tip: '⌨️ Bỏ trắc nghiệm — tự GÕ CON SỐ chính xác (lệch ±1 nhận 35% điểm an ủi) · Hệ số x1.2!'
+    tip: '⌨️ Mỗi câu 30 giây — tự GÕ CON SỐ chính xác (lệch ±1 nhận 35% điểm an ủi) · Hệ số x1.2!'
   },
   {
     id: 3, code: 'R3', mult: 1.5, icon: '🔥',
     name: 'BẮT TREND & BẮT MẠCH 2026',
-    desc: '10 thử thách tổng kết 2026 cực "mặn": Trend giới trẻ (HDPE, Lò vi sóng, Ủ tê...), Sự kiện nổi bật 2026 & Nối cặp Từ điển HR!',
-    tip: '🚀 Hệ số x1.5 · Vừa bắt sóng mạng xã hội vừa nhớ sự kiện 2026!'
+    tip: '🚀 Hệ số x1.5 · Trả lời càng nhanh điểm càng cao!'
   },
   {
     id: 4, code: 'R4', mult: 1.5, icon: '🧩',
     name: 'XẾP THỨ TỰ THẦN TỐC',
-    desc: '5 câu chung kết sắp xếp 1 → 4 KHÔNG HỀ CÓ GỢI Ý SỐ HAY NĂM! Chỉ bản lĩnh thật sự mới giữ vững Top 5!',
     tip: '🎯 Chạm lần lượt từng thẻ rồi bấm Chốt · Đúng trọn 4/4 ăn full x1.5, đúng 2/4 nhận 35% điểm an ủi!'
   }
 ];
@@ -1177,9 +1173,38 @@ function connectMqtt(room, brokerIdx = 0){
   } catch (e) {}
 }
 
+function applyRoomShuffle(roomStr){
+  const seedBase = (parseInt(roomStr, 10) || 2027) * 1337 + 91;
+  const rng = mulberry32(seedBase);
+  const mcqs = QUESTIONS.filter(q => q.type === 'mcq' && Array.isArray(q.opts) && q.opts.length === 4);
+  const targets = mcqs.map((_, i) => i % 4);
+  for (let i = targets.length - 1; i > 0; i--){
+    const j = Math.floor(rng() * (i + 1));
+    [targets[i], targets[j]] = [targets[j], targets[i]];
+  }
+  mcqs.forEach((q, k) => {
+    if (!q._origOpts){ q._origOpts = [...q.opts]; q._origAns = q.ans; }
+    const rightText = q._origOpts[q._origAns];
+    const wrongs = q._origOpts.filter((_, i) => i !== q._origAns);
+    for (let i = wrongs.length - 1; i > 0; i--){
+      const j = Math.floor(rng() * (i + 1));
+      [wrongs[i], wrongs[j]] = [wrongs[j], wrongs[i]];
+    }
+    const targetSlot = targets[k];
+    const nextOpts = [];
+    let wi = 0;
+    for (let slot = 0; slot < 4; slot++){
+      nextOpts.push(slot === targetSlot ? rightText : wrongs[wi++]);
+    }
+    q.opts = nextOpts;
+    q.ans = targetSlot;
+  });
+}
+
 let fbListenedRoom = '';
 function listen(){
   if (!ROOM) return;
+  applyRoomShuffle(ROOM);
   if (FB && fbListenedRoom !== ROOM){
     fbListenedRoom = ROOM;
     if (IS_HOST){
