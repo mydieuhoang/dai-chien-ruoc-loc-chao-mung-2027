@@ -184,15 +184,25 @@ body.host .vis-card{width:min(48vh,400px)}
 .stile.used{opacity:.28;pointer-events:none}
 .stile.picked{background:linear-gradient(135deg,#f6c445,#d98a0b);color:#2b1200;border-color:#fff}
 
-/* R1: 3x3 Puzzle */
-.puz-wrap{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%;max-width:920px}
-.puz-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:4px;width:min(86vw,310px);aspect-ratio:1/1;background:#1a060a;padding:6px;border-radius:16px;border:2px solid var(--gold);box-shadow:0 12px 32px rgba(0,0,0,.5)}
-body.host .puz-grid{width:min(46vh,340px)}
-.puz-tile{position:relative;border:2px solid rgba(255,255,255,.18);border-radius:8px;overflow:hidden;padding:0;background:#260c12;transition:transform .14s,border-color .2s}
-.puz-tile.sel{border-color:#fff;box-shadow:0 0 0 3px var(--gold);transform:scale(.95);z-index:2}
-.puz-tile.ok{border-color:var(--green)}
-.puz-tile svg{width:100%;height:100%;display:block}
-.puz-ref{width:120px;text-align:center}
+/* R1: 3x3 Puzzle (Đưa mảnh từ khay dưới lên khung 3x3) */
+.puz-wrap{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%;max-width:920px}
+.puz-main{display:flex;flex-direction:column;align-items:center;gap:10px}
+.puz-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:4px;width:min(76vw,250px);aspect-ratio:1/1;background:#1a060a;padding:6px;border-radius:16px;border:2px solid var(--gold);box-shadow:0 12px 32px rgba(0,0,0,.5)}
+body.host .puz-grid{width:min(38vh,280px)}
+.puz-slot{position:relative;border:2px dashed rgba(246,196,69,.38);border-radius:8px;overflow:hidden;padding:0;background:rgba(44,14,22,.65);display:flex;align-items:center;justify-content:center;color:rgba(246,196,69,.35);font-size:18px;font-weight:900;transition:transform .14s,border-color .18s,box-shadow .18s;touch-action:none}
+.puz-slot.filled{border-style:solid;border-color:rgba(255,255,255,.25)}
+.puz-slot.ok{border-color:var(--green)}
+.puz-slot.sel,.puz-slot.over{border-style:solid;border-color:#fff;box-shadow:0 0 0 3px var(--gold),0 0 18px rgba(246,196,69,.55);transform:scale(1.03);z-index:2}
+.puz-slot svg,.puz-piece svg{width:100%;height:100%;display:block;pointer-events:none}
+.puz-tray-box{width:min(92vw,420px);background:rgba(36,11,18,.9);border:1.5px solid rgba(246,196,69,.36);border-radius:15px;padding:8px}
+.puz-tray-lbl{font-size:11px;font-weight:800;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;text-align:center;margin-bottom:6px}
+.puz-tray{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:58px;align-items:center}
+.puz-piece{width:56px;height:56px;border:2px solid rgba(246,196,69,.5);border-radius:9px;overflow:hidden;padding:0;background:#260c12;transition:transform .14s,border-color .18s,box-shadow .18s;touch-action:none;cursor:grab}
+body.host .puz-piece{width:64px;height:64px}
+.puz-piece.sel{border-color:#fff;box-shadow:0 0 0 3px var(--gold),0 6px 18px rgba(246,196,69,.5);transform:translateY(-4px) scale(1.08);z-index:3}
+.puz-ghost{position:fixed;width:68px;height:68px;border-radius:10px;border:2.5px solid #fff;box-shadow:0 12px 28px rgba(0,0,0,.7),0 0 16px rgba(246,196,69,.65);pointer-events:none;z-index:99;overflow:hidden;transform:translate(-50%,-50%) scale(1.1)}
+.puz-ghost svg{width:100%;height:100%;display:block}
+.puz-ref{width:112px;text-align:center}
 .puz-ref svg{width:100%;border-radius:10px;border:1.5px solid rgba(246,196,69,.4)}
 
 /* R1: Stone Stack Canvas 2D */
@@ -216,9 +226,10 @@ body.player .cm-grid.dense{gap:2px;padding:4px}
 .cm-grid.dense .cm-cell{border-radius:5px}
 .cm-cell .em{display:inline-block;line-height:1}
 .cm-cell svg{width:90%;height:90%;display:block}
-/* Disco Random Blink Distraction */
-.cm-cell.b-dark{opacity:.14!important;filter:brightness(.3)!important}
-.cm-cell.b-flash{background:linear-gradient(145deg,#992130,#5e0e18)!important;border-color:#ffe38f!important;box-shadow:0 0 12px rgba(246,196,69,.7)!important;transform:scale(1.06)}
+/* Border-only Glow Blink Distraction (NEVER hides or darkens icon!) */
+.cm-cell.b-g1{border-color:#ffe38f!important;border-width:2px;box-shadow:inset 0 0 8px rgba(255,227,143,.45),0 0 12px rgba(246,196,69,.8)!important}
+.cm-cell.b-g2{border-color:#38bdf8!important;border-width:2px;box-shadow:inset 0 0 8px rgba(56,189,248,.42),0 0 12px rgba(56,189,248,.75)!important}
+.cm-cell.b-g3{border-color:#ff5c8a!important;border-width:2px;box-shadow:inset 0 0 8px rgba(255,92,138,.45),0 0 12px rgba(255,92,138,.78)!important}
 .cm-grid.rev .cm-cell{opacity:.15!important;filter:grayscale(.85) brightness(.6)!important;transform:none!important;box-shadow:none!important}
 .cm-grid.rev .cm-cell.hit{opacity:1!important;filter:none!important;border-color:var(--gold2)!important;background:linear-gradient(145deg,#186843,#0e3d27)!important;box-shadow:0 0 0 2px var(--gold),0 0 16px rgba(40,199,127,.65)!important;z-index:3;animation:hitPop .4s cubic-bezier(.2,.8,.2,1.5) both}
 @keyframes hitPop{0%{transform:scale(.85)}60%{transform:scale(1.12)}100%{transform:scale(1.02)}}
@@ -701,11 +712,11 @@ const QUESTIONS = [
     exp: 'Chú mèo máy đến từ tương lai — Doraemon! Ai nhìn ra từ 3–4 nét đầu là siêu đẳng!'
   },
   {
-    round: 1, type: 'puzzle', time: 32, cat: '🧩 R1 · Xếp Hình 9 Mảnh Ghép Khó (3×3)',
-    q: 'Bức tranh Pháo Hoa 2027 bị cắt thành 9 mảnh xáo trộn! Chạm 2 mảnh bất kỳ để đổi chỗ ghép lại hoàn chỉnh!',
+    round: 1, type: 'puzzle', time: 36, cat: '🧩 R1 · Xếp Hình 9 Mảnh Ghép Khó (3×3)',
+    q: 'Bức tranh Pháo Hoa 2027 bị cắt thành 9 mảnh ở khay dưới! Kéo (hoặc chạm) từng mảnh từ dưới đưa lên ghép vào khung 3×3!',
     initOrder: [4, 0, 7, 2, 8, 1, 6, 3, 5],
     displayAns: 'Hoàn thiện 9/9 mảnh tranh 2027',
-    exp: 'Ghép chuẩn cả 9 mảnh trong 32 giây vừa đòi hỏi tốc độ vừa đòi hỏi tư duy hình ảnh!'
+    exp: 'Đưa từng mảnh từ dưới lên ghép chuẩn cả 9 ô trong 36 giây vừa cần nhanh tay vừa cần tư duy hình ảnh!'
   },
   {
     round: 1, type: 'stack', time: 28, cat: '🪨 R1 · Thử Thách Xếp Đá 4 Cục Hàng Dọc',
@@ -1459,46 +1470,170 @@ function renderQuestionStage(q, qIdx, interactive, onSubmit, onProgress){
     }
   }
 
-  // --- 3. PUZZLE 3x3 (9 mảnh ghép) ---
+  // --- 3. PUZZLE 3x3 (Đưa 9 mảnh từ khay dưới lên khung 3x3: hỗ trợ cả Kéo-Thả & Chạm-Đặt) ---
   else if (q.type === 'puzzle'){
-    const arr = [...q.initOrder];
-    let sel = -1, solved = false;
+    const board = Array(9).fill(-1); // board[slot] = origPieceId or -1
+    const tray = [...q.initOrder];   // unplaced piece IDs sitting at the bottom
+    let sel = null; // {from:'tray', piece} or {from:'board', slot}
+    let solved = false;
+    let ghost = null;
+
     $('stage').innerHTML = head +
       '<div class="puz-wrap">' +
-        '<div class="puz-grid" id="puzGrid"></div>' +
+        '<div class="puz-main">' +
+          '<div class="puz-grid" id="puzGrid"></div>' +
+          '<div class="puz-tray-box"><div class="puz-tray-lbl">⬆ KÉO HOẶC CHẠM MẢNH TỪ DƯỚI ĐƯA LÊN GHÉP VÀO KHUNG</div><div class="puz-tray" id="puzTray"></div></div>' +
+        '</div>' +
         '<div style="display:flex;flex-direction:column;gap:10px;align-items:center">' +
           '<div class="puz-ref"><div style="font-size:11.5px;color:var(--gold);font-weight:800;margin-bottom:4px">ẢNH MẪU</div>' + puzzleFullSVG() + '</div>' +
-          (IS_HOST ? '<div class="live-feed" id="liveFeed"><h4>⚡ Tiến độ trực tiếp</h4><div class="muted" style="font-size:13px">Đang chờ người chơi ghép...</div></div>' : '<div class="ans-hint" id="puzProg">Chạm 2 mảnh để đổi chỗ!</div>') +
+          (IS_HOST ? '<div class="live-feed" id="liveFeed"><h4>⚡ Tiến độ trực tiếp</h4><div class="muted" style="font-size:13px">Đang chờ người chơi ghép...</div></div>' : '<div class="ans-hint" id="puzProg">Kéo hoặc chạm mảnh dưới đưa lên khung!</div>') +
         '</div>' +
       '</div><div id="revViz"></div>';
 
-    const drawPuz = () => {
-      const okCount = arr.filter((v, i) => v === i).length;
-      if ($('puzProg')) $('puzProg').textContent = solved ? '🏆 HOÀN THÀNH 9/9 MẢNH!' : 'Đã đúng ' + okCount + '/9 mảnh · Chạm 2 mảnh để đổi chỗ';
-      $('puzGrid').innerHTML = arr.map((orig, pos) =>
-        '<button class="puz-tile' + (sel === pos ? ' sel' : '') + (orig === pos ? ' ok' : '') + '" data-pos="' + pos + '"' + (!interactive || solved ? ' disabled' : '') + '>' +
-          puzzlePieceSVG(orig) +
-        '</button>'
-      ).join('');
-      if (interactive && !solved){
-        document.querySelectorAll('#puzGrid .puz-tile').forEach(b => {
-          b.onclick = () => {
-            const p = +b.dataset.pos;
-            Snd.tap();
-            if (sel === -1){ sel = p; drawPuz(); return; }
-            if (sel === p){ sel = -1; drawPuz(); return; }
-            [arr[sel], arr[p]] = [arr[p], arr[sel]];
-            sel = -1;
-            const c = arr.filter((v, i) => v === i).length;
-            if (c === 9){
-              solved = true; Snd.ting(); drawPuz();
-              onProgress && onProgress('🏆 XONG 9/9!');
-              onSubmit(true);
-            } else {
-              drawPuz();
-              onProgress && onProgress('🧩 ' + c + '/9 mảnh');
+    const rmGhost = () => { if (ghost){ ghost.remove(); ghost = null; } document.querySelectorAll('.puz-slot.over').forEach(el => el.classList.remove('over')); };
+    stageCleanups.push(rmGhost);
+
+    const checkWin = () => {
+      const okCount = board.filter((v, i) => v === i).length;
+      if (okCount === 9){
+        solved = true; sel = null; Snd.ting(); drawPuz();
+        onProgress && onProgress('🏆 XONG 9/9!');
+        onSubmit(true);
+      } else {
+        drawPuz();
+        onProgress && onProgress('🧩 ' + okCount + '/9 mảnh');
+      }
+    };
+
+    const placeFromTray = (piece, slot) => {
+      const ti = tray.indexOf(piece);
+      if (ti === -1) return;
+      tray.splice(ti, 1);
+      if (board[slot] !== -1) tray.push(board[slot]);
+      board[slot] = piece;
+      sel = null;
+      Snd.tap();
+      checkWin();
+    };
+
+    const moveOnBoard = (fromSlot, toSlot) => {
+      if (fromSlot === toSlot){ sel = null; drawPuz(); return; }
+      [board[fromSlot], board[toSlot]] = [board[toSlot], board[fromSlot]];
+      sel = null;
+      Snd.tap();
+      checkWin();
+    };
+
+    const returnToTray = slot => {
+      if (board[slot] === -1) return;
+      tray.push(board[slot]);
+      board[slot] = -1;
+      sel = null;
+      Snd.tap();
+      checkWin();
+    };
+
+    const attachDrag = (el, piece, srcInfo, onTap) => {
+      el.onpointerdown = e => {
+        if (!interactive || solved) return;
+        e.preventDefault();
+        const sx = e.clientX, sy = e.clientY;
+        let dragging = false;
+
+        const onMove = ev => {
+          const dx = ev.clientX - sx, dy = ev.clientY - sy;
+          if (!dragging && Math.hypot(dx, dy) > 8){
+            dragging = true;
+            ghost = document.createElement('div');
+            ghost.className = 'puz-ghost';
+            ghost.innerHTML = puzzlePieceSVG(piece);
+            document.body.appendChild(ghost);
+          }
+          if (dragging && ghost){
+            ghost.style.left = ev.clientX + 'px';
+            ghost.style.top = ev.clientY + 'px';
+            document.querySelectorAll('.puz-slot.over').forEach(s => s.classList.remove('over'));
+            const hit = document.elementFromPoint(ev.clientX, ev.clientY);
+            const slotEl = hit && hit.closest && hit.closest('.puz-slot');
+            if (slotEl) slotEl.classList.add('over');
+          }
+        };
+
+        const onUp = ev => {
+          removeEventListener('pointermove', onMove);
+          removeEventListener('pointerup', onUp);
+          removeEventListener('pointercancel', onUp);
+          if (dragging){
+            const hit = document.elementFromPoint(ev.clientX, ev.clientY);
+            const slotEl = hit && hit.closest && hit.closest('.puz-slot');
+            rmGhost();
+            if (slotEl){
+              const toSlot = +slotEl.dataset.slot;
+              if (srcInfo.from === 'tray') placeFromTray(piece, toSlot);
+              else moveOnBoard(srcInfo.slot, toSlot);
+            } else if (srcInfo.from === 'board'){
+              returnToTray(srcInfo.slot);
             }
-          };
+          } else {
+            onTap();
+          }
+        };
+        addEventListener('pointermove', onMove);
+        addEventListener('pointerup', onUp);
+        addEventListener('pointercancel', onUp);
+      };
+    };
+
+    const drawPuz = () => {
+      const okCount = board.filter((v, i) => v === i).length;
+      if ($('puzProg')) $('puzProg').textContent = solved ? '🏆 HOÀN THÀNH 9/9 MẢNH!' : 'Đã đúng ' + okCount + '/9 · Kéo hoặc chạm mảnh dưới đưa lên!';
+
+      $('puzGrid').innerHTML = board.map((piece, slot) => {
+        const isSel = sel && sel.from === 'board' && sel.slot === slot;
+        const filled = piece !== -1;
+        return '<button class="puz-slot' + (filled ? ' filled' : '') + (piece === slot ? ' ok' : '') + (isSel ? ' sel' : '') + '" data-slot="' + slot + '"' + (!interactive || solved ? ' disabled' : '') + '>' +
+          (filled ? puzzlePieceSVG(piece) : (slot + 1)) +
+        '</button>';
+      }).join('');
+
+      $('puzTray').innerHTML = tray.length
+        ? tray.map(piece => {
+            const isSel = sel && sel.from === 'tray' && sel.piece === piece;
+            return '<button class="puz-piece' + (isSel ? ' sel' : '') + '" data-piece="' + piece + '"' + (!interactive || solved ? ' disabled' : '') + '>' +
+              puzzlePieceSVG(piece) +
+            '</button>';
+          }).join('')
+        : '<span class="muted" style="font-size:13px">' + (solved ? '🏆 Đã ghép hoàn chỉnh!' : 'Đã đặt hết mảnh lên khung · Chạm mảnh trên khung để đổi chỗ hoặc nhấc xuống!') + '</span>';
+
+      if (interactive && !solved){
+        document.querySelectorAll('#puzTray .puz-piece').forEach(b => {
+          const piece = +b.dataset.piece;
+          attachDrag(b, piece, {from: 'tray', piece}, () => {
+            Snd.tap();
+            sel = (sel && sel.from === 'tray' && sel.piece === piece) ? null : {from: 'tray', piece};
+            drawPuz();
+          });
+        });
+
+        document.querySelectorAll('#puzGrid .puz-slot').forEach(b => {
+          const slot = +b.dataset.slot;
+          const piece = board[slot];
+          if (piece !== -1){
+            attachDrag(b, piece, {from: 'board', slot}, () => {
+              if (sel && sel.from === 'tray') placeFromTray(sel.piece, slot);
+              else if (sel && sel.from === 'board'){
+                if (sel.slot === slot) returnToTray(slot);
+                else moveOnBoard(sel.slot, slot);
+              } else {
+                Snd.tap(); sel = {from: 'board', slot}; drawPuz();
+              }
+            });
+          } else {
+            b.onclick = () => {
+              if (sel && sel.from === 'tray') placeFromTray(sel.piece, slot);
+              else if (sel && sel.from === 'board') moveOnBoard(sel.slot, slot);
+            };
+          }
         });
       }
     };
@@ -1557,20 +1692,21 @@ function renderQuestionStage(q, qIdx, interactive, onSubmit, onProgress){
         '</div>' +
       '</div>';
 
-    // Random disco blinking cells to distract memory!
+    // Random border-only glow blink (keeps every icon 100% visible & countable!)
     if (q.blink){
       const allCells = [...$('cmGrid').children];
+      const glows = ['b-g1', 'b-g2', 'b-g3'];
       const iv = setInterval(() => {
-        allCells.forEach(c => { c.classList.remove('b-dark', 'b-flash'); });
-        const nBlink = Math.max(5, Math.floor(allCells.length * 0.28));
+        allCells.forEach(c => c.classList.remove('b-g1', 'b-g2', 'b-g3'));
+        const nBlink = Math.max(6, Math.floor(allCells.length * 0.3));
         for (let k = 0; k < nBlink; k++){
           const c = allCells[Math.floor(Math.random() * allCells.length)];
-          c.classList.add(Math.random() < .6 ? 'b-dark' : 'b-flash');
+          c.classList.add(glows[Math.floor(Math.random() * glows.length)]);
         }
       }, q.blink);
       stageCleanups.push(() => {
         clearInterval(iv);
-        allCells.forEach(c => c.classList.remove('b-dark', 'b-flash'));
+        allCells.forEach(c => c.classList.remove('b-g1', 'b-g2', 'b-g3'));
       });
     }
 
@@ -2391,7 +2527,7 @@ function pStartQ(m){
     sketch: 'Đoán càng sớm điểm càng cao — gõ ngay khi nhận ra!',
     silhouette: 'Ô mờ đang mở dần — gõ tên nhân vật thật nhanh!',
     scramble: 'Chạm chọn đúng 4 mảnh theo thứ tự (tránh 2 mảnh bẫy)!',
-    puzzle: 'Chạm 2 mảnh bất kỳ để đổi chỗ ghép tranh 2027!',
+    puzzle: 'Kéo (hoặc chạm) từng mảnh từ khay dưới đưa lên ghép tranh 2027!',
     stack: 'Căn chuẩn nhịp rồi bấm THẢ ĐÁ xếp đủ 4 cục thẳng hàng!',
     count_input: 'Đếm thật chuẩn bất chấp đèn nhấp nháy rồi gõ số!',
     voice_mcq: 'Nghe kỹ đoạn voice trên loa (hoặc bấm Phát Voice) rồi chọn!',
