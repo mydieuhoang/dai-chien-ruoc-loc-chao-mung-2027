@@ -395,7 +395,7 @@ body.host .msg{font-size:16.5px}
       <div class="rcard"><i>📱</i><div><b>Quét QR là chiến</b>Quét mã QR, nhập tên &amp; chọn avatar. Chơi đồng bộ thời gian thực trên điện thoại!</div></div>
       <div class="rcard"><i>🎨</i><div><b>R1 · Liên Hoàn Thử Thách</b>7 mini-game sáng tạo: <em>Đuổi hình bắt chữ · Lái vần · Vẽ từng nét · Ghép hình 3×3 · Xếp đá 4 cục · Lật ô đoán nhân vật</em>!</div></div>
       <div class="rcard"><i>👁️</i><div><b>R2 · Mắt Thần Chào 2027</b>6 ma trận <em>đèn nhấp nháy random</em> &amp; câu bẫy ngược <em>"KHÔNG PHẢI icon đó"</em>. Bỏ trắc nghiệm — <em>tự gõ con số</em>!</div></div>
-      <div class="rcard"><i>🔥</i><div><b>R3 · Bắt Trend &amp; HR 2026</b>10 câu siêu nhộn (<em>x1.5</em>): <em>Nghe Âm thanh Trend (&lt;7s) · Trắc nghiệm Trend Gen Z &amp; HR 2026 · Nối cặp Từ điển</em>!</div></div>
+      <div class="rcard"><i>🔥</i><div><b>R3 · Bắt Trend &amp; Sự Kiện 2026</b>10 câu siêu "mặn" (<em>x1.5</em>): <em>Trend giới trẻ (HDPE, Lò vi sóng, Ủ tê...), Sự kiện 2026 &amp; Nối cặp Từ điển HR</em>!</div></div>
       <div class="rcard"><i>🧩</i><div><b>R4 · Xếp Thứ Tự Thần Tốc</b>5 câu chung kết <em>sắp xếp 1 → 4 không gợi ý</em> (<em>x1.5</em>). Cực hack não &amp; dễ lật kèo Top 5!</div></div>
       <div class="rcard"><i>🏆</i><div><b>Top 5 nhận thưởng</b>Bằng điểm xét <em>tổng thời gian nhanh hơn</em>. 🥇 150k · 🥈 100k · 🥉 Ba, Tư, Năm 50k · <em>Hạng 6: 0đ 😝</em>.</div></div>
     </div>
@@ -631,8 +631,8 @@ const ROUND_META = [
   {
     id: 3, code: 'R3', mult: 1.5, icon: '🔥',
     name: 'BẮT TREND & BẮT MẠCH 2026',
-    desc: '10 thử thách cực vui nhộn: Nghe âm thanh Trend (<7s) · Trắc nghiệm Trend Gen Z & HR 2026 · Nối cặp Từ điển!',
-    tip: '🚀 Hệ số x1.5 · Vừa bắt sóng Gen Z vừa bắt mạch HR/Công sở 2026!'
+    desc: '10 thử thách tổng kết 2026 cực "mặn": Trend giới trẻ (HDPE, Lò vi sóng, Ủ tê...), Sự kiện nổi bật 2026 & Nối cặp Từ điển HR!',
+    tip: '🚀 Hệ số x1.5 · Vừa bắt sóng mạng xã hội vừa nhớ sự kiện 2026!'
   },
   {
     id: 4, code: 'R4', mult: 1.5, icon: '🧩',
@@ -755,35 +755,30 @@ const QUESTIONS = [
     exp: 'Trong 64 ô có chính xác 14 Ngôi Sao Vàng ⭐!'
   },
 
-  // ==================== ROUND 3: BẮT TREND & BẮT MẠCH 2026 — VOICE + TỪ KHÓA + NỐI CẶP + ĐÁM ĐÔNG (10 câu · x1.5) ====================
-  // --- 2 câu Âm thanh Trend (<7s · có nút MC nạp MP3 từ TikTok/Facebook) ---
+  // ==================== ROUND 3: BẮT TREND & SỰ KIỆN 2026 — TRẮC NGHIỆM + NỐI CẶP (10 câu · x1.5) ====================
   {
-    round: 3, type: 'voice_mcq', time: 22,
-    q: 'Nghe đoạn âm thanh trend (<7s) vừa phát! Câu nói viral 2026 này được dùng để "cà khịa" hành động nào?',
-    voiceText: 'Alo alo, dữ liệu bạn vừa kể không khớp với server gốc rồi nha bạn ơi!',
-    pitch: 1.65, rate: 1.2,
+    round: 3, type: 'mcq', time: 18,
+    q: 'Trào lưu mạng xã hội cực viral "Làm HDPE là ngon luôn!" bắt nguồn từ ngành nghề nào — và HDPE thực chất là gì?',
     opts: [
-      'Người bị rớt mạng 4G khi đang họp online',
-      'Người đang nói dối, "chém gió" hoặc kể sai sự thật',
-      'Kế toán làm báo cáo cuối năm bị lệch số',
-      'Người đi du lịch nhưng quên check-in'
+      'Một loại tiền điện tử / cổ phiếu công nghệ tăng giá mạnh',
+      'Một loại nhựa công nghiệp siêu bền (High-Density Polyethylene) dùng làm ống nước, can nhựa',
+      'Một mô hình bán đồ uống healthy gây sốt trên TikTok Shop',
+      'Một công cụ AI tự động dựng video ngắn'
     ],
     ans: 1,
-    exp: '"Dữ liệu không khớp với server gốc" là câu viral 2026 cực duyên để bóc phốt ai đó đang nói dối / chém gió!'
+    exp: 'HDPE (High-Density Polyethylene) là nhựa mật độ cao chuyên làm ống nước, can nhựa. Câu chốt "Làm HDPE là ngon luôn!" trên TikTok biến nó thành meme vạn năng chỉ mọi kèo "ổn áp"!'
   },
   {
-    round: 3, type: 'voice_mcq', time: 22,
-    q: 'Nghe đoạn âm thanh trend (<7s)! Câu bình luận viral 2026 này xuất phát từ mạng xã hội dùng để trêu đối tượng nào?',
-    voiceText: 'Ê bạn ơi, đi làm công ty không, để mình xin cho nè!',
-    pitch: 1.55, rate: 1.15,
+    round: 3, type: 'mcq', time: 19,
+    q: 'Nhìn lại mùa mưa bão năm 2026 trên Biển Đông, hiện tượng bất thường hiếm gặp nhất (lần đầu lặp lại sau gần 25 năm kể từ 2002) là gì?',
     opts: [
-      'HR đang đi săn ứng viên gấp cuối năm',
-      'Hội quá rảnh rỗi, bài đăng nào cũng thấy vào hóng biến & bình luận dạo',
-      'Sinh viên mới tốt nghiệp đang cần tìm chỗ thực tập',
-      'Đồng nghiệp hay rủ đi uống trà sữa giờ hành chính'
+      'Có hơn 15 cơn bão dồn dập đổ bộ liên tiếp vào miền Trung',
+      'Tháng 10 và tháng 11 (cao điểm mùa bão) hoàn toàn vắng bóng bão và áp thấp nhiệt đới',
+      'Bão xuất hiện dày đặc ngay từ tháng 1 đến tháng 4 đầu năm',
+      'Cả năm 2026 không có lấy một cơn bão hay áp thấp nhiệt đới nào'
     ],
     ans: 1,
-    exp: '"Đi làm công ty không mình xin cho" là cú khịa quốc dân 2026 dành cho những tài khoản siêu rảnh chuyên bình luận dạo!'
+    exp: 'Do ảnh hưởng El Nino cường độ mạnh, mùa bão Biển Đông 2026 rất ít bão (chỉ khoảng 5–6 cơn) và đặc biệt tháng 10–11 hoàn toàn vắng bóng bão — cực kỳ hiếm gặp!'
   },
 
   // --- 4 câu TRẮC NGHIỆM TREND & HR 2026 ---
