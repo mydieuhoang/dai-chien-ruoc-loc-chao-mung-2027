@@ -327,17 +327,20 @@ body.player .cm-grid.dense{gap:2px;padding:4px}
 .tug-r{background:#e62e2d;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13.5px;transition:width .6s}
 .tug-g{background:#28c77f;color:#042412;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13.5px;transition:width .6s}
 
-/* R3: MATCH PAIRS */
-.mwrap{width:100%;max-width:920px;display:grid;grid-template-columns:1fr 1.45fr;gap:12px}
-@media (max-width:600px){.mwrap{grid-template-columns:1fr 1.35fr;gap:8px}}
-.mcol{display:flex;flex-direction:column;gap:8px}
-.mitem{display:flex;align-items:center;gap:9px;padding:11px 12px;border-radius:13px;border:2px solid var(--line);background:rgba(46,14,22,.92);color:var(--text);font-size:clamp(13px,1.45vw,16px);font-weight:700;text-align:left;min-height:54px;transition:transform .12s,border-color .2s,background .2s}
+/* R3: MATCH PAIRS (1-2-3-4 <-> A-B-C-D WITH SVG CONNECTOR LINES) */
+.mwrap{position:relative;width:100%;max-width:940px;display:grid;grid-template-columns:1fr 1.38fr;gap:44px;align-items:stretch}
+@media (max-width:640px){.mwrap{grid-template-columns:1fr 1.35fr;gap:26px}}
+.mlines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+.mcol{position:relative;z-index:3;display:flex;flex-direction:column;gap:10px}
+.mitem{display:flex;align-items:center;gap:8px;padding:11px 12px;border-radius:13px;border:2px solid var(--line);background:rgba(46,14,22,.94);color:var(--text);font-size:clamp(13px,1.5vw,16.5px);font-weight:700;text-align:left;min-height:56px;line-height:1.3;transition:transform .12s,border-color .2s,background .2s}
+@media (max-width:640px){.mitem{padding:9px 8px;gap:6px;font-size:13px;min-height:58px}}
 .mitem.act{border-color:#fff;transform:scale(1.02);box-shadow:0 0 0 3px var(--gold)}
 .mbadge{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex:none;color:#fff;background:#56212d}
-.mitem.p0{border-color:#ff5c5c;background:rgba(160,26,38,.45)}.mitem.p0 .mbadge{background:#e62e2d}
-.mitem.p1{border-color:#60a5fa;background:rgba(28,84,180,.42)}.mitem.p1 .mbadge{background:#3b82f6}
-.mitem.p2{border-color:#fbbf24;background:rgba(168,108,10,.45)}.mitem.p2 .mbadge{background:#d98a0b;color:#2b1200}
-.mitem.p3{border-color:#34d399;background:rgba(18,112,72,.45)}.mitem.p3 .mbadge{background:#28c77f;color:#042412}
+@media (max-width:640px){.mbadge{width:22px;height:22px;font-size:11.5px}}
+.mitem.p0{border-color:#ff5c5c;background:rgba(160,26,38,.48)}.mitem.p0 .mbadge{background:#e62e2d}
+.mitem.p1{border-color:#60a5fa;background:rgba(28,84,180,.45)}.mitem.p1 .mbadge{background:#3b82f6}
+.mitem.p2{border-color:#fbbf24;background:rgba(168,108,10,.48)}.mitem.p2 .mbadge{background:#d98a0b;color:#2b1200}
+.mitem.p3{border-color:#34d399;background:rgba(18,112,72,.48)}.mitem.p3 .mbadge{background:#28c77f;color:#042412}
 
 /* R4: ORDER */
 .olist{width:100%;max-width:780px;display:flex;flex-direction:column;gap:9px}
@@ -447,7 +450,7 @@ body.host .msg{font-size:16.5px}
     <h1 class="mega">ĐẠI CHIẾN<span>RƯỚC LỘC 2027</span></h1>
     <div class="spills">
       <div><b>4 Round</b></div>
-      <div><b>28 Câu hỏi</b></div>
+      <div><b>33 Câu hỏi</b></div>
       <div><b>Top 5</b></div>
     </div>
     <button class="btn gold huge pulse" id="hGo">▶ VÀO GAME</button>
@@ -462,9 +465,9 @@ body.host .msg{font-size:16.5px}
     <h1 class="title">THỂ LỆ <span>4 CHẶNG ĐẠI CHIẾN</span></h1>
     <div class="rgrid">
       <div class="rcard"><i>📱</i><div><b>Quét QR là chiến</b>Quét mã QR, đặt tên &amp; chọn icon. Chơi đồng bộ thời gian thực trên điện thoại!</div></div>
-      <div class="rcard"><i>🎨</i><div><b>R1 · Đại Chiến Rước Lộc</b>7 thử thách · <em>Hệ số x1.0</em></div></div>
-      <div class="rcard"><i>👁️</i><div><b>R2 · Mắt Thần Chào 2027</b>6 câu (30s/câu) · <em>Hệ số x1.2</em></div></div>
-      <div class="rcard"><i>🔥</i><div><b>R3 · Bắt Trend &amp; Bắt Mạch 2026</b>10 câu · <em>Hệ số x1.5</em></div></div>
+      <div class="rcard"><i>🎨</i><div><b>R1 · Đại Chiến Rước Lộc</b>12 câu · <em>Hệ số x1.0</em></div></div>
+      <div class="rcard"><i>👁️</i><div><b>R2 · Mắt Thần Chào 2027</b>6 câu (50s/câu) · <em>Hệ số x1.2</em></div></div>
+      <div class="rcard"><i>🔥</i><div><b>R3 · Bắt Trend 2026</b>10 câu (30s/câu) · <em>Hệ số x1.5</em></div></div>
       <div class="rcard"><i>🧩</i><div><b>R4 · Xếp Thứ Tự Thần Tốc</b>5 câu chung kết · <em>Hệ số x1.5</em></div></div>
       <div class="rcard"><i>🏆</i><div><b>Top 5 nhận thưởng</b>Bằng điểm xét <em>tổng thời gian nhanh hơn</em>. 🥇 150k · 🥈 100k · 🥉 Ba, Tư, Năm 50k · <em>Hạng 6: 0đ 😝</em>.</div></div>
     </div>
@@ -517,7 +520,7 @@ body.host .msg{font-size:16.5px}
       <div class="who room" id="roomRow" style="display:none"><input id="roomIn" inputmode="numeric" maxlength="4" placeholder="Nhập mã phòng 4 số"></div>
       <h3>1. Đặt tên &amp; 2. Chọn icon của bạn</h3>
       <div class="who">
-        <div class="avatar" id="avatar">🎆</div>
+        <div class="avatar" id="avatar">🐱</div>
         <input id="name" maxlength="22" placeholder="Nhập tên hoặc biệt danh" autocomplete="off">
       </div>
       <div class="emojis" id="emojis"></div>
@@ -530,7 +533,7 @@ body.host .msg{font-size:16.5px}
 <!-- PLAYER WAIT -->
 <section class="screen scroll" id="pWait">
   <div class="wrap wait">
-    <div class="me" id="wAv">🎆</div>
+    <div class="me" id="wAv">🐱</div>
     <h2 style="margin:0;font-size:28px" id="wName"></h2>
     <div class="kicker" id="wTitle">✅ Đã vào phòng</div>
     <div class="pstat" id="wStats" style="display:none"></div>
@@ -669,17 +672,189 @@ const ART = {
     <path class="sketch-part" data-st="13" d="M76 110 Q60 132 76 144 M204 110 Q220 132 204 144 M82 64 Q102 52 118 58 M198 64 Q178 52 162 58" fill="none" stroke="#cbd5e1" stroke-width="2.4" stroke-linecap="round"/>
     <!-- 14: Gợi ý phút chót giây 27-30 -->
     <text class="sketch-part" data-st="14" x="218" y="42" font-size="16" font-weight="900" fill="#f6c445" font-family="Be Vietnam Pro,sans-serif">E = mc²</text>
+  </svg>`,
+
+  chaplin: `<svg viewBox="0 0 240 300" aria-hidden="true">
+    <defs>
+      <radialGradient id="chBg" cx="50%" cy="38%" r="72%">
+        <stop offset="0%" stop-color="#e7dcc8"/><stop offset="60%" stop-color="#a89476"/><stop offset="100%" stop-color="#3a2e22"/>
+      </radialGradient>
+    </defs>
+    <rect width="240" height="300" fill="url(#chBg)"/>
+    <!-- Film grain vignette border -->
+    <rect x="8" y="8" width="224" height="284" fill="none" stroke="rgba(40,28,18,.35)" stroke-width="2"/>
+    <!-- Classic black tuxedo jacket & vest -->
+    <path d="M40 300 L52 214 Q74 196 120 196 Q166 196 188 214 L200 300 Z" fill="#181512"/>
+    <!-- White dress shirt & wing collar -->
+    <polygon points="100,196 140,196 120,248" fill="#f5efe4"/>
+    <path d="M98 195 L112 208 L120 202 L128 208 L142 195" fill="none" stroke="#c7bba5" stroke-width="2"/>
+    <!-- Signature black bow tie -->
+    <polygon points="104,205 119,212 104,219" fill="#111"/><polygon points="136,205 121,212 136,219" fill="#111"/><circle cx="120" cy="212" r="4" fill="#26211c"/>
+    <!-- Bamboo walking cane on right -->
+    <path d="M188 300 L196 202 Q198 182 214 184 Q224 186 222 200" fill="none" stroke="#5c3a1e" stroke-width="8" stroke-linecap="round"/>
+    <path d="M188 300 L196 202 Q198 182 214 184" fill="none" stroke="#a67449" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Neck & ears -->
+    <rect x="106" y="170" width="28" height="30" rx="10" fill="#e6d3bd"/>
+    <ellipse cx="75" cy="134" rx="8" ry="14" fill="#dfcab2"/><ellipse cx="165" cy="134" rx="8" ry="14" fill="#dfcab2"/>
+    <!-- Face oval -->
+    <ellipse cx="120" cy="130" rx="44" ry="54" fill="#f0e1ce"/>
+    <!-- Dark curly side hair peeking under bowler -->
+    <path d="M74 114 Q64 122 72 136 Q66 144 76 148" fill="#1f1b18"/>
+    <path d="M166 114 Q176 122 168 136 Q174 144 164 148" fill="#1f1b18"/>
+    <!-- Iconic Bowler Hat -->
+    <path d="M68 100 Q68 42 120 42 Q172 42 172 100 Z" fill="#191614"/>
+    <path d="M74 96 Q120 88 166 96" fill="none" stroke="#3a332d" stroke-width="8"/>
+    <path d="M46 100 Q120 118 194 100 Q198 94 186 91 Q120 106 54 91 Q42 94 46 100 Z" fill="#12100e"/>
+    <path d="M90 54 Q112 48 134 52" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="3" stroke-linecap="round"/>
+    <!-- Expressive silent-film eyebrows & eyes -->
+    <path d="M88 118 Q100 109 112 117" fill="none" stroke="#1b1815" stroke-width="4" stroke-linecap="round"/>
+    <path d="M128 117 Q140 109 152 118" fill="none" stroke="#1b1815" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="101" cy="129" rx="9" ry="6.5" fill="#fff" stroke="#1d1916" stroke-width="2"/>
+    <ellipse cx="139" cy="129" rx="9" ry="6.5" fill="#fff" stroke="#1d1916" stroke-width="2"/>
+    <circle cx="102" cy="129" r="4.2" fill="#171412"/><circle cx="140" cy="129" r="4.2" fill="#171412"/>
+    <circle cx="104" cy="127" r="1.4" fill="#fff"/><circle cx="142" cy="127" r="1.4" fill="#fff"/>
+    <!-- Nose -->
+    <path d="M120 128 L117 146 Q120 149 124 146" fill="none" stroke="#8c755d" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- ICONIC Toothbrush Mustache -->
+    <path d="M108 159 L111 151 L129 151 L132 159 Z" fill="#141210"/>
+    <!-- Gentle comic smile -->
+    <path d="M107 166 Q120 173 133 166" fill="none" stroke="#5c4435" stroke-width="2.6" stroke-linecap="round"/>
+  </svg>`,
+
+  monalisa: `<svg viewBox="0 0 240 300" aria-hidden="true">
+    <defs>
+      <linearGradient id="mlSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#6c8b7f"/><stop offset="55%" stop-color="#9ca986"/><stop offset="100%" stop-color="#5e5938"/>
+      </linearGradient>
+    </defs>
+    <!-- Renaissance landscape background -->
+    <rect width="240" height="300" fill="url(#mlSky)"/>
+    <!-- Winding misty mountains & river -->
+    <path d="M0 135 Q45 98 92 128 Q145 96 196 122 L240 108 L240 185 L0 185 Z" fill="#4f675b"/>
+    <path d="M0 164 Q60 142 120 165 Q180 148 240 162 L240 220 L0 220 Z" fill="#4a4629"/>
+    <path d="M14 185 Q48 168 62 182 Q78 196 105 186" fill="none" stroke="#859a87" stroke-width="4"/>
+    <!-- Wooden balcony chair -->
+    <rect x="0" y="218" width="240" height="82" fill="#2c2015"/>
+    <!-- Dark Renaissance dress & folded arms -->
+    <path d="M36 300 Q46 218 82 192 Q120 182 158 192 Q194 218 206 300 Z" fill="#231c15"/>
+    <path d="M84 196 Q120 222 156 196 L148 232 Q120 244 92 232 Z" fill="#4a3b26"/>
+    <!-- Golden-olive bodice embroidery -->
+    <path d="M84 196 Q120 218 156 196" fill="none" stroke="#c29b52" stroke-width="4"/>
+    <!-- Classic crossed hands resting on armrest -->
+    <ellipse cx="110" cy="264" rx="34" ry="12" fill="#d9b48a" transform="rotate(-6 110 264)"/>
+    <ellipse cx="136" cy="272" rx="30" ry="11" fill="#cca277" transform="rotate(5 136 272)"/>
+    <!-- Long flowing dark hair & translucent veil -->
+    <path d="M70 112 Q66 56 120 50 Q174 56 170 112 Q182 166 174 212 L66 212 Q58 166 70 112 Z" fill="#1e150e"/>
+    <!-- Warm Renaissance skin: neck & decolletage -->
+    <path d="M90 192 Q120 212 150 192 L138 156 L102 156 Z" fill="#ddb98f"/>
+    <!-- Face -->
+    <ellipse cx="120" cy="116" rx="36" ry="46" fill="#e5c399"/>
+    <!-- Center-parted dark hair framing forehead -->
+    <path d="M84 106 Q88 64 120 62 Q152 64 156 106 Q146 82 120 80 Q94 82 84 106 Z" fill="#1c130c"/>
+    <path d="M82 104 Q76 142 84 176" fill="none" stroke="#2c1e12" stroke-width="10" stroke-linecap="round"/>
+    <path d="M158 104 Q164 142 156 176" fill="none" stroke="#2c1e12" stroke-width="10" stroke-linecap="round"/>
+    <!-- Subtle veil rim -->
+    <path d="M78 72 Q120 52 162 72" fill="none" stroke="rgba(220,205,175,.38)" stroke-width="3"/>
+    <!-- Calm watchful eyes (no heavy eyebrows!) -->
+    <ellipse cx="105" cy="112" rx="7" ry="4.2" fill="#f7eedf"/>
+    <ellipse cx="135" cy="112" rx="7" ry="4.2" fill="#f7eedf"/>
+    <circle cx="106" cy="112" r="3" fill="#2d1f14"/><circle cx="136" cy="112" r="3" fill="#2d1f14"/>
+    <path d="M97 109 Q105 104 113 109" fill="none" stroke="#6d5037" stroke-width="1.8"/>
+    <path d="M127 109 Q135 104 143 109" fill="none" stroke="#6d5037" stroke-width="1.8"/>
+    <!-- Soft sfumato nose -->
+    <path d="M120 112 L118 128 Q121 131 125 128" fill="none" stroke="#9e7a56" stroke-width="2" stroke-linecap="round"/>
+    <!-- THE ENIGMATIC SMILE -->
+    <path d="M106 141 Q120 148 134 140" fill="none" stroke="#7d4a36" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M111 143 Q120 145 129 142" fill="none" stroke="#b57a5e" stroke-width="1.6" stroke-linecap="round"/>
   </svg>`
 };
 
-// Puzzle 3x3 using user's Van Gogh "The Starry Night" image
-function puzzlePieceSVG(origIdx){
+// 4 Distinct 3x3 Puzzle Artworks (Van Gogh photo + 3 rich SVG artworks)
+const PUZZLE_SVGS = {
+  clock2027: `<rect width="300" height="300" fill="#170924"/>
+    <radialGradient id="ckG" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#3b1663"/><stop offset="100%" stop-color="#12051c"/></radialGradient>
+    <rect width="300" height="300" fill="url(#ckG)"/>
+    <g stroke="#f6c445" stroke-width="3" opacity=".85">
+      <line x1="38" y1="42" x2="62" y2="66"/><line x1="62" y1="42" x2="38" y2="66"/><line x1="50" y1="30" x2="50" y2="78"/><line x1="26" y1="54" x2="74" y2="54"/>
+    </g>
+    <g stroke="#38bdf8" stroke-width="3" opacity=".9">
+      <line x1="238" y1="38" x2="262" y2="62"/><line x1="262" y1="38" x2="238" y2="62"/><line x1="250" y1="26" x2="250" y2="74"/><line x1="226" y1="50" x2="274" y2="50"/>
+    </g>
+    <g stroke="#ff5c8a" stroke-width="3">
+      <line x1="34" y1="238" x2="58" y2="262"/><line x1="58" y1="238" x2="34" y2="262"/>
+      <line x1="242" y1="238" x2="266" y2="262"/><line x1="266" y1="238" x2="242" y2="262"/>
+    </g>
+    <circle cx="150" cy="150" r="96" fill="#230b33" stroke="#f6c445" stroke-width="8"/>
+    <circle cx="150" cy="150" r="82" fill="none" stroke="#ff8a5c" stroke-width="2.5" stroke-dasharray="6 6"/>
+    <text x="150" y="92" text-anchor="middle" font-size="22" font-weight="900" fill="#ffe38f" font-family="Be Vietnam Pro,sans-serif">XII</text>
+    <text x="214" y="158" text-anchor="middle" font-size="22" font-weight="900" fill="#38bdf8" font-family="Be Vietnam Pro,sans-serif">III</text>
+    <text x="150" y="222" text-anchor="middle" font-size="22" font-weight="900" fill="#28c77f" font-family="Be Vietnam Pro,sans-serif">VI</text>
+    <text x="86" y="158" text-anchor="middle" font-size="22" font-weight="900" fill="#ff5c8a" font-family="Be Vietnam Pro,sans-serif">IX</text>
+    <line x1="150" y1="150" x2="150" y2="104" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+    <line x1="150" y1="150" x2="188" y2="132" stroke="#f6c445" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="150" cy="150" r="9" fill="#e62e2d" stroke="#fff" stroke-width="3"/>
+    <rect x="86" y="254" width="128" height="34" rx="10" fill="#b9131c" stroke="#f6c445" stroke-width="3"/>
+    <text x="150" y="278" text-anchor="middle" font-size="22" font-weight="900" fill="#ffe38f" font-family="Be Vietnam Pro,sans-serif">2027</text>`,
+
+  bridge2027: `<rect width="300" height="300" fill="#0b1630"/>
+    <rect x="0" y="0" width="300" height="190" fill="#102145"/>
+    <rect x="0" y="190" width="300" height="110" fill="#091326"/>
+    <circle cx="242" cy="54" r="24" fill="#ffe38f"/>
+    <circle cx="250" cy="48" r="20" fill="#102145"/>
+    <g stroke="#ff5c5c" stroke-width="3"><circle cx="72" cy="64" r="24" fill="none" stroke-dasharray="5 6"/><circle cx="72" cy="64" r="10" fill="#ffe38f"/></g>
+    <g stroke="#28c77f" stroke-width="3"><circle cx="164" cy="48" r="20" fill="none" stroke-dasharray="4 5"/><circle cx="164" cy="48" r="8" fill="#a7f3d0"/></g>
+    <!-- Glowing suspension bridge -->
+    <rect x="0" y="176" width="300" height="14" fill="#e62e2d"/>
+    <rect x="64" y="96" width="14" height="94" fill="#f6c445"/>
+    <rect x="222" y="96" width="14" height="94" fill="#f6c445"/>
+    <path d="M0 176 Q32 140 71 100 Q150 176 229 100 Q268 140 300 176" fill="none" stroke="#ffe38f" stroke-width="5"/>
+    <g stroke="rgba(255,227,143,.75)" stroke-width="2">
+      <line x1="100" y1="130" x2="100" y2="176"/><line x1="125" y1="146" x2="125" y2="176"/><line x1="150" y1="152" x2="150" y2="176"/><line x1="175" y1="146" x2="175" y2="176"/><line x1="200" y1="130" x2="200" y2="176"/>
+    </g>
+    <!-- Water reflections -->
+    <rect x="52" y="206" width="38" height="6" rx="3" fill="#f6c445" opacity=".7"/>
+    <rect x="210" y="206" width="38" height="6" rx="3" fill="#f6c445" opacity=".7"/>
+    <rect x="108" y="224" width="84" height="7" rx="3" fill="#ff5c5c" opacity=".65"/>
+    <rect x="78" y="246" width="144" height="6" rx="3" fill="#38bdf8" opacity=".55"/>
+    <rect x="118" y="268" width="64" height="6" rx="3" fill="#ffe38f" opacity=".6"/>`,
+
+  eiffel2027: `<rect width="300" height="300" fill="#180a26"/>
+    <!-- Spotlight beams -->
+    <polygon points="150,24 20,280 86,280" fill="rgba(246,196,69,.14)"/>
+    <polygon points="150,24 214,280 280,280" fill="rgba(56,189,248,.14)"/>
+    <!-- Fireworks left & right -->
+    <g stroke="#ff5c8a" stroke-width="3.2">
+      <line x1="54" y1="70" x2="54" y2="112"/><line x1="33" y1="91" x2="75" y2="91"/><line x1="40" y1="77" x2="68" y2="105"/><line x1="68" y1="77" x2="40" y2="105"/>
+    </g>
+    <g stroke="#28c77f" stroke-width="3.2">
+      <line x1="246" y1="76" x2="246" y2="118"/><line x1="225" y1="97" x2="267" y2="97"/><line x1="232" y1="83" x2="260" y2="111"/><line x1="260" y1="83" x2="232" y2="111"/>
+    </g>
+    <!-- Ground -->
+    <rect x="0" y="262" width="300" height="38" fill="#2c1220"/>
+    <!-- Eiffel Tower Golden Silhouette -->
+    <path d="M150 26 L156 120 L182 192 L222 262 L186 262 Q150 218 114 262 L78 262 L118 192 L144 120 Z" fill="#f6c445" stroke="#fff3c4" stroke-width="3"/>
+    <rect x="114" y="182" width="72" height="12" rx="4" fill="#d97706"/>
+    <rect x="132" y="118" width="36" height="10" rx="4" fill="#d97706"/>
+    <line x1="150" y1="12" x2="150" y2="30" stroke="#fff" stroke-width="4"/>
+    <circle cx="150" cy="24" r="10" fill="#ffe38f"/>
+    <!-- Left & Right festive trees -->
+    <polygon points="34,262 50,214 66,262" fill="#18915a"/>
+    <polygon points="234,262 250,214 266,262" fill="#18915a"/>`
+};
+
+function puzzlePieceSVG(q, origIdx){
+  const key = (q && q.puzzleKey) || 'vangogh';
   const r = Math.floor(origIdx / 3), c = origIdx % 3;
-  return '<div class="puz-bg" style="background-image:url(' + IMG.vangogh + ');background-size:300% 300%;background-position:' + (c * 50) + '% ' + (r * 50) + '%"></div>';
+  if (key === 'vangogh'){
+    return '<div class="puz-bg" style="background-image:url(' + IMG.vangogh + ');background-size:300% 300%;background-position:' + (c * 50) + '% ' + (r * 50) + '%"></div>';
+  }
+  return '<svg viewBox="' + (c * 100) + ' ' + (r * 100) + ' 100 100" preserveAspectRatio="xMidYMid slice">' + PUZZLE_SVGS[key] + '</svg>';
 }
 
-function puzzleFullSVG(){
-  return '<img src="' + IMG.vangogh + '" alt="Van Gogh Starry Night">';
+function puzzleFullSVG(q){
+  const key = (q && q.puzzleKey) || 'vangogh';
+  if (key === 'vangogh') return '<img src="' + IMG.vangogh + '" alt="Van Gogh">';
+  return '<svg viewBox="0 0 300 300">' + PUZZLE_SVGS[key] + '</svg>';
 }
 
 function cardSVG(txt){
@@ -691,278 +866,320 @@ function cardSVG(txt){
 }
 
 /* =====================================================================
-   DATA 4 ROUND & 28 CÂU HỎI ĐA CƠ CHẾ
+   DATA 4 ROUND & 33 CÂU HỎI ĐA CƠ CHẾ
    ===================================================================== */
 const ROUND_META = [
   {
     id: 1, code: 'R1', mult: 1.0, icon: '🎨',
     name: 'ĐẠI CHIẾN RƯỚC LỘC',
-    tip: '⚡ Cách chơi: Mỗi câu 1 kiểu chơi khác nhau — GÕ đáp án (có hoặc không dấu), CHẠM xếp mảnh từ, hoặc KÉO THẢ ghép tranh / xếp đá ngay trên điện thoại. Hoàn thành càng sớm điểm càng cao!'
+    tip: '✓ Nói lái xếp chữ (30s) · Hé lộ nhân vật (30s) · Ghép tranh 9 mảnh (50s)'
   },
   {
     id: 2, code: 'R2', mult: 1.2, icon: '👁️',
     name: 'MẮT THẦN CHÀO 2027',
-    tip: '👁️ Cách chơi: Mỗi câu có 30 giây — Đọc kỹ đề (cẩn thận bẫy hỏi NGƯỢC "KHÔNG PHẢI"), đếm thật chuẩn giữa đèn nhấp nháy rồi TỰ GÕ CON SỐ và bấm ✓ CHỐT (lệch ±1 nhận 35% điểm an ủi) · Hệ số x1.2!'
+    tip: '✓ 50 giây/câu · Đếm chuẩn & gõ con số (chú ý có 1 câu hỏi ngược "KHÔNG PHẢI")'
   },
   {
     id: 3, code: 'R3', mult: 1.5, icon: '🔥',
-    name: 'BẮT TREND & BẮT MẠCH 2026',
-    tip: '🔥 Cách chơi: Chạm nhanh chọn 1 trong 4 đáp án A/B/C/D; riêng câu Nối Cặp thì chạm 1 ô bên Trái rồi chạm nghĩa tương ứng bên Phải đủ 4 cặp và bấm ✓ CHỐT · Hệ số x1.5!'
+    name: 'BẮT TREND 2026',
+    tip: '✓ 30 giây/câu · Chọn đáp án A/B/C/D · Nối cặp 1–4 với A–D'
   },
   {
     id: 4, code: 'R4', mult: 1.5, icon: '🧩',
     name: 'XẾP THỨ TỰ THẦN TỐC',
-    tip: '🎯 Cách chơi: Chạm lần lượt 4 thẻ theo đúng thứ tự đề yêu cầu từ 1 → 4 rồi bấm ✓ CHỐT (chạm lại thẻ để bỏ chọn). Đúng trọn 4/4 ăn full x1.5, đúng từ 2/4 nhận 35% điểm an ủi!'
+    tip: '✓ Chạm lần lượt 4 thẻ theo đúng thứ tự từ 1 → 4'
   }
 ];
 
 const QUESTIONS = [
-  // ==================== ROUND 1: LIÊN HOÀN THỬ THÁCH SÁNG TẠO (7 câu · x1.0) ====================
+  // ==================== ROUND 1: 3 HÌNH THỨC × 4 CÂU = 12 CÂU (x1.0) ====================
+  // Chu kỳ 1
   {
-    round: 1, type: 'rebus', time: 22,
-    q: 'Nhìn hình đoán nhanh câu thành ngữ tiếng Việt quen thuộc (4 chữ):',
-    art: 'rebus_vit', hintMask: '4 chữ · _ _ _ _  _ _  _ _ _  _ _ _',
-    displayAns: 'Nước đổ đầu vịt',
-    accept: ['nuoc do dau vit', 'nuoc do len dau vit'],
-    exp: 'Bình nước đổ thẳng lên đầu chú vịt → thành ngữ "Nước đổ đầu vịt"!'
-  },
-  {
-    round: 1, type: 'rebus', time: 24,
-    q: 'Nhìn hình đoán nhanh câu thành ngữ 5 chữ cực hài hước dưới đây:',
-    art: 'rebus_meo', hintMask: '5 chữ · _ _ _  _ _  _ _  _ _  _ _ _',
-    displayAns: 'Mèo mù vớ cá rán',
-    accept: ['meo mu vo ca ran', 'meo mu vo duoc ca ran'],
-    exp: 'Chú mèo đeo kính đen (mèo mù) gặp chảo cá rán → "Mèo mù vớ cá rán"!'
-  },
-  {
-    round: 1, type: 'scramble', time: 20,
-    q: 'Trong 6 mảnh dưới đây có 2 mảnh bẫy — hãy chọn & xếp đúng 4 mảnh thành câu thành ngữ chuẩn:',
+    round: 1, type: 'scramble', time: 30,
+    q: 'Chọn & xếp đúng 4 mảnh thành câu thành ngữ chuẩn (tránh 2 mảnh bẫy):',
     tiles: ['NỒI ĐỒNG', 'NỒI ỐC', 'NẤU ẾCH', 'NẤU ỐC', 'NẤU ĐẤT', 'NỒI ĐẤT'],
     ansOrder: [0, 3, 5, 2],
     displayAns: 'Nồi đồng nấu ốc, nồi đất nấu ếch',
-    exp: 'Rất dễ bấm nhầm "NỒI ỐC" và "NẤU ĐẤT"! Câu chuẩn: "Nồi đồng nấu ốc, nồi đất nấu ếch"!'
+    exp: 'Nồi đồng nấu ốc, nồi đất nấu ếch'
   },
   {
-    round: 1, type: 'rebus', time: 25,
-    q: 'Nhìn bức ảnh thật dưới đây — đoán nhanh đây là nhân vật nổi tiếng nào?',
-    imgKey: 'einstein', hintMask: 'Gõ tên nhân vật (có hoặc không dấu)',
+    round: 1, type: 'silhouette', time: 30,
+    q: '16 ô đang mở dần — đoán càng sớm điểm càng cao! Đây là ai?',
+    imgKey: 'einstein', hintMask: 'Gõ tên nhân vật (không cần dấu)',
     displayAns: 'Albert Einstein',
     accept: ['albert einstein', 'einstein', 'anh xtanh', 'an be anh xtanh', 'anbe anh xtanh', 'enxtanh'],
-    exp: 'Nhà vật lý thiên tài Albert Einstein thời trẻ (chụp tại thư phòng riêng)!'
+    exp: 'Nhà vật lý Albert Einstein'
   },
   {
-    round: 1, type: 'puzzle', time: 40,
-    q: 'Bức tranh "Đêm Đầy Sao" của Van Gogh bị cắt thành 9 mảnh ở khay dưới! Kéo (hoặc chạm) từng mảnh đưa lên ghép hoàn chỉnh:',
+    round: 1, type: 'puzzle', time: 50, puzzleKey: 'vangogh',
+    q: 'Ghép 9 mảnh từ khay dưới hoàn thiện bức tranh "Đêm Đầy Sao":',
     initOrder: [4, 0, 7, 2, 8, 1, 6, 3, 5],
-    displayAns: 'Hoàn thiện 9/9 mảnh tranh Van Gogh',
-    exp: 'Kiệt tác "The Starry Night" (Đêm Đầy Sao, 1889) của Vincent van Gogh — những nét xoáy xanh vàng cực kỳ dễ nhầm mảnh!'
-  },
-  {
-    round: 1, type: 'stack', time: 35,
-    q: 'Dùng tay kéo từng viên đá cuội trên bãi cát xếp chồng ĐỨNG VỮNG 4 CỤC thành hàng dọc (giữ thăng bằng 1 giây)!',
-    targetBlocks: 4,
-    displayAns: 'Xếp cân bằng 4/4 cục đá cuội',
-    exp: 'Đặt lệch trọng tâm là viên đá sẽ trượt đổ ngay — ai giữ thăng bằng 4 cục nhanh nhất ăn trọn điểm tốc độ!'
-  },
-  {
-    round: 1, type: 'silhouette', time: 26,
-    q: '16 ô che mờ đang tự động mở dần từng ô! Gõ nhanh tên nhân vật nổi tiếng ẩn đằng sau:',
-    imgKey: 'pele', hintMask: 'Gõ tên nhân vật (có hoặc không dấu)',
-    displayAns: 'Pelé',
-    accept: ['pele', 'vua bong da pele', 'cau thu pele', 'edson arantes do nascimento'],
-    exp: '"Vua bóng đá" Pelé — huyền thoại vĩ đại của bóng đá Brazil và thế giới!'
+    displayAns: 'Đêm Đầy Sao – Van Gogh',
+    exp: 'The Starry Night – Van Gogh'
   },
 
-  // ==================== ROUND 2: MẮT THẦN CHÀO 2027 — SÁNG VIỀN + BẪY NGƯỢC + GÕ SỐ (6 câu · x1.2) ====================
+  // Chu kỳ 2
   {
-    round: 2, type: 'count_input', time: 30,
-    q: 'Đếm chính xác trong ma trận 36 ô có bao nhiêu PHÁO HOA 🎆? (Tự gõ số!)',
+    round: 1, type: 'scramble', time: 30,
+    q: 'Chọn & xếp đúng 4 mảnh thành câu xoắn lưỡi chuẩn (tránh 2 mảnh bẫy):',
+    tiles: ['CON CÁ RÔ', 'CON CÁ RỔ', 'NÓ NHẢY', 'BỎ TRONG RỔ', 'BỎ TRONG RÔ', 'RỒ RỒ'],
+    ansOrder: [0, 3, 2, 5],
+    displayAns: 'Con cá rô bỏ trong rổ, nó nhảy rồ rồ',
+    exp: 'Con cá rô bỏ trong rổ, nó nhảy rồ rồ'
+  },
+  {
+    round: 1, type: 'silhouette', time: 30,
+    q: '16 ô đang mở dần — đoán càng sớm điểm càng cao! Đây là ai?',
+    imgKey: 'pele', hintMask: 'Gõ tên nhân vật (không cần dấu)',
+    displayAns: 'Pelé',
+    accept: ['pele', 'vua bong da pele', 'cau thu pele', 'edson arantes do nascimento'],
+    exp: 'Vua bóng đá Pelé'
+  },
+  {
+    round: 1, type: 'puzzle', time: 50, puzzleKey: 'clock2027',
+    q: 'Ghép 9 mảnh từ khay dưới hoàn thiện Đồng Hồ Giao Thừa 2027:',
+    initOrder: [6, 2, 0, 8, 4, 1, 7, 5, 3],
+    displayAns: 'Đồng Hồ Giao Thừa 2027',
+    exp: 'Hoàn thiện Đồng Hồ 2027'
+  },
+
+  // Chu kỳ 3
+  {
+    round: 1, type: 'scramble', time: 30,
+    q: 'Chọn & xếp đúng 4 mảnh thành câu nói lái chuẩn (tránh 2 mảnh bẫy):',
+    tiles: ['LÚA NẾP LÀ', 'LÚA LÀNG NẾP', 'LÚA LÊN LỚP LỚP', 'LÚA NẾP LÀNG', 'LÒNG LÂNG LÊN LỚP', 'LÒNG NÀNG LÂNG LÂNG'],
+    ansOrder: [0, 3, 2, 5],
+    displayAns: 'Lúa nếp là lúa nếp làng, lúa lên lớp lớp lòng nàng lâng lâng',
+    exp: 'Lúa nếp là lúa nếp làng, lúa lên lớp lớp lòng nàng lâng lâng'
+  },
+  {
+    round: 1, type: 'silhouette', time: 30,
+    q: '16 ô đang mở dần — đoán càng sớm điểm càng cao! Đây là ai?',
+    art: 'chaplin', isPort: true, hintMask: 'Gõ tên nhân vật (không cần dấu)',
+    displayAns: 'Charlie Chaplin',
+    accept: ['charlie chaplin', 'chaplin', 'sac lo', 'saclô', 'vua he sac lo', 'charlie', 'vua he chaplin'],
+    exp: 'Vua hài Charlie Chaplin (Sác-lô)'
+  },
+  {
+    round: 1, type: 'puzzle', time: 50, puzzleKey: 'bridge2027',
+    q: 'Ghép 9 mảnh từ khay dưới hoàn thiện bức tranh Cầu Pháo Hoa:',
+    initOrder: [5, 1, 8, 3, 0, 6, 2, 7, 4],
+    displayAns: 'Cầu Pháo Hoa 2027',
+    exp: 'Hoàn thiện Cầu Pháo Hoa 2027'
+  },
+
+  // Chu kỳ 4
+  {
+    round: 1, type: 'scramble', time: 30,
+    q: 'Chọn & xếp đúng 4 mảnh thành câu xoắn lưỡi chuẩn (tránh 2 mảnh bẫy):',
+    tiles: ['ÔNG BỤT', 'Ở CHÙA BÙA', 'CẦM BÙA', 'Ở CHÙA BÙI', 'CẦM BÙI', 'ĐUỔI CHUỘT'],
+    ansOrder: [0, 3, 2, 5],
+    displayAns: 'Ông Bụt ở chùa Bùi cầm bùa đuổi chuột',
+    exp: 'Ông Bụt ở chùa Bùi cầm bùa đuổi chuột'
+  },
+  {
+    round: 1, type: 'silhouette', time: 30,
+    q: '16 ô đang mở dần — đoán càng sớm điểm càng cao! Đây là nhân vật nào?',
+    art: 'monalisa', isPort: true, hintMask: 'Gõ tên nhân vật (không cần dấu)',
+    displayAns: 'Mona Lisa',
+    accept: ['mona lisa', 'monalisa', 'nang mona lisa', 'la joconde', 'gioconda'],
+    exp: 'Nàng Mona Lisa – Leonardo da Vinci'
+  },
+  {
+    round: 1, type: 'puzzle', time: 50, puzzleKey: 'eiffel2027',
+    q: 'Ghép 9 mảnh từ khay dưới hoàn thiện Tháp Eiffel Đêm 31/12:',
+    initOrder: [7, 3, 1, 5, 8, 2, 0, 6, 4],
+    displayAns: 'Tháp Eiffel Đêm Giao Thừa',
+    exp: 'Hoàn thiện Tháp Eiffel 2027'
+  },
+
+  // ==================== ROUND 2: MẮT THẦN CHÀO 2027 — 50s/CÂU · 1 CÂU NGƯỢC (6 câu · x1.2) ====================
+  {
+    round: 2, type: 'count_input', time: 50,
+    q: 'Đếm có bao nhiêu PHÁO HOA 🎆 trong 36 ô này?',
     size: 6, seed: 202721, mode: 'emoji', blink: 650, invert: false,
     target: '🎆', targetName: 'Pháo Hoa 🎆',
     distractors: ['🎇','✨','🌟','💥','🎊','🎉'],
     targetCount: 9, ans: 9,
-    exp: 'Có chính xác 9 biểu tượng Pháo Hoa 🎆!'
+    exp: 'Đáp án: 9 Pháo Hoa 🎆'
   },
   {
-    round: 2, type: 'count_input', time: 30,
-    q: 'Trong bảng 36 ô này, có bao nhiêu ô KHÔNG PHẢI là LY CHAMPAGNE 🥂?',
+    round: 2, type: 'count_input', time: 50,
+    q: 'Trong 36 ô này, có bao nhiêu ô KHÔNG PHẢI là LY CHAMPAGNE 🥂?',
     size: 6, seed: 202722, mode: 'emoji', blink: 600, invert: true,
     target: '🥂', targetName: 'Ô KHÔNG PHẢI 🥂',
     distractors: ['🍾','🍷','🍸','🍹','🍺','🥃'],
     targetCount: 11, ans: 25,
-    exp: 'Có 11 ly 🥂 → số ô KHÔNG PHẢI 🥂 là 36 − 11 = 25 ô!'
+    exp: '36 − 11 ly 🥂 = 25 ô'
   },
   {
-    round: 2, type: 'count_input', time: 30,
-    q: 'Trong 36 thẻ dưới đây, đếm chính xác có bao nhiêu thẻ ghi đúng "2027" và gõ con số:',
+    round: 2, type: 'count_input', time: 50,
+    q: 'Đếm có bao nhiêu thẻ ghi đúng "2027" trong 36 thẻ:',
     size: 6, seed: 202723, mode: 'card', blink: 550, invert: false,
-    target: '2027', targetName: 'Thẻ ghi đúng "2027"',
+    target: '2027', targetName: 'Thẻ "2027"',
     distractors: ['2026','2072','2207','2021'],
     targetCount: 10, ans: 10,
-    exp: 'Giữa 36 thẻ đầy bẫy 2072 / 2207, có chính xác 10 thẻ "2027"!'
+    exp: 'Đáp án: 10 thẻ "2027"'
   },
   {
-    round: 2, type: 'count_input', time: 30,
-    q: 'Trong 49 ô dưới đây, có bao nhiêu ô KHÔNG PHẢI là HỘP QUÀ 🎁?',
-    size: 7, seed: 202724, mode: 'emoji', blink: 520, invert: true,
-    target: '🎁', targetName: 'Ô KHÔNG PHẢI 🎁',
+    round: 2, type: 'count_input', time: 50,
+    q: 'Đếm có bao nhiêu HỘP QUÀ 🎁 trong 49 ô này?',
+    size: 7, seed: 202724, mode: 'emoji', blink: 520, invert: false,
+    target: '🎁', targetName: 'Hộp Quà 🎁',
     distractors: ['🎀','🎈','🎉','🎊','🎂','🧁','🕯️','🪅'],
-    targetCount: 12, ans: 37,
-    exp: 'Đếm 12 Hộp Quà 🎁 rồi lấy 49 − 12 = 37 ô KHÔNG PHẢI 🎁!'
+    targetCount: 12, ans: 12,
+    exp: 'Đáp án: 12 Hộp Quà 🎁'
   },
   {
-    round: 2, type: 'count_input', time: 30,
-    q: 'Trong 49 thẻ dưới đây, đếm chính xác số thẻ ghi đúng "31/12":',
+    round: 2, type: 'count_input', time: 50,
+    q: 'Đếm có bao nhiêu thẻ ghi đúng "31/12" trong 49 thẻ:',
     size: 7, seed: 202725, mode: 'card', blink: 500, invert: false,
-    target: '31/12', targetName: 'Thẻ ghi đúng "31/12"',
+    target: '31/12', targetName: 'Thẻ "31/12"',
     distractors: ['13/12','31/21','30/12','01/01'],
     targetCount: 13, ans: 13,
-    exp: 'Chuẩn xác là 13 thẻ "31/12" giữa 49 thẻ!'
+    exp: 'Đáp án: 13 thẻ "31/12"'
   },
   {
-    round: 2, type: 'count_input', time: 30,
-    q: '64 ô dày đặc! Đếm chính xác có bao nhiêu NGÔI SAO VÀNG ⭐ và gõ đáp án:',
+    round: 2, type: 'count_input', time: 50,
+    q: 'Đếm có bao nhiêu NGÔI SAO VÀNG ⭐ trong 64 ô này?',
     size: 8, seed: 202726, mode: 'emoji', blink: 460, invert: false,
-    target: '⭐', targetName: 'Ngôi Sao Vàng ⭐',
+    target: '⭐', targetName: 'Ngôi Sao ⭐',
     distractors: ['🌟','✨','💫','☀️','🌕','🪙','🔔','🍋'],
     targetCount: 14, ans: 14,
-    exp: 'Trong 64 ô có chính xác 14 Ngôi Sao Vàng ⭐!'
+    exp: 'Đáp án: 14 Ngôi Sao ⭐'
   },
 
-  // ==================== ROUND 3: BẮT TREND & SỰ KIỆN 2026 — TRẮC NGHIỆM + NỐI CẶP (10 câu · x1.5) ====================
+  // ==================== ROUND 3: BẮT TREND 2026 — 30s/CÂU (10 câu · x1.5) ====================
   {
-    round: 3, type: 'mcq', time: 18,
-    q: 'Trào lưu mạng xã hội cực viral "Làm HDPE là ngon luôn!" bắt nguồn từ ngành nghề nào — và HDPE thực chất là gì?',
+    round: 3, type: 'mcq', time: 30,
+    q: 'Trong trend "Làm HDPE là ngon luôn!", HDPE thực chất là gì?',
     opts: [
-      'Một loại tiền điện tử / cổ phiếu công nghệ tăng giá mạnh',
-      'Một loại nhựa công nghiệp siêu bền (High-Density Polyethylene) dùng làm ống nước, can nhựa',
-      'Một mô hình bán đồ uống healthy gây sốt trên TikTok Shop',
-      'Một công cụ AI tự động dựng video ngắn'
+      'Một loại tiền điện tử tăng giá mạnh',
+      'Nhựa công nghiệp siêu bền làm ống nước, can nhựa',
+      'Mô hình bán đồ uống healthy trên TikTok Shop',
+      'Công cụ AI tự động dựng video ngắn'
     ],
     ans: 1,
-    exp: 'HDPE (High-Density Polyethylene) là nhựa mật độ cao chuyên làm ống nước, can nhựa. Câu chốt "Làm HDPE là ngon luôn!" trên TikTok biến nó thành meme vạn năng chỉ mọi kèo "ổn áp"!'
+    exp: 'HDPE là nhựa làm ống nước, can nhựa'
   },
   {
-    round: 3, type: 'mcq', time: 19,
-    q: 'Nhìn lại mùa mưa bão năm 2026 trên Biển Đông, hiện tượng bất thường hiếm gặp nhất (lần đầu lặp lại sau gần 25 năm kể từ 2002) là gì?',
+    round: 3, type: 'mcq', time: 30,
+    q: 'Mùa mưa bão 2026 trên Biển Đông có hiện tượng bất thường nào?',
     opts: [
-      'Có hơn 15 cơn bão dồn dập đổ bộ liên tiếp vào miền Trung',
-      'Tháng 10 và tháng 11 (cao điểm mùa bão) hoàn toàn vắng bóng bão và áp thấp nhiệt đới',
-      'Bão xuất hiện dày đặc ngay từ tháng 1 đến tháng 4 đầu năm',
-      'Cả năm 2026 không có lấy một cơn bão hay áp thấp nhiệt đới nào'
+      'Hơn 15 cơn bão đổ bộ dồn dập miền Trung',
+      'Tháng 10 và tháng 11 hoàn toàn vắng bóng bão',
+      'Bão xuất hiện dày đặc từ tháng 1 đến tháng 4',
+      'Cả năm 2026 không có cơn bão nào'
     ],
     ans: 1,
-    exp: 'Do ảnh hưởng El Nino cường độ mạnh, mùa bão Biển Đông 2026 rất ít bão (chỉ khoảng 5–6 cơn) và đặc biệt tháng 10–11 hoàn toàn vắng bóng bão — cực kỳ hiếm gặp!'
-  },
-
-  // --- 4 câu TRẮC NGHIỆM TREND & HR 2026 ---
-  {
-    round: 3, type: 'mcq', time: 18,
-    q: 'Trên mạng xã hội năm 2026, cụm từ "Lò vi sóng" được Gen Z dùng để chỉ kiểu mối quan hệ nào?',
-    opts: [
-      'Tình yêu sét đánh, vừa gặp đã "nóng" ngay',
-      'Mối quan hệ hợp – tan, chia tay rồi lại quay lại "hâm nóng" liên tục',
-      'Người yêu hay nổi nóng, dễ bùng nổ vô cớ',
-      'Yêu xa chỉ tương tác qua màn hình điện thoại'
-    ],
-    ans: 1,
-    exp: '"Lò vi sóng" lọt top từ khóa tìm kiếm Gen Z 2026 — chỉ những mối quan hệ hợp rồi tan, liên tục quay lại hâm nóng!'
+    exp: 'Tháng 10–11 năm 2026 hoàn toàn vắng bão'
   },
   {
-    round: 3, type: 'mcq', time: 18,
-    q: 'Khi Gen Z nhắn "Phải Ủ TÊ trước khi mở mail sếp / xem kết quả KPI", từ "Ủ tê" năm 2026 mang nghĩa gì?',
+    round: 3, type: 'mcq', time: 30,
+    q: 'Trên MXH 2026, "Lò vi sóng" chỉ kiểu mối quan hệ nào?',
     opts: [
-      'Đi ngủ một giấc sâu cho quên hết áp lực',
-      'Chuẩn bị sẵn tâm lý vững vàng trước cú sốc hay "kiếp nạn" sắp ập tới',
-      'Bật chế độ máy bay, "seen" nhưng không trả lời',
-      'Uống cà phê đậm đặc để chạy deadline xuyên đêm'
+      'Tình yêu sét đánh, vừa gặp đã thích ngay',
+      'Chia tay rồi lại quay lại "hâm nóng" liên tục',
+      'Người yêu hay nổi nóng vô cớ',
+      'Yêu xa chỉ tương tác qua điện thoại'
     ],
     ans: 1,
-    exp: '"Ủ tê" được giới trẻ 2026 dùng mỗi khi cần chuẩn bị tâm lý đỡ sốc trước tin dữ hoặc kết quả căng thẳng!'
+    exp: 'Lò vi sóng = hợp tan, quay lại hâm nóng liên tục'
   },
   {
-    round: 3, type: 'mcq', time: 18,
-    q: 'Trong từ điển Gen Z 2026, từ "Lốp" (không phải bộ phận xe cộ) được dùng để chỉ ai?',
+    round: 3, type: 'mcq', time: 30,
+    q: 'Khi Gen Z nhắn "Phải ủ tê trước khi xem KPI", "Ủ tê" nghĩa là gì?',
     opts: [
-      'Người luôn đứng ra gánh team khi chạy dự án gấp',
-      'Người dự phòng trong tình cảm — luôn kề bên nhưng không có danh phận',
-      'Đồng nghiệp hay đi trễ và xin về sớm nhất văn phòng',
-      'Người yêu cũ bỗng dưng nhắn tin vay tiền cuối năm'
+      'Đi ngủ một giấc sâu cho quên áp lực',
+      'Chuẩn bị sẵn tâm lý trước cú sốc sắp ập tới',
+      'Bật chế độ máy bay, seen không trả lời',
+      'Uống cà phê đậm để chạy deadline xuyên đêm'
     ],
     ans: 1,
-    exp: '"Lốp" (lốp dự phòng) lọt top từ điển Gen Z 2026 — chỉ người luôn có mặt khi cần nhưng chẳng bao giờ có danh phận chính thức!'
+    exp: 'Ủ tê = chuẩn bị tâm lý đỡ sốc'
   },
   {
-    round: 3, type: 'mcq', time: 19,
-    q: 'Trong từ điển tuyển dụng 2026, khái niệm "Ghost Jobs" (Việc làm ma) ám chỉ điều gì?',
+    round: 3, type: 'mcq', time: 30,
+    q: 'Trong từ điển Gen Z 2026, từ "Lốp" dùng để chỉ ai?',
     opts: [
-      'Công việc làm ca đêm hoàn toàn từ 22h đến 6h sáng',
-      'Tin tuyển dụng đăng lên nhưng công ty KHÔNG có ý định tuyển thật',
-      'Ứng viên nhận Offer xong bỗng biến mất ngày đầu đi làm',
-      'Vị trí công việc do AI vận hành tự động 100%'
+      'Người luôn gánh team khi chạy dự án gấp',
+      'Người dự phòng trong tình cảm, không có danh phận',
+      'Đồng nghiệp hay đi trễ và xin về sớm',
+      'Người yêu cũ nhắn tin vay tiền cuối năm'
     ],
     ans: 1,
-    exp: '"Ghost Jobs" (Việc làm ma) là thuật ngữ HR nổi cộm 2026 chỉ các tin tuyển dụng ảo đăng để quảng bá thương hiệu hoặc gom kho CV!'
+    exp: 'Lốp = lốp dự phòng trong tình cảm'
+  },
+  {
+    round: 3, type: 'mcq', time: 30,
+    q: 'Trong tuyển dụng 2026, "Ghost Jobs" ám chỉ điều gì?',
+    opts: [
+      'Công việc làm ca đêm từ 22h đến 6h sáng',
+      'Tin tuyển dụng đăng lên nhưng không tuyển thật',
+      'Ứng viên nhận Offer xong biến mất ngày đầu',
+      'Vị trí công việc do AI vận hành 100%'
+    ],
+    ans: 1,
+    exp: 'Ghost Jobs = tin tuyển dụng ảo, không tuyển thật'
   },
 
-  // --- 2 câu NỐI CẶP TỪ ĐIỂN 2026 ---
+  // --- 2 câu NỐI CẶP 1-2-3-4 <-> A-B-C-D CÓ ĐƯỜNG KẺ ---
   {
-    round: 3, type: 'match', time: 26,
-    q: 'Chạm cột Trái rồi chạm nghĩa tương ứng ở cột Phải để nối đúng 4 từ/cụm từ hot nhất 2026:',
+    round: 3, type: 'match', time: 30,
+    q: 'Nối 1–4 với nghĩa tương ứng A–D của 4 từ hot 2026:',
     left: ['Khê', 'Nhiệm vụ hệ thống', 'Peak', 'Cổ điển, tôn trọng'],
     right: [
-      'Tình huống rắc rối, trễ nải dở khóc dở cười',
-      'Thử thách ngẫu nhiên đời thường như game',
-      'Trạng thái đạt đỉnh cao, xuất sắc hết nước chấm',
-      'Khen giá trị truyền thống, xử lý chắc chắn'
+      'Rắc rối, trễ nải dở khóc dở cười',
+      'Thử thách bất ngờ đời thường như game',
+      'Đạt đỉnh cao, xuất sắc hết nước chấm',
+      'Khen giá trị chuẩn mực, chắc chắn'
     ],
     rightOrder: [2, 0, 3, 1],
-    exp: 'Chuẩn từ điển 2026: Khê (rắc rối) · Nhiệm vụ hệ thống (quest đời thường) · Peak (đỉnh cao) · Cổ điển, tôn trọng (Classic, respect)!'
+    exp: '1-B · 2-D · 3-A · 4-C'
   },
   {
-    round: 3, type: 'match', time: 26,
-    q: 'Chạm nối đúng 4 thuật ngữ công sở & tuyển dụng nổi bật năm 2026 với đúng định nghĩa:',
+    round: 3, type: 'match', time: 30,
+    q: 'Nối 1–4 với nghĩa tương ứng A–D của 4 từ công sở 2026:',
     left: ['Coffee Badging', 'Quiet Cracking', 'Candidate Ghosting', 'Prompt Injection'],
     right: [
-      'Đến văn phòng quẹt thẻ uống cà phê rồi chuồn về',
-      'Kiệt sức tột độ nhưng vẫn cố gồng làm KPI',
-      'Ứng viên nhận Offer xong bốc hơi không dấu vết',
-      'Giấu câu lệnh chữ trắng trong CV để lừa AI'
+      'Đến quẹt thẻ uống cà phê rồi chuồn về',
+      'Kiệt sức nhưng vẫn cố gồng chạy KPI',
+      'Ứng viên nhận Offer xong bốc hơi',
+      'Giấu chữ trắng trong CV để lừa AI'
     ],
     rightOrder: [1, 3, 0, 2],
-    exp: 'Bộ tứ thuật ngữ công sở & HR đình đám 2026 — nối đúng 4/4 chứng tỏ bạn cực kỳ "bắt mạch" thời cuộc!'
+    exp: '1-C · 2-A · 3-D · 4-B'
   },
 
-  // --- 2 câu TRẮC NGHIỆM TREND GIỚI TRẺ 2026 ---
   {
-    round: 3, type: 'mcq', time: 18,
-    q: 'Trên mạng xã hội năm 2026, cụm từ "Trùng sinh tôi vào chùa quét lá đa" (hoặc "Trùng sinh chắc luôn") thường được giới trẻ dùng trong ngữ cảnh nào?',
+    round: 3, type: 'mcq', time: 30,
+    q: 'Câu "Trùng sinh tôi vào chùa quét lá đa" dùng trong ngữ cảnh nào?',
     opts: [
-      'Rủ bạn bè đi du lịch tâm linh dịp đầu năm mới',
-      'Muốn "rũ bỏ bụi trần" tìm bình yên sau kiếp nạn, hoặc ám chỉ ai đó đoán trúng phóc như sống lại lần 2',
-      'Chê một bộ phim cổ trang có kịch bản quá dài dòng',
-      'Khoe vừa dọn sạch nhà cửa chuẩn bị đón năm mới'
+      'Rủ bạn bè đi du lịch tâm linh đầu năm',
+      'Muốn "rũ bỏ bụi trần" sau kiếp nạn hoặc khen ai đoán như thần',
+      'Chê một bộ phim cổ trang quá dài dòng',
+      'Khoe vừa dọn sạch nhà cửa đón năm mới'
     ],
     ans: 1,
-    exp: 'Lấy cảm hứng từ truyện trọng sinh, câu viral 2026 này được Gen Z dùng mỗi khi "mệt mỏi trần gian" hoặc khen ai đoán đúng như thần!'
+    exp: 'Dùng khi mệt mỏi muốn "rũ bỏ bụi trần" hoặc khen đoán chuẩn'
   },
   {
-    round: 3, type: 'mcq', time: 18,
-    q: 'Câu nói cửa miệng viral năm 2026 "Bạn ấy đã nói vậy rồi thì OK đi" thể hiện thái độ nào của giới trẻ?',
+    round: 3, type: 'mcq', time: 30,
+    q: 'Câu viral "Bạn ấy đã nói vậy rồi thì OK đi" thể hiện thái độ nào?',
     opts: [
-      'Hoàn toàn đồng tình và cực kỳ ngưỡng mộ ý kiến của đối phương',
-      'Bất lực toàn tập trước ý kiến khó hiểu/thiếu logic, đồng ý cho qua đỡ phải tranh cãi',
-      'Rủ rê bạn bè lập hội cùng tham gia một trò chơi mới',
-      'Chốt đơn mua hàng siêu tốc trên phiên livestream'
+      'Hoàn toàn đồng tình và ngưỡng mộ đối phương',
+      'Bất lực trước ý kiến khó hiểu, gật đầu cho qua đỡ cãi',
+      'Rủ bạn bè lập hội chơi game mới',
+      'Chốt đơn mua hàng siêu tốc trên livestream'
     ],
     ans: 1,
-    exp: '"Bạn ấy đã nói vậy rồi thì OK đi" là câu nói viral 2026 mang năng lượng bất lực cực hài — gật đầu cho qua để giữ bình yên!'
+    exp: 'Bất lực cực hài — gật đầu cho qua đỡ tranh cãi'
   },
 
-  // ==================== ROUND 4: XẾP THỨ TỰ THẦN TỐC — KHÔNG GỢI Ý (5 câu khó · x1.5) ====================
+  // ==================== ROUND 4: XẾP THỨ TỰ THẦN TỐC (5 câu · x1.5) ====================
   {
-    round: 4, type: 'order', time: 24,
-    q: 'Sắp xếp 4 quốc gia châu Á sau theo DIỆN TÍCH lãnh thổ từ NHỎ NHẤT → LỚN NHẤT:',
+    round: 4, type: 'order', time: 25,
+    q: 'Xếp 4 nước theo DIỆN TÍCH từ NHỎ → LỚN:',
     items: [
       '🇸🇬 Singapore',
       '🇰🇷 Hàn Quốc',
@@ -970,11 +1187,11 @@ const QUESTIONS = [
       '🇯🇵 Nhật Bản'
     ],
     displayOrder: [2, 0, 3, 1],
-    exp: 'Rất nhiều người tưởng Nhật Bản nhỏ hơn Việt Nam! Thực tế: Singapore (~734 km²) → Hàn Quốc (~100.210 km²) → Việt Nam (~331.212 km²) → Nhật Bản (~377.975 km²)!'
+    exp: 'Singapore → Hàn Quốc → Việt Nam → Nhật Bản'
   },
   {
     round: 4, type: 'order', time: 25,
-    q: 'Xếp 4 công trình biểu tượng bắn pháo hoa đêm 31/12 theo CHIỀU CAO từ THẤP NHẤT → CAO NHẤT:',
+    q: 'Xếp 4 công trình theo CHIỀU CAO từ THẤP → CAO:',
     items: [
       '🗽 Tượng Nữ thần Tự do',
       '🗼 Tháp Eiffel',
@@ -982,56 +1199,56 @@ const QUESTIONS = [
       '🌆 Tháp Burj Khalifa'
     ],
     displayOrder: [1, 3, 0, 2],
-    exp: 'Chuẩn chiều cao: Nữ thần Tự do (~93m) → Tháp Eiffel (~330m) → Landmark 81 (~461m) → Burj Khalifa (828m)!'
-  },
-  {
-    round: 4, type: 'order', time: 26,
-    q: 'Sắp xếp 4 ngày kỷ niệm Quốc tế sau theo đúng thứ tự diễn ra trong năm Dương lịch (SỚM → MUỘN):',
-    items: [
-      '🌍 Ngày Trái Đất',
-      '🌿 Ngày Môi trường Thế giới',
-      '🧠 Ngày Sức khỏe Tâm thần Thế giới',
-      '👔 Ngày Quốc tế Đàn ông'
-    ],
-    displayOrder: [2, 0, 3, 1],
-    exp: 'Chuẩn lịch Dương: Ngày Trái Đất (22/04) → Môi trường Thế giới (05/06) → Sức khỏe Tâm thần (10/10) → Quốc tế Đàn ông (19/11)!'
+    exp: 'Nữ thần Tự do → Eiffel → Landmark 81 → Burj Khalifa'
   },
   {
     round: 4, type: 'order', time: 25,
-    q: 'Sắp xếp 4 cột mốc công nghệ làm thay đổi thế giới sau theo thứ tự RA MẮT từ CŨ NHẤT → MỚI NHẤT:',
+    q: 'Xếp 4 ngày Quốc tế trong năm từ SỚM → MUỘN:',
     items: [
-      '📱 iPhone thế hệ đầu tiên',
-      '📸 Mạng xã hội Instagram',
-      '🎵 TikTok phiên bản quốc tế',
-      '🤖 Trợ lý AI ChatGPT'
-    ],
-    displayOrder: [3, 1, 0, 2],
-    exp: 'Thứ tự lịch sử công nghệ: iPhone (2007) → Instagram (2010) → TikTok quốc tế (2017–2018) → ChatGPT (11/2022)!'
-  },
-  {
-    round: 4, type: 'order', time: 26,
-    q: 'Xếp đúng 4 chặng vòng đời 1 ứng viên thành đồng nghiệp chính thức:',
-    items: [
-      '🔍 Sourcing & Sàng lọc hồ sơ',
-      '💬 Phỏng vấn Chuyên môn & Văn hóa',
-      '🤝 Đàm phán lương & Ký Thư mời',
-      '🎉 Onboarding & Đánh giá Thử việc'
+      '🌍 Ngày Trái Đất',
+      '🌿 Ngày Môi trường Thế giới',
+      '🧠 Ngày Sức khỏe Tâm thần',
+      '👔 Ngày Quốc tế Đàn ông'
     ],
     displayOrder: [2, 0, 3, 1],
-    exp: 'Chuẩn phễu tuyển dụng: Sourcing/Screening → Interview → Offer & Negotiation → Onboarding!'
+    exp: 'Trái Đất (22/4) → Môi trường (5/6) → Tâm thần (10/10) → Đàn ông (19/11)'
+  },
+  {
+    round: 4, type: 'order', time: 25,
+    q: 'Xếp 4 mốc công nghệ ra mắt từ CŨ → MỚI:',
+    items: [
+      '📱 iPhone đầu tiên',
+      '📸 Instagram',
+      '🎵 TikTok quốc tế',
+      '🤖 ChatGPT'
+    ],
+    displayOrder: [3, 1, 0, 2],
+    exp: 'iPhone (2007) → Instagram (2010) → TikTok (2017) → ChatGPT (2022)'
+  },
+  {
+    round: 4, type: 'order', time: 25,
+    q: 'Xếp 4 bước tuyển dụng từ ĐẦU → CUỐI:',
+    items: [
+      '🔍 Sàng lọc hồ sơ',
+      '💬 Phỏng vấn',
+      '🤝 Đàm phán & Ký Offer',
+      '🎉 Onboarding thử việc'
+    ],
+    displayOrder: [2, 0, 3, 1],
+    exp: 'Sàng lọc → Phỏng vấn → Offer → Onboarding'
   }
 ];
 
 const PRIZES = ['150.000đ', '100.000đ', '50.000đ', '50.000đ', '50.000đ', '0đ'];
-const QUICK_EMOJIS = ['🎆','🎉','🥂','🍾','🎊','✨','🌟','🔥','⚡','🎯','🏆','💎','🚀','😎','🥳','🤩','🤑','🦊','🐼','🦁','🐯','👑','🎸','🎶'];
+const QUICK_EMOJIS = ['🐱','🐶','🦊','🐼','🦁','🐯','🐰','🐻','🐨','🐸','🦄','🐧','🦋','🐝','🐳','🐙','🌸','🌻','🌹','🍀','⭐','🌟','🌙','👑'];
 const BOT_POOL = [
   {id:'bot1', name:'Thảo HR', av:'🦊'},
-  {id:'bot2', name:'Minh Săn CV', av:'😎'},
-  {id:'bot3', name:'Linh Pháo Hoa', av:'🎆'},
-  {id:'bot4', name:'Tuấn Countdown', av:'🥂'},
-  {id:'bot5', name:'Vy Bắt Trend', av:'🔥'}
+  {id:'bot2', name:'Minh Săn CV', av:'🐼'},
+  {id:'bot3', name:'Linh Star', av:'⭐'},
+  {id:'bot4', name:'Tuấn Lion', av:'🦁'},
+  {id:'bot5', name:'Vy Sakura', av:'🌸'}
 ];
-const SHAPES = ['▲','◆','●','■'];
+const SHAPES = ['A','B','C','D'];
 
 /* =====================================================================
    UTILITIES, TEXT NORMALIZER, SEEDED MATRIX & AUDIO/VOICE
@@ -1807,7 +2024,7 @@ function renderQuestionStage(q, qIdx, interactive, onSubmit, onProgress){
         overlay = '<div class="sil-grid" id="silGrid">' + Array.from({length: 16}, (_, i) => '<div class="sil-tile" data-i="' + i + '">?</div>').join('') + '</div>';
       }
       const media = q.imgKey ? '<img src="' + IMG[q.imgKey] + '" alt="">' : ART[q.art];
-      const portCls = (q.imgKey === 'pele' || q.imgKey === 'einstein') ? ' port' : '';
+      const portCls = (q.imgKey === 'pele' || q.imgKey === 'einstein' || q.isPort) ? ' port' : '';
       visHTML = '<div class="vis-card' + portCls + '" id="visCard">' + media + overlay + '</div>';
     }
     $('stage').innerHTML = head +
@@ -1833,19 +2050,23 @@ function renderQuestionStage(q, qIdx, interactive, onSubmit, onProgress){
     }
 
     if (q.type === 'silhouette'){
+      // Outside-in progressive reveal: corners/edges open first, center face tiles open gradually later
       const rng = mulberry32(qIdx * 97 + 77);
-      const order = Array.from({length: 16}, (_, i) => i).sort(() => rng() - .5);
+      const outer = [0, 3, 12, 15, 1, 2, 4, 7, 8, 11, 13, 14].sort(() => rng() - .5);
+      const center = [5, 6, 9, 10].sort(() => rng() - .5);
+      const order = [...outer.slice(0, 8), center[0], outer[8], outer[9], center[1], outer[10], center[2], outer[11], center[3]];
       let k = 0;
       const openOne = () => {
+        if (k >= order.length) return;
         const idxTile = order[k++];
         const el = document.querySelector('#silGrid .sil-tile[data-i="' + idxTile + '"]');
         if (el) el.classList.add('open');
       };
       openOne(); openOne();
       const iv = setInterval(() => {
-        if (k >= 14) return clearInterval(iv);
+        if (k >= 15) return clearInterval(iv);
         openOne();
-      }, Math.max(850, Math.floor((q.time * 780) / 13)));
+      }, Math.max(1500, Math.floor((q.time * 880) / 14)));
       stageCleanups.push(() => clearInterval(iv));
     }
 
@@ -1915,7 +2136,7 @@ function renderQuestionStage(q, qIdx, interactive, onSubmit, onProgress){
           '<div class="puz-tray-box"><div class="puz-tray-lbl">⬆ KÉO HOẶC CHẠM MẢNH TỪ DƯỚI ĐƯA LÊN GHÉP VÀO KHUNG</div><div class="puz-tray" id="puzTray"></div></div>' +
         '</div>' +
         '<div style="display:flex;flex-direction:column;gap:10px;align-items:center">' +
-          '<div class="puz-ref"><div style="font-size:11.5px;color:var(--gold);font-weight:800;margin-bottom:4px">ẢNH MẪU</div>' + puzzleFullSVG() + '</div>' +
+          '<div class="puz-ref"><div style="font-size:11.5px;color:var(--gold);font-weight:800;margin-bottom:4px">ẢNH MẪU</div>' + puzzleFullSVG(q) + '</div>' +
           (IS_HOST ? '<div class="live-feed" id="liveFeed"><h4>⚡ Tiến độ trực tiếp</h4><div class="muted" style="font-size:13px">Đang chờ người chơi ghép...</div></div>' : '<div class="ans-hint" id="puzProg">Kéo hoặc chạm mảnh dưới đưa lên khung!</div>') +
         '</div>' +
       '</div><div id="revViz"></div>';
@@ -1976,7 +2197,7 @@ function renderQuestionStage(q, qIdx, interactive, onSubmit, onProgress){
             dragging = true;
             ghost = document.createElement('div');
             ghost.className = 'puz-ghost';
-            ghost.innerHTML = puzzlePieceSVG(piece);
+            ghost.innerHTML = puzzlePieceSVG(q, piece);
             document.body.appendChild(ghost);
           }
           if (dragging && ghost){
@@ -2022,7 +2243,7 @@ function renderQuestionStage(q, qIdx, interactive, onSubmit, onProgress){
         const isSel = sel && sel.from === 'board' && sel.slot === slot;
         const filled = piece !== -1;
         return '<button class="puz-slot' + (filled ? ' filled' : '') + (piece === slot ? ' ok' : '') + (isSel ? ' sel' : '') + '" data-slot="' + slot + '"' + (!interactive || solved ? ' disabled' : '') + '>' +
-          (filled ? puzzlePieceSVG(piece) : (slot + 1)) +
+          (filled ? puzzlePieceSVG(q, piece) : (slot + 1)) +
         '</button>';
       }).join('');
 
@@ -2030,7 +2251,7 @@ function renderQuestionStage(q, qIdx, interactive, onSubmit, onProgress){
         ? tray.map(piece => {
             const isSel = sel && sel.from === 'tray' && sel.piece === piece;
             return '<button class="puz-piece' + (isSel ? ' sel' : '') + '" data-piece="' + piece + '"' + (!interactive || solved ? ' disabled' : '') + '>' +
-              puzzlePieceSVG(piece) +
+              puzzlePieceSVG(q, piece) +
             '</button>';
           }).join('')
         : '<span class="muted" style="font-size:13px">' + (solved ? '🏆 Đã ghép hoàn chỉnh!' : 'Đã đặt hết mảnh lên khung · Chạm mảnh trên khung để đổi chỗ hoặc nhấc xuống!') + '</span>';
@@ -2205,21 +2426,49 @@ function renderQuestionStage(q, qIdx, interactive, onSubmit, onProgress){
     }
   }
 
-  // --- 8. ROUND 3: MATCH PAIRS (4 Cặp Trái ↔ Phải) ---
+  // --- 8. ROUND 3: MATCH PAIRS (Nối 1-2-3-4 <-> A-B-C-D CÓ ĐƯỜNG KẺ SVG) ---
   else if (q.type === 'match'){
     const pairs = [-1, -1, -1, -1]; // pairs[leftIdx] = rightOrigIdx
     let actL = -1;
-    const labels = ['A','B','C','D'];
+    const leftLabels = ['1','2','3','4'];
+    const rightLabels = ['A','B','C','D'];
+    const lineColors = ['#ff5c5c','#60a5fa','#fbbf24','#34d399'];
+
     $('stage').innerHTML = head +
-      '<div class="mwrap">' +
+      '<div class="mwrap" id="mWrap">' +
+        '<svg class="mlines" id="mLines"></svg>' +
         '<div class="mcol" id="mLeft">' + q.left.map((t, i) =>
-          '<button class="mitem" data-l="' + i + '"' + (!interactive ? ' disabled' : '') + '><span class="mbadge">' + labels[i] + '</span><span>' + esc(t) + '</span></button>'
+          '<button class="mitem" data-l="' + i + '"' + (!interactive ? ' disabled' : '') + '><span class="mbadge">' + leftLabels[i] + '</span><span>' + esc(t) + '</span></button>'
         ).join('') + '</div>' +
-        '<div class="mcol" id="mRight">' + q.rightOrder.map(origR =>
-          '<button class="mitem" data-r="' + origR + '"' + (!interactive ? ' disabled' : '') + '><span class="mbadge">?</span><span>' + esc(q.right[origR]) + '</span></button>'
+        '<div class="mcol" id="mRight">' + q.rightOrder.map((origR, pos) =>
+          '<button class="mitem" data-r="' + origR + '" data-rlbl="' + rightLabels[pos] + '"' + (!interactive ? ' disabled' : '') + '><span class="mbadge">' + rightLabels[pos] + '</span><span>' + esc(q.right[origR]) + '</span></button>'
         ).join('') + '</div>' +
       '</div>' +
-      (interactive ? '<div class="oacts" id="mActs"><button class="btn ghost small" id="mReset">↺ Nối lại</button><button class="btn gold" id="mSub" disabled>✓ CHỐT 4 CẶP (0/4)</button></div>' : '<div class="muted" style="font-size:15px">Mọi người đang chạm nối 4 cặp Trái ↔ Phải trên điện thoại...</div>');
+      (interactive ? '<div class="oacts" id="mActs"><button class="btn ghost small" id="mReset">↺ Nối lại</button><button class="btn gold" id="mSub" disabled>✓ GỬI (0/4)</button></div>' : '<div class="muted" style="font-size:15px">Mọi người đang nối 1–4 với A–D trên điện thoại...</div>');
+
+    const drawMatchLines = (pairList) => {
+      const wrap = $('mWrap'), svg = $('mLines');
+      if (!wrap || !svg) return;
+      const wr = wrap.getBoundingClientRect();
+      svg.setAttribute('viewBox', '0 0 ' + Math.max(1, wr.width) + ' ' + Math.max(1, wr.height));
+      let paths = '';
+      pairList.forEach((ro, li) => {
+        if (ro === -1) return;
+        const lEl = wrap.querySelector('#mLeft .mitem[data-l="' + li + '"]');
+        const rEl = wrap.querySelector('#mRight .mitem[data-r="' + ro + '"]');
+        if (!lEl || !rEl) return;
+        const lr = lEl.getBoundingClientRect(), rr = rEl.getBoundingClientRect();
+        const x1 = lr.right - wr.left, y1 = lr.top + lr.height / 2 - wr.top;
+        const x2 = rr.left - wr.left, y2 = rr.top + rr.height / 2 - wr.top;
+        const cx = (x1 + x2) / 2;
+        const col = lineColors[li % 4];
+        paths += '<path d="M' + x1 + ' ' + y1 + ' C' + cx + ' ' + y1 + ',' + cx + ' ' + y2 + ',' + x2 + ' ' + y2 + '" fill="none" stroke="' + col + '" stroke-width="3.5" stroke-linecap="round"/>' +
+          '<circle cx="' + x1 + '" cy="' + y1 + '" r="4.5" fill="' + col + '"/>' +
+          '<circle cx="' + x2 + '" cy="' + y2 + '" r="4.5" fill="' + col + '"/>';
+      });
+      svg.innerHTML = paths;
+    };
+    window._drawMatchLines = drawMatchLines;
 
     if (interactive){
       const refreshM = () => {
@@ -2231,12 +2480,17 @@ function renderQuestionStage(q, qIdx, interactive, onSubmit, onProgress){
           const ro = +b.dataset.r;
           const owner = pairs.indexOf(ro);
           b.className = 'mitem' + (owner !== -1 ? ' p' + owner : '');
-          b.querySelector('.mbadge').textContent = owner !== -1 ? labels[owner] : '?';
+          b.querySelector('.mbadge').textContent = b.dataset.rlbl;
         });
         const cnt = pairs.filter(x => x !== -1).length;
         $('mSub').disabled = cnt !== 4;
-        $('mSub').textContent = cnt === 4 ? '✓ CHỐT 4 CẶP NGAY!' : '✓ CHỐT 4 CẶP (' + cnt + '/4)';
+        $('mSub').textContent = cnt === 4 ? '✓ GỬI 4 CẶP' : '✓ GỬI (' + cnt + '/4)';
+        requestAnimationFrame(() => drawMatchLines(pairs));
       };
+      const onResize = () => drawMatchLines(pairs);
+      addEventListener('resize', onResize);
+      stageCleanups.push(() => removeEventListener('resize', onResize));
+
       document.querySelectorAll('#mLeft .mitem').forEach(b => {
         b.onclick = () => { Snd.tap(); actL = +b.dataset.l; refreshM(); };
       });
@@ -2245,7 +2499,6 @@ function renderQuestionStage(q, qIdx, interactive, onSubmit, onProgress){
           if (actL === -1){ actL = pairs.indexOf(-1); if (actL === -1) return; }
           const ro = +b.dataset.r;
           Snd.tap();
-          // Unlink if already paired elsewhere
           const prev = pairs.indexOf(ro);
           if (prev !== -1) pairs[prev] = -1;
           pairs[actL] = ro;
@@ -2256,7 +2509,7 @@ function renderQuestionStage(q, qIdx, interactive, onSubmit, onProgress){
       $('mReset').onclick = () => { pairs.fill(-1); actL = 0; refreshM(); };
       $('mSub').onclick = () => {
         document.querySelectorAll('#mLeft .mitem, #mRight .mitem').forEach(b => b.disabled = true);
-        $('mReset').disabled = true; $('mSub').disabled = true; $('mSub').textContent = '✓ ĐÃ CHỐT 4 CẶP';
+        $('mReset').disabled = true; $('mSub').disabled = true; $('mSub').textContent = '✓ ĐÃ GỬI';
         onSubmit([...pairs]);
       };
       actL = 0; refreshM();
@@ -2392,9 +2645,10 @@ function renderRevealOverlay(q, stats){
   }
   else if (q.type === 'match'){
     if ($('mActs')) $('mActs').style.display = 'none';
-    const labels = ['A','B','C','D'];
-    if ($('mLeft')) $('mLeft').innerHTML = q.left.map((t, i) => '<div class="mitem p' + i + '"><span class="mbadge">' + labels[i] + '</span><span>' + esc(t) + '</span></div>').join('');
-    if ($('mRight')) $('mRight').innerHTML = q.right.map((t, i) => '<div class="mitem p' + i + '"><span class="mbadge">' + labels[i] + '</span><span>' + esc(t) + '</span></div>').join('');
+    const leftLabels = ['1','2','3','4'], rightLabels = ['A','B','C','D'];
+    if ($('mLeft')) $('mLeft').innerHTML = q.left.map((t, i) => '<div class="mitem p' + i + '" data-l="' + i + '"><span class="mbadge">' + leftLabels[i] + '</span><span>' + esc(t) + '</span></div>').join('');
+    if ($('mRight')) $('mRight').innerHTML = q.rightOrder.map((origR, pos) => '<div class="mitem p' + origR + '" data-r="' + origR + '"><span class="mbadge">' + rightLabels[pos] + '</span><span>' + esc(q.right[origR]) + '</span></div>').join('');
+    if (window._drawMatchLines) requestAnimationFrame(() => window._drawMatchLines([0, 1, 2, 3]));
   }
   else if (q.type === 'order'){
     const ol = $('olist'); if (!ol) return;
@@ -2859,7 +3113,7 @@ function hostFinal(){
 /* =====================================================================
    PLAYER ENGINE
    ===================================================================== */
-const P = {id: '', name: '', av: '🎆', idx: -1, qid: '', startAt: 0, picked: null, tick: null, joined: false, score: 0, streak: 0};
+const P = {id: '', name: '', av: '🐱', idx: -1, qid: '', startAt: 0, picked: null, tick: null, joined: false, score: 0, streak: 0};
 
 function playerInit(){
   document.body.classList.add('player'); onMsg = playerMsg;
@@ -2875,7 +3129,7 @@ function playerInit(){
     const b = document.createElement('button'); b.type = 'button'; b.textContent = e;
     b.onclick = () => { $('custom').value = ''; setAvatar(e); }; $('emojis').appendChild(b);
   });
-  setAvatar(savedAv || '🎆');
+  setAvatar(savedAv || '🐱');
   if (savedName) $('name').value = savedName;
 
   $('custom').addEventListener('input', () => {
@@ -2892,11 +3146,11 @@ function playerInit(){
     $('roomRow').style.display = '';
   } else {
     $('pRoomBadge').style.display = '';
-    $('pRoomBadge').textContent = '⏳ Đang kết nối Phòng #' + ROOM + '...';
+    $('pRoomBadge').textContent = '⏳ Phòng #' + ROOM;
     watchNetStatus(ok => {
       $('pRoomBadge').textContent = ok
-        ? '🟢 Phòng #' + ROOM + ' · Đã kết nối online'
-        : '🟡 Phòng #' + ROOM + ' · Đang kết nối...';
+        ? '🟢 Phòng #' + ROOM
+        : '🟡 Phòng #' + ROOM;
     });
     listen();
   }
@@ -3017,15 +3271,15 @@ function pStartQ(m){
     sketch: 'Đoán càng sớm điểm càng cao — gõ ngay khi nhận ra!',
     silhouette: 'Ô mờ đang mở dần — gõ tên nhân vật thật nhanh!',
     scramble: 'Chạm chọn đúng 4 mảnh theo thứ tự (tránh 2 mảnh bẫy)!',
-    puzzle: 'Kéo (hoặc chạm) từng mảnh từ khay dưới đưa lên ghép tranh Van Gogh!',
+    puzzle: 'Kéo (hoặc chạm) từng mảnh từ khay dưới đưa lên ghép tranh mẫu!',
     stack: 'Dùng tay kéo từng viên đá cuội xếp chồng đứng vững 4 cục!',
     count_input: 'Đếm thật chuẩn bất chấp đèn nhấp nháy rồi gõ số!',
     mcq: 'Chạm nhanh vào 1 trong 4 đáp án!',
     voice_mcq: 'Nghe kỹ đoạn voice trên loa (hoặc bấm Phát Voice) rồi chọn!',
     flag: 'Phản xạ cực nhanh: RED FLAG hay GREEN FLAG?',
-    match: 'Chạm cột Trái rồi chạm nghĩa tương ứng bên Phải để nối 4 cặp!',
+    match: 'Chạm 1–4 bên Trái rồi chạm nghĩa A–D tương ứng bên Phải!',
     crowd: 'Đoán xem ĐÔNG NGƯỜI NHẤT trong phòng sẽ chọn câu nào!',
-    order: 'Chạm từng thẻ theo đúng thứ tự 1 → 4 rồi bấm Chốt!'
+    order: 'Chạm từng thẻ theo đúng thứ tự 1 → 4!'
   }[q.type] || 'Hoàn thành thử thách trước khi hết giờ!';
   $('bottom').innerHTML = '<div class="msg">' + hintTxt + '</div>';
 
