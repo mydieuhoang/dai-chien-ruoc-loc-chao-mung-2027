@@ -395,7 +395,7 @@ body.host .msg{font-size:16.5px}
       <div class="rcard"><i>📱</i><div><b>Quét QR là chiến</b>Quét mã QR, nhập tên &amp; chọn avatar. Chơi đồng bộ thời gian thực trên điện thoại!</div></div>
       <div class="rcard"><i>🎨</i><div><b>R1 · Liên Hoàn Thử Thách</b>7 mini-game sáng tạo: <em>Đuổi hình bắt chữ · Lái vần · Vẽ từng nét · Ghép hình 3×3 · Xếp đá 4 cục · Lật ô đoán nhân vật</em>!</div></div>
       <div class="rcard"><i>👁️</i><div><b>R2 · Mắt Thần Chào 2027</b>6 ma trận <em>đèn nhấp nháy random</em> &amp; câu bẫy ngược <em>"KHÔNG PHẢI icon đó"</em>. Bỏ trắc nghiệm — <em>tự gõ con số</em>!</div></div>
-      <div class="rcard"><i>🔥</i><div><b>R3 · Bắt Trend &amp; HR 2026</b>10 câu siêu nhộn (<em>x1.5</em>): <em>Nghe Âm thanh Trend (&lt;7s) · Gõ Từ khóa 2026 · Nối cặp Từ điển · Đoán Ý Đám Đông</em>!</div></div>
+      <div class="rcard"><i>🔥</i><div><b>R3 · Bắt Trend &amp; HR 2026</b>10 câu siêu nhộn (<em>x1.5</em>): <em>Nghe Âm thanh Trend (&lt;7s) · Trắc nghiệm Trend 2026 · Nối cặp Từ điển · Đoán Ý Đám Đông</em>!</div></div>
       <div class="rcard"><i>🧩</i><div><b>R4 · Xếp Thứ Tự Thần Tốc</b>5 câu chung kết <em>sắp xếp 1 → 4 không gợi ý</em> (<em>x1.5</em>). Cực hack não &amp; dễ lật kèo Top 5!</div></div>
       <div class="rcard"><i>🏆</i><div><b>Top 5 nhận thưởng</b>Bằng điểm xét <em>tổng thời gian nhanh hơn</em>. 🥇 150k · 🥈 100k · 🥉 Ba, Tư, Năm 50k · <em>Hạng 6: 0đ 😝</em>.</div></div>
     </div>
@@ -631,7 +631,7 @@ const ROUND_META = [
   {
     id: 3, code: 'R3', mult: 1.5, icon: '🔥',
     name: 'BẮT TREND & BẮT MẠCH 2026',
-    desc: '10 thử thách cực vui nhộn: Nghe âm thanh Trend (<7s) · Gõ Từ khóa 2026 · Nối cặp Từ điển · Đoán Ý Đám Đông!',
+    desc: '10 thử thách cực vui nhộn: Nghe âm thanh Trend (<7s) · Trắc nghiệm Trend 2026 · Nối cặp Từ điển · Đoán Ý Đám Đông!',
     tip: '🚀 Hệ số x1.5 · Vừa bắt sóng Gen Z vừa bắt mạch HR/Công sở 2026!'
   },
   {
@@ -786,37 +786,53 @@ const QUESTIONS = [
     exp: '"Đi làm công ty không mình xin cho" là cú khịa quốc dân 2026 dành cho những tài khoản siêu rảnh chuyên bình luận dạo!'
   },
 
-  // --- 4 câu GÕ TỪ KHÓA TREND & HR 2026 (thay thế hoàn toàn Red/Green Flag!) ---
+  // --- 4 câu TRẮC NGHIỆM TREND & HR 2026 ---
   {
-    round: 3, type: 'keyword', time: 20,
-    q: 'Gõ TỪ KHÓA Gen Z 2026 (3 chữ): Cụm từ nào chỉ kiểu mối quan hệ chia tay rồi lại quay lại "hâm nóng" liên tục?',
-    hintMask: '3 chữ · _ _  _ _  _ _ _ _',
-    displayAns: 'Lò vi sóng',
-    accept: ['lo vi song', 'tinh yeu lo vi song', 'moi quan he lo vi song'],
+    round: 3, type: 'mcq', time: 18,
+    q: 'Trên mạng xã hội năm 2026, cụm từ "Lò vi sóng" được Gen Z dùng để chỉ kiểu mối quan hệ nào?',
+    opts: [
+      'Tình yêu sét đánh, vừa gặp đã "nóng" ngay',
+      'Mối quan hệ hợp – tan, chia tay rồi lại quay lại "hâm nóng" liên tục',
+      'Người yêu hay nổi nóng, dễ bùng nổ vô cớ',
+      'Yêu xa chỉ tương tác qua màn hình điện thoại'
+    ],
+    ans: 1,
     exp: '"Lò vi sóng" lọt top từ khóa tìm kiếm Gen Z 2026 — chỉ những mối quan hệ hợp rồi tan, liên tục quay lại hâm nóng!'
   },
   {
-    round: 3, type: 'keyword', time: 20,
-    q: 'Gõ TỪ KHÓA Gen Z 2026 (2 chữ): Trạng thái chuẩn bị sẵn tâm lý vững vàng trước một cú sốc hay "kiếp nạn" sắp ập tới gọi là gì?',
-    hintMask: '2 chữ · _  _ _',
-    displayAns: 'Ủ tê',
-    accept: ['u te', 'di u te'],
+    round: 3, type: 'mcq', time: 18,
+    q: 'Khi Gen Z nhắn "Phải Ủ TÊ trước khi mở mail sếp / xem kết quả KPI", từ "Ủ tê" năm 2026 mang nghĩa gì?',
+    opts: [
+      'Đi ngủ một giấc sâu cho quên hết áp lực',
+      'Chuẩn bị sẵn tâm lý vững vàng trước cú sốc hay "kiếp nạn" sắp ập tới',
+      'Bật chế độ máy bay, "seen" nhưng không trả lời',
+      'Uống cà phê đậm đặc để chạy deadline xuyên đêm'
+    ],
+    ans: 1,
     exp: '"Ủ tê" được giới trẻ 2026 dùng mỗi khi cần chuẩn bị tâm lý đỡ sốc trước tin dữ hoặc kết quả căng thẳng!'
   },
   {
-    round: 3, type: 'keyword', time: 20,
-    q: 'Gõ TỪ KHÓA Gen Z 2026 (1 chữ): Từ lóng nào dùng để chỉ "người dự phòng" trong chuyện tình cảm — luôn kề bên nhưng không có danh phận?',
-    hintMask: '1 chữ · Gợi ý liên quan đến xe cộ',
-    displayAns: 'Lốp',
-    accept: ['lop', 'lop du phong', 'banh du phong'],
+    round: 3, type: 'mcq', time: 18,
+    q: 'Trong từ điển Gen Z 2026, từ "Lốp" (không phải bộ phận xe cộ) được dùng để chỉ ai?',
+    opts: [
+      'Người luôn đứng ra gánh team khi chạy dự án gấp',
+      'Người dự phòng trong tình cảm — luôn kề bên nhưng không có danh phận',
+      'Đồng nghiệp hay đi trễ và xin về sớm nhất văn phòng',
+      'Người yêu cũ bỗng dưng nhắn tin vay tiền cuối năm'
+    ],
+    ans: 1,
     exp: '"Lốp" (lốp dự phòng) lọt top từ điển Gen Z 2026 — chỉ người luôn có mặt khi cần nhưng chẳng bao giờ có danh phận chính thức!'
   },
   {
-    round: 3, type: 'keyword', time: 22,
-    q: 'Gõ TỪ KHÓA Tuyển Dụng 2026 (2 từ tiếng Anh): Những tin tuyển dụng "ảo" đăng lên nhưng công ty KHÔNG có ý định tuyển thật gọi là gì?',
-    hintMask: '2 từ tiếng Anh · G _ _ _ _  J _ _ _',
-    displayAns: 'Ghost Jobs',
-    accept: ['ghost jobs', 'ghost job', 'viec lam ma', 'job ma'],
+    round: 3, type: 'mcq', time: 19,
+    q: 'Trong từ điển tuyển dụng 2026, khái niệm "Ghost Jobs" (Việc làm ma) ám chỉ điều gì?',
+    opts: [
+      'Công việc làm ca đêm hoàn toàn từ 22h đến 6h sáng',
+      'Tin tuyển dụng đăng lên nhưng công ty KHÔNG có ý định tuyển thật',
+      'Ứng viên nhận Offer xong bỗng biến mất ngày đầu đi làm',
+      'Vị trí công việc do AI vận hành tự động 100%'
+    ],
+    ans: 1,
     exp: '"Ghost Jobs" (Việc làm ma) là thuật ngữ HR nổi cộm 2026 chỉ các tin tuyển dụng ảo đăng để quảng bá thương hiệu hoặc gom kho CV!'
   },
 
@@ -1852,7 +1868,7 @@ function renderQuestionStage(q, qIdx, interactive, onSubmit, onProgress){
   }
 
   // --- 6. ROUND 3: VOICE MCQ & CROWD POLL ---
-  else if (q.type === 'voice_mcq' || q.type === 'crowd'){
+  else if (q.type === 'mcq' || q.type === 'voice_mcq' || q.type === 'crowd'){
     let voiceHTML = '';
     if (q.type === 'voice_mcq'){
       voiceHTML = '<div class="voice-bar" id="voiceBar">' +
@@ -2057,7 +2073,7 @@ function renderRevealOverlay(q, stats){
         ).join('') + '</div>' : '');
     }
   }
-  else if (q.type === 'voice_mcq' || q.type === 'crowd'){
+  else if (q.type === 'mcq' || q.type === 'voice_mcq' || q.type === 'crowd'){
     const box = $('mcq'); if (!box) return;
     box.classList.remove('picked'); box.classList.add('rev');
     const counts = (stats && stats.counts) || [0,0,0,0];
@@ -2198,7 +2214,7 @@ function scheduleBotAnswers(q){
       } else if (q.type === 'count_input'){
         const r = Math.random();
         val = r < .45 ? q.ans : r < .75 ? q.ans + (Math.random() < .5 ? 1 : -1) : Math.max(1, q.ans + Math.round((Math.random() - .5) * 10));
-      } else if (q.type === 'voice_mcq'){
+      } else if (q.type === 'mcq' || q.type === 'voice_mcq'){
         val = Math.random() < .62 ? q.ans : Math.floor(Math.random() * 4);
       } else if (q.type === 'crowd'){
         val = Math.random() < .45 ? 0 : Math.floor(Math.random() * 4);
@@ -2341,7 +2357,7 @@ function hostLaunchQuestion(){
     val => {
       if (!H.play || H.phase !== 'q' || H.players.host.ans[H.idx]) return;
       Snd.tap();
-      if (q.type === 'voice_mcq' || q.type === 'crowd'){
+      if (q.type === 'mcq' || q.type === 'voice_mcq' || q.type === 'crowd'){
         $('mcq').classList.add('picked');
         $('mcq').children[val].classList.add('mine');
         [...$('mcq').children].forEach(b => b.disabled = true);
@@ -2402,7 +2418,7 @@ function evaluateAnswer(q, ansObj, prevStreak, crowdWinners){
     if (d === 1) return {ok: false, pts: Math.round(base * .35), newStreak: 0};
     return {ok: false, pts: 0, newStreak: 0};
   }
-  if (q.type === 'voice_mcq' || q.type === 'flag'){
+  if (q.type === 'mcq' || q.type === 'voice_mcq' || q.type === 'flag'){
     return ansObj.val === q.ans ? winPts() : {ok: false, pts: 0, newStreak: 0};
   }
   if (q.type === 'crowd'){
@@ -2434,7 +2450,7 @@ function hostReveal(){
   H.order.forEach(id => {
     const p = H.players[id], a = p.ans[H.idx];
     if (!a) return;
-    if ((q.type === 'voice_mcq' || q.type === 'crowd') && a.val >= 0 && a.val < 4) stats.counts[a.val]++;
+    if ((q.type === 'mcq' || q.type === 'voice_mcq' || q.type === 'crowd') && a.val >= 0 && a.val < 4) stats.counts[a.val]++;
     if (q.type === 'flag' && (a.val === 0 || a.val === 1)) stats.counts[a.val]++;
     if (q.type === 'count_input') stats.guesses.push({name: p.name, av: p.av, val: Number(a.val)});
   });
@@ -2442,7 +2458,7 @@ function hostReveal(){
   if (q.type === 'crowd'){
     const mx = Math.max(...stats.counts);
     stats.winners = mx > 0 ? stats.counts.map((c, i) => c === mx ? i : -1).filter(i => i !== -1) : [0,1,2,3];
-  } else if (q.type === 'voice_mcq' || q.type === 'flag'){
+  } else if (q.type === 'mcq' || q.type === 'voice_mcq' || q.type === 'flag'){
     stats.winners = [q.ans];
   }
 
@@ -2635,7 +2651,7 @@ function pStartQ(m){
       const ms = Math.round(performance.now() - P.startAt);
       P.picked = val; Snd.tap();
       send({t: 'ans', id: P.id, qid: P.qid, val, ms});
-      if (q.type === 'voice_mcq' || q.type === 'crowd'){
+      if (q.type === 'mcq' || q.type === 'voice_mcq' || q.type === 'crowd'){
         $('mcq').classList.add('picked');
         $('mcq').children[val].classList.add('mine');
         [...$('mcq').children].forEach(b => b.disabled = true);
@@ -2660,6 +2676,7 @@ function pStartQ(m){
     puzzle: 'Kéo (hoặc chạm) từng mảnh từ khay dưới đưa lên ghép tranh Van Gogh!',
     stack: 'Dùng tay kéo từng viên đá cuội xếp chồng đứng vững 4 cục!',
     count_input: 'Đếm thật chuẩn bất chấp đèn nhấp nháy rồi gõ số!',
+    mcq: 'Chạm nhanh vào 1 trong 4 đáp án!',
     voice_mcq: 'Nghe kỹ đoạn voice trên loa (hoặc bấm Phát Voice) rồi chọn!',
     flag: 'Phản xạ cực nhanh: RED FLAG hay GREEN FLAG?',
     match: 'Chạm cột Trái rồi chạm nghĩa tương ứng bên Phải để nối 4 cặp!',
