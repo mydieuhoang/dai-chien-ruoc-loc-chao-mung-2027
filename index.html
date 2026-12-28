@@ -451,6 +451,7 @@ body.host .msg{font-size:16.5px}
       <div><b>Top 5</b></div>
     </div>
     <button class="btn gold huge pulse" id="hGo">▶ VÀO GAME</button>
+    <div id="bgmHint" style="display:none;font-size:13.5px;color:var(--gold2);opacity:.88;cursor:pointer;margin-top:4px">🎵 Chạm bất kỳ đâu trên màn hình để bật nhạc nền</div>
   </div>
 </section>
 
@@ -1261,8 +1262,34 @@ let activeAudioEl = null;
 
 const Snd = (() => {
   let ctx, master, music, timer = null, track = null, step = 0, nextT = 0, on = true, nb;
-  let bgm = null, bgmReady = false, bgmFailed = false, bgmBaseVol = 0.24, duckTimer = null;
+  let bgm = null, bgmReady = false, bgmFailed = false, bgmBaseVol = 0.24, duckTimer = null, unlockBound = false;
   const f = m => 440 * Math.pow(2, (m - 69) / 12);
+  function hideBgmHint(){ const el = $('bgmHint'); if (el) el.style.display = 'none'; }
+  function showBgmHint(){ const el = $('bgmHint'); if (el && on) el.style.display = ''; }
+  function bindAutoUnlock(){
+    if (unlockBound) return;
+    unlockBound = true;
+    const go = () => {
+      if (!on || !track) return;
+      init();
+      if (bgm && bgm.paused){
+        setBgmVol(bgmBaseVol);
+        bgm.play().then(() => {
+          hideBgmHint();
+          removeEventListener('pointerdown', go, true);
+          removeEventListener('keydown', go, true);
+          unlockBound = false;
+        }).catch(() => {});
+      } else {
+        hideBgmHint();
+        removeEventListener('pointerdown', go, true);
+        removeEventListener('keydown', go, true);
+        unlockBound = false;
+      }
+    };
+    addEventListener('pointerdown', go, true);
+    addEventListener('keydown', go, true);
+  }
   function ensureBgm(){
     if (bgm || bgmFailed) return;
     try {
@@ -1270,13 +1297,14 @@ const Snd = (() => {
       bgm.loop = true;
       bgm.preload = 'auto';
       bgm.volume = bgmBaseVol;
+      bgm.addEventListener('playing', hideBgmHint);
       bgm.addEventListener('canplay', () => {
         bgmReady = true;
         if (on && track && bgm.paused){
-          bgm.play().then(() => { clearInterval(timer); timer = null; }).catch(() => {});
+          bgm.play().then(() => { clearInterval(timer); timer = null; hideBgmHint(); }).catch(() => { showBgmHint(); bindAutoUnlock(); });
         }
       });
-      bgm.addEventListener('error', () => { bgmFailed = true; bgm = null; });
+      bgm.addEventListener('error', () => { bgmFailed = true; bgm = null; hideBgmHint(); });
     } catch (e) { bgmFailed = true; }
   }
   function setBgmVol(v){
@@ -1349,8 +1377,9 @@ const Snd = (() => {
         setBgmVol(bgmBaseVol);
         clearInterval(timer); timer = null;
         if (bgm.paused){
-          bgm.play().catch(() => {
-            if (!timer){ step = 0; nextT = ctx.currentTime + .05; timer = setInterval(sched, 25); }
+          bgm.play().then(hideBgmHint).catch(() => {
+            showBgmHint();
+            bindAutoUnlock();
           });
         }
         return;
@@ -1367,9 +1396,13 @@ const Snd = (() => {
       if (bgm && !bgm.paused) setBgmVol(0.09);
     },
     toggle(){
+      if (on && bgm && bgm.paused && track){
+        init(); setBgmVol(bgmBaseVol); bgm.play().then(hideBgmHint).catch(() => {});
+        return true;
+      }
       on = !on;
       if (!on){
-        clearInterval(timer); timer = null;
+        clearInterval(timer); timer = null; hideBgmHint();
         if (bgm) try { bgm.pause(); } catch (e) {}
       } else if (track){
         this.play(track);
@@ -3045,6 +3078,7 @@ if (role === 'nguoichoi') {
 } else {
   document.body.classList.add('host');
   show('hSplash');
+  Snd.play('lobby');
   $('hGo').onclick = () => { Snd.unlock(); Snd.play('lobby'); show('hRules'); rulesBeat(); };
   $('hOpen').onclick = () => { Snd.unlock(); hostInit(); };
 }
