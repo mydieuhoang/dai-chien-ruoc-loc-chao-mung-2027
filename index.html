@@ -395,7 +395,7 @@ body.host .msg{font-size:16.5px}
       <div class="rcard"><i>📱</i><div><b>Quét QR là chiến</b>Quét mã QR, nhập tên &amp; chọn avatar. Chơi đồng bộ thời gian thực trên điện thoại!</div></div>
       <div class="rcard"><i>🎨</i><div><b>R1 · Liên Hoàn Thử Thách</b>7 mini-game sáng tạo: <em>Đuổi hình bắt chữ · Lái vần · Vẽ từng nét · Ghép hình 3×3 · Xếp đá 4 cục · Lật ô đoán nhân vật</em>!</div></div>
       <div class="rcard"><i>👁️</i><div><b>R2 · Mắt Thần Chào 2027</b>6 ma trận <em>đèn nhấp nháy random</em> &amp; câu bẫy ngược <em>"KHÔNG PHẢI icon đó"</em>. Bỏ trắc nghiệm — <em>tự gõ con số</em>!</div></div>
-      <div class="rcard"><i>🔥</i><div><b>R3 · Bắt Trend &amp; HR 2026</b>10 câu siêu nhộn (<em>x1.5</em>): <em>Nghe Âm thanh Trend (&lt;7s) · Trắc nghiệm Trend 2026 · Nối cặp Từ điển · Đoán Ý Đám Đông</em>!</div></div>
+      <div class="rcard"><i>🔥</i><div><b>R3 · Bắt Trend &amp; HR 2026</b>10 câu siêu nhộn (<em>x1.5</em>): <em>Nghe Âm thanh Trend (&lt;7s) · Trắc nghiệm Trend Gen Z &amp; HR 2026 · Nối cặp Từ điển</em>!</div></div>
       <div class="rcard"><i>🧩</i><div><b>R4 · Xếp Thứ Tự Thần Tốc</b>5 câu chung kết <em>sắp xếp 1 → 4 không gợi ý</em> (<em>x1.5</em>). Cực hack não &amp; dễ lật kèo Top 5!</div></div>
       <div class="rcard"><i>🏆</i><div><b>Top 5 nhận thưởng</b>Bằng điểm xét <em>tổng thời gian nhanh hơn</em>. 🥇 150k · 🥈 100k · 🥉 Ba, Tư, Năm 50k · <em>Hạng 6: 0đ 😝</em>.</div></div>
     </div>
@@ -631,7 +631,7 @@ const ROUND_META = [
   {
     id: 3, code: 'R3', mult: 1.5, icon: '🔥',
     name: 'BẮT TREND & BẮT MẠCH 2026',
-    desc: '10 thử thách cực vui nhộn: Nghe âm thanh Trend (<7s) · Trắc nghiệm Trend 2026 · Nối cặp Từ điển · Đoán Ý Đám Đông!',
+    desc: '10 thử thách cực vui nhộn: Nghe âm thanh Trend (<7s) · Trắc nghiệm Trend Gen Z & HR 2026 · Nối cặp Từ điển!',
     tip: '🚀 Hệ số x1.5 · Vừa bắt sóng Gen Z vừa bắt mạch HR/Công sở 2026!'
   },
   {
@@ -864,28 +864,30 @@ const QUESTIONS = [
     exp: 'Bộ tứ thuật ngữ công sở & HR đình đám 2026 — nối đúng 4/4 chứng tỏ bạn cực kỳ "bắt mạch" thời cuộc!'
   },
 
-  // --- 2 câu ĐOÁN Ý ĐÁM ĐÔNG CÔNG SỞ 2026 ---
+  // --- 2 câu TRẮC NGHIỆM TREND GIỚI TRẺ 2026 ---
   {
-    round: 3, type: 'crowd', time: 18,
-    q: 'Chọn đáp án mà bạn đoán ĐÔNG NGƯỜI TRONG PHÒNG CHỌN NHẤT: "Kiếp nạn công sở khiến dân văn phòng 2026 phải Ủ TÊ mạnh nhất?"',
+    round: 3, type: 'mcq', time: 18,
+    q: 'Trên mạng xã hội năm 2026, cụm từ "Trùng sinh tôi vào chùa quét lá đa" (hoặc "Trùng sinh chắc luôn") thường được giới trẻ dùng trong ngữ cảnh nào?',
     opts: [
-      'HR nhắn: "Em ơi qua phòng họp nói chuyện 5 phút"',
-      'Quên tắt mic khi đang nói xấu trong cuộc họp online',
-      'Sập máy / rớt mạng đúng phút cuối chưa lưu file báo cáo',
-      'Sếp nhắn lúc 23h30: "Không gấp đâu nhưng mai xem sớm nhé"'
+      'Rủ bạn bè đi du lịch tâm linh dịp đầu năm mới',
+      'Muốn "rũ bỏ bụi trần" tìm bình yên sau kiếp nạn, hoặc ám chỉ ai đó đoán trúng phóc như sống lại lần 2',
+      'Chê một bộ phim cổ trang có kịch bản quá dài dòng',
+      'Khoe vừa dọn sạch nhà cửa chuẩn bị đón năm mới'
     ],
-    exp: 'Không có đáp án sách giáo khoa — phe có nhiều người chọn nhất trong phòng vừa ăn trọn điểm x1.5!'
+    ans: 1,
+    exp: 'Lấy cảm hứng từ truyện trọng sinh, câu viral 2026 này được Gen Z dùng mỗi khi "mệt mỏi trần gian" hoặc khen ai đoán đúng như thần!'
   },
   {
-    round: 3, type: 'crowd', time: 18,
-    q: 'Chọn đáp án mà bạn đoán ĐÔNG NGƯỜI TRONG PHÒNG CHỌN NHẤT: "Nếu 0h đêm 31/12 được ban cho 1 điều ước thực tế nhất năm 2027, cả phòng chọn gì?"',
+    round: 3, type: 'mcq', time: 18,
+    q: 'Câu nói cửa miệng viral năm 2026 "Bạn ấy đã nói vậy rồi thì OK đi" thể hiện thái độ nào của giới trẻ?',
     opts: [
-      'Tăng lương x2 · Thưởng về đầy ví',
-      'Ngủ đủ 8 tiếng · Không bao giờ chạy deadline đêm',
-      'Sức khỏe tràn đầy · Ăn thả ga không tăng cân',
-      'Đi du lịch thả phanh khắp nơi trong năm 2027'
+      'Hoàn toàn đồng tình và cực kỳ ngưỡng mộ ý kiến của đối phương',
+      'Bất lực toàn tập trước ý kiến khó hiểu/thiếu logic, đồng ý cho qua đỡ phải tranh cãi',
+      'Rủ rê bạn bè lập hội cùng tham gia một trò chơi mới',
+      'Chốt đơn mua hàng siêu tốc trên phiên livestream'
     ],
-    exp: 'Chúc điều ước được cả phòng bình chọn nhiều nhất sẽ trở thành sự thật ngay trong năm 2027 nhé!'
+    ans: 1,
+    exp: '"Bạn ấy đã nói vậy rồi thì OK đi" là câu nói viral 2026 mang năng lượng bất lực cực hài — gật đầu cho qua để giữ bình yên!'
   },
 
   // ==================== ROUND 4: XẾP THỨ TỰ THẦN TỐC — KHÔNG GỢI Ý (5 câu khó · x1.5) ====================
