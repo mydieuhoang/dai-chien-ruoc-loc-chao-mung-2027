@@ -187,6 +187,7 @@ body.host .timer span{font-size:19px}
 .qcat{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;margin-bottom:4px}
 .qtext{font-size:clamp(16px,2.1vw,24px);font-weight:800;line-height:1.35}
 body.player .qtext{font-size:clamp(14.5px,3.8vw,18.5px)}
+.hl{display:inline-block;background:rgba(246,196,69,.22);color:var(--gold2);border:1.5px solid var(--gold);padding:1px 9px;border-radius:9px;font-weight:900;white-space:nowrap}
 
 /* Shared Text/Number Input Box */
 .ans-form{width:100%;max-width:560px;display:flex;gap:8px;align-items:center}
@@ -354,6 +355,7 @@ body.player .cm-grid.dense{gap:2px;padding:4px}
 
 /* Bottom bar */
 .bottom{padding:9px 16px 13px;min-height:78px;flex:none;display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;flex-wrap:wrap;background:rgba(20,5,9,.82);border-top:1px solid rgba(246,196,69,.18)}
+.bottom.hide{display:none}
 .msg{font-size:15px;line-height:1.45;max-width:760px}
 body.host .msg{font-size:16.5px}
 .ok{color:var(--green);font-weight:800}
@@ -465,10 +467,10 @@ body.host .msg{font-size:16.5px}
     <h1 class="title">THỂ LỆ <span>4 CHẶNG ĐẠI CHIẾN</span></h1>
     <div class="rgrid">
       <div class="rcard"><i>📱</i><div><b>Quét QR là chiến</b>Quét mã QR, đặt tên &amp; chọn icon. Chơi đồng bộ thời gian thực trên điện thoại!</div></div>
-      <div class="rcard"><i>🎨</i><div><b>R1 · Đại Chiến Rước Lộc</b>12 câu · <em>Hệ số x1.0</em></div></div>
-      <div class="rcard"><i>👁️</i><div><b>R2 · Mắt Thần Chào 2027</b>6 câu (50s/câu) · <em>Hệ số x1.2</em></div></div>
-      <div class="rcard"><i>🔥</i><div><b>R3 · Bắt Trend 2026</b>10 câu (30s/câu) · <em>Hệ số x1.5</em></div></div>
-      <div class="rcard"><i>🧩</i><div><b>R4 · Xếp Thứ Tự Thần Tốc</b>5 câu chung kết · <em>Hệ số x1.5</em></div></div>
+      <div class="rcard"><i>🎨</i><div><b>R1 · Đại Chiến Rước Lộc</b>12 câu · Xếp chữ, Đoán nhân vật, Ghép tranh</div></div>
+      <div class="rcard"><i>👁️</i><div><b>R2 · Mắt Thần Chào 2027</b>6 câu · Đếm nhanh &amp; gõ số</div></div>
+      <div class="rcard"><i>🔥</i><div><b>R3 · Bắt Trend 2026</b>10 câu · Trắc nghiệm &amp; Nối cặp</div></div>
+      <div class="rcard"><i>🧩</i><div><b>R4 · Xếp Thứ Tự Thần Tốc</b>5 câu chung kết</div></div>
       <div class="rcard"><i>🏆</i><div><b>Top 5 nhận thưởng</b>Bằng điểm xét <em>tổng thời gian nhanh hơn</em>. 🥇 150k · 🥈 100k · 🥉 Ba, Tư, Năm 50k · <em>Hạng 6: 0đ 😝</em>.</div></div>
     </div>
     <button class="btn gold huge pulse" id="hOpen">▶ MỞ PHÒNG CHƠI</button>
@@ -545,7 +547,7 @@ body.host .msg{font-size:16.5px}
 <section class="screen" id="roundBanner">
   <div class="rb-card">
     <div class="rb-icon" id="rbIcon">🎆</div>
-    <div class="rb-tag" id="rbTag">ROUND 1 / 4 · HỆ SỐ x1</div>
+    <div class="rb-tag" id="rbTag">ROUND 1 / 4</div>
     <h1 class="rb-title" id="rbTitle">ĐẠI CHIẾN RƯỚC LỘC</h1>
     <div class="rb-tip" id="rbTip"></div>
     <div id="rbAction"></div>
@@ -558,8 +560,8 @@ body.host .msg{font-size:16.5px}
 <!-- GAME -->
 <section class="screen" id="game">
   <div class="top">
-    <span class="rbadge" id="rbadge">R1 · x1</span>
-    <div class="rd" id="rd">Câu 1<small>/28</small></div>
+    <span class="rbadge" id="rbadge">R1</span>
+    <div class="rd" id="rd">Câu 1<small>/12</small></div>
     <span class="streak" id="streak">🔥 x2</span>
     <div class="grow"></div>
     <div class="pill" id="pill"></div>
@@ -872,122 +874,124 @@ const ROUND_META = [
   {
     id: 1, code: 'R1', mult: 1.0, icon: '🎨',
     name: 'ĐẠI CHIẾN RƯỚC LỘC',
-    tip: '✓ Nói lái xếp chữ (30s) · Hé lộ nhân vật (30s) · Ghép tranh 9 mảnh (50s)'
+    tip: 'Xếp chữ · Đoán nhân vật · Ghép tranh'
   },
   {
     id: 2, code: 'R2', mult: 1.2, icon: '👁️',
     name: 'MẮT THẦN CHÀO 2027',
-    tip: '✓ 50 giây/câu · Đếm chuẩn & gõ con số (chú ý có 1 câu hỏi ngược "KHÔNG PHẢI")'
+    tip: 'Đếm nhanh & gõ con số'
   },
   {
     id: 3, code: 'R3', mult: 1.5, icon: '🔥',
     name: 'BẮT TREND 2026',
-    tip: '✓ 30 giây/câu · Chọn đáp án A/B/C/D · Nối cặp 1–4 với A–D'
+    tip: 'Trắc nghiệm A/B/C/D · Nối cặp 1–4 với A–D'
   },
   {
     id: 4, code: 'R4', mult: 1.5, icon: '🧩',
     name: 'XẾP THỨ TỰ THẦN TỐC',
-    tip: '✓ Chạm lần lượt 4 thẻ theo đúng thứ tự từ 1 → 4'
+    tip: 'Sắp xếp thứ tự 1 → 4'
   }
 ];
 
 const QUESTIONS = [
-  // ==================== ROUND 1: 3 HÌNH THỨC × 4 CÂU = 12 CÂU (x1.0) ====================
-  // Chu kỳ 1
+  // ==================== ROUND 1: 3 HÌNH THỨC LIỀN KỀ × 4 CÂU = 12 CÂU ====================
+  // 1–4: XẾP CHỮ (30s)
   {
     round: 1, type: 'scramble', time: 30,
-    q: 'Chọn & xếp đúng 4 mảnh thành câu thành ngữ chuẩn (tránh 2 mảnh bẫy):',
+    q: 'Chọn & xếp đúng 4 MẢNH thành câu thành ngữ chuẩn:',
+    qHtml: 'Chọn &amp; xếp đúng <span class="hl">4 MẢNH</span> thành câu thành ngữ chuẩn:',
     tiles: ['NỒI ĐỒNG', 'NỒI ỐC', 'NẤU ẾCH', 'NẤU ỐC', 'NẤU ĐẤT', 'NỒI ĐẤT'],
     ansOrder: [0, 3, 5, 2],
     displayAns: 'Nồi đồng nấu ốc, nồi đất nấu ếch',
     exp: 'Nồi đồng nấu ốc, nồi đất nấu ếch'
   },
   {
-    round: 1, type: 'silhouette', time: 30,
-    q: '16 ô đang mở dần — đoán càng sớm điểm càng cao! Đây là ai?',
-    imgKey: 'einstein', hintMask: 'Gõ tên nhân vật (không cần dấu)',
-    displayAns: 'Albert Einstein',
-    accept: ['albert einstein', 'einstein', 'anh xtanh', 'an be anh xtanh', 'anbe anh xtanh', 'enxtanh'],
-    exp: 'Nhà vật lý Albert Einstein'
-  },
-  {
-    round: 1, type: 'puzzle', time: 50, puzzleKey: 'vangogh',
-    q: 'Ghép 9 mảnh từ khay dưới hoàn thiện bức tranh "Đêm Đầy Sao":',
-    initOrder: [4, 0, 7, 2, 8, 1, 6, 3, 5],
-    displayAns: 'Đêm Đầy Sao – Van Gogh',
-    exp: 'The Starry Night – Van Gogh'
-  },
-
-  // Chu kỳ 2
-  {
     round: 1, type: 'scramble', time: 30,
-    q: 'Chọn & xếp đúng 4 mảnh thành câu xoắn lưỡi chuẩn (tránh 2 mảnh bẫy):',
+    q: 'Chọn & xếp đúng 4 MẢNH thành câu xoắn lưỡi chuẩn:',
+    qHtml: 'Chọn &amp; xếp đúng <span class="hl">4 MẢNH</span> thành câu xoắn lưỡi chuẩn:',
     tiles: ['CON CÁ RÔ', 'CON CÁ RỔ', 'NÓ NHẢY', 'BỎ TRONG RỔ', 'BỎ TRONG RÔ', 'RỒ RỒ'],
     ansOrder: [0, 3, 2, 5],
     displayAns: 'Con cá rô bỏ trong rổ, nó nhảy rồ rồ',
     exp: 'Con cá rô bỏ trong rổ, nó nhảy rồ rồ'
   },
   {
-    round: 1, type: 'silhouette', time: 30,
-    q: '16 ô đang mở dần — đoán càng sớm điểm càng cao! Đây là ai?',
-    imgKey: 'pele', hintMask: 'Gõ tên nhân vật (không cần dấu)',
-    displayAns: 'Pelé',
-    accept: ['pele', 'vua bong da pele', 'cau thu pele', 'edson arantes do nascimento'],
-    exp: 'Vua bóng đá Pelé'
-  },
-  {
-    round: 1, type: 'puzzle', time: 50, puzzleKey: 'clock2027',
-    q: 'Ghép 9 mảnh từ khay dưới hoàn thiện Đồng Hồ Giao Thừa 2027:',
-    initOrder: [6, 2, 0, 8, 4, 1, 7, 5, 3],
-    displayAns: 'Đồng Hồ Giao Thừa 2027',
-    exp: 'Hoàn thiện Đồng Hồ 2027'
-  },
-
-  // Chu kỳ 3
-  {
     round: 1, type: 'scramble', time: 30,
-    q: 'Chọn & xếp đúng 4 mảnh thành câu nói lái chuẩn (tránh 2 mảnh bẫy):',
+    q: 'Chọn & xếp đúng 4 MẢNH thành câu nói lái chuẩn:',
+    qHtml: 'Chọn &amp; xếp đúng <span class="hl">4 MẢNH</span> thành câu nói lái chuẩn:',
     tiles: ['LÚA NẾP LÀ', 'LÚA LÀNG NẾP', 'LÚA LÊN LỚP LỚP', 'LÚA NẾP LÀNG', 'LÒNG LÂNG LÊN LỚP', 'LÒNG NÀNG LÂNG LÂNG'],
     ansOrder: [0, 3, 2, 5],
     displayAns: 'Lúa nếp là lúa nếp làng, lúa lên lớp lớp lòng nàng lâng lâng',
     exp: 'Lúa nếp là lúa nếp làng, lúa lên lớp lớp lòng nàng lâng lâng'
   },
   {
-    round: 1, type: 'silhouette', time: 30,
-    q: '16 ô đang mở dần — đoán càng sớm điểm càng cao! Đây là ai?',
-    art: 'chaplin', isPort: true, hintMask: 'Gõ tên nhân vật (không cần dấu)',
-    displayAns: 'Charlie Chaplin',
-    accept: ['charlie chaplin', 'chaplin', 'sac lo', 'saclô', 'vua he sac lo', 'charlie', 'vua he chaplin'],
-    exp: 'Vua hài Charlie Chaplin (Sác-lô)'
-  },
-  {
-    round: 1, type: 'puzzle', time: 50, puzzleKey: 'bridge2027',
-    q: 'Ghép 9 mảnh từ khay dưới hoàn thiện bức tranh Cầu Pháo Hoa:',
-    initOrder: [5, 1, 8, 3, 0, 6, 2, 7, 4],
-    displayAns: 'Cầu Pháo Hoa 2027',
-    exp: 'Hoàn thiện Cầu Pháo Hoa 2027'
-  },
-
-  // Chu kỳ 4
-  {
     round: 1, type: 'scramble', time: 30,
-    q: 'Chọn & xếp đúng 4 mảnh thành câu xoắn lưỡi chuẩn (tránh 2 mảnh bẫy):',
+    q: 'Chọn & xếp đúng 4 MẢNH thành câu xoắn lưỡi chuẩn:',
+    qHtml: 'Chọn &amp; xếp đúng <span class="hl">4 MẢNH</span> thành câu xoắn lưỡi chuẩn:',
     tiles: ['ÔNG BỤT', 'Ở CHÙA BÙA', 'CẦM BÙA', 'Ở CHÙA BÙI', 'CẦM BÙI', 'ĐUỔI CHUỘT'],
     ansOrder: [0, 3, 2, 5],
     displayAns: 'Ông Bụt ở chùa Bùi cầm bùa đuổi chuột',
     exp: 'Ông Bụt ở chùa Bùi cầm bùa đuổi chuột'
   },
+
+  // 5–8: ĐOÁN NHÂN VẬT HÉ LỘ DẦN 16 Ô (30s)
   {
     round: 1, type: 'silhouette', time: 30,
-    q: '16 ô đang mở dần — đoán càng sớm điểm càng cao! Đây là nhân vật nào?',
-    art: 'monalisa', isPort: true, hintMask: 'Gõ tên nhân vật (không cần dấu)',
+    q: 'Đây là nhân vật nào?',
+    imgKey: 'einstein',
+    displayAns: 'Albert Einstein',
+    accept: ['albert einstein', 'einstein', 'anh xtanh', 'an be anh xtanh', 'anbe anh xtanh', 'enxtanh'],
+    exp: 'Nhà vật lý Albert Einstein'
+  },
+  {
+    round: 1, type: 'silhouette', time: 30,
+    q: 'Đây là nhân vật nào?',
+    imgKey: 'pele',
+    displayAns: 'Pelé',
+    accept: ['pele', 'vua bong da pele', 'cau thu pele', 'edson arantes do nascimento'],
+    exp: 'Vua bóng đá Pelé'
+  },
+  {
+    round: 1, type: 'silhouette', time: 30,
+    q: 'Đây là nhân vật nào?',
+    art: 'chaplin', isPort: true,
+    displayAns: 'Charlie Chaplin',
+    accept: ['charlie chaplin', 'chaplin', 'sac lo', 'saclô', 'vua he sac lo', 'charlie', 'vua he chaplin'],
+    exp: 'Vua hài Charlie Chaplin'
+  },
+  {
+    round: 1, type: 'silhouette', time: 30,
+    q: 'Đây là nhân vật nào?',
+    art: 'monalisa', isPort: true,
     displayAns: 'Mona Lisa',
     accept: ['mona lisa', 'monalisa', 'nang mona lisa', 'la joconde', 'gioconda'],
-    exp: 'Nàng Mona Lisa – Leonardo da Vinci'
+    exp: 'Nàng Mona Lisa'
+  },
+
+  // 9–12: GHÉP TRANH 9 MẢNH (50s)
+  {
+    round: 1, type: 'puzzle', time: 50, puzzleKey: 'vangogh',
+    q: 'Ghép 9 mảnh tranh "Đêm Đầy Sao":',
+    initOrder: [4, 0, 7, 2, 8, 1, 6, 3, 5],
+    displayAns: 'Đêm Đầy Sao – Van Gogh',
+    exp: 'The Starry Night – Van Gogh'
+  },
+  {
+    round: 1, type: 'puzzle', time: 50, puzzleKey: 'clock2027',
+    q: 'Ghép 9 mảnh Đồng Hồ 2027:',
+    initOrder: [6, 2, 0, 8, 4, 1, 7, 5, 3],
+    displayAns: 'Đồng Hồ Giao Thừa 2027',
+    exp: 'Hoàn thiện Đồng Hồ 2027'
+  },
+  {
+    round: 1, type: 'puzzle', time: 50, puzzleKey: 'bridge2027',
+    q: 'Ghép 9 mảnh Cầu Pháo Hoa:',
+    initOrder: [5, 1, 8, 3, 0, 6, 2, 7, 4],
+    displayAns: 'Cầu Pháo Hoa 2027',
+    exp: 'Hoàn thiện Cầu Pháo Hoa 2027'
   },
   {
     round: 1, type: 'puzzle', time: 50, puzzleKey: 'eiffel2027',
-    q: 'Ghép 9 mảnh từ khay dưới hoàn thiện Tháp Eiffel Đêm 31/12:',
+    q: 'Ghép 9 mảnh Tháp Eiffel:',
     initOrder: [7, 3, 1, 5, 8, 2, 0, 6, 4],
     displayAns: 'Tháp Eiffel Đêm Giao Thừa',
     exp: 'Hoàn thiện Tháp Eiffel 2027'
@@ -1698,7 +1702,7 @@ function renderBanner(roundId, isHost, onGo){
   clearStageEffects();
   const rm = ROUND_META.find(r => r.id === roundId);
   $('rbIcon').textContent = rm.icon;
-  $('rbTag').textContent = 'ROUND ' + rm.id + ' / ' + ROUND_META.length + ' · HỆ SỐ x' + rm.mult;
+  $('rbTag').textContent = 'ROUND ' + rm.id + ' / ' + ROUND_META.length;
   $('rbTitle').textContent = rm.name;
   $('rbTip').textContent = rm.tip;
   $('rbAction').innerHTML = isHost
@@ -2010,10 +2014,12 @@ function mountStoneStack(canvas, targetBlocks, onProgress, onComplete){
 function renderQuestionStage(q, qIdx, interactive, onSubmit, onProgress){
   clearStageEffects();
   const rm = rMeta(q);
-  $('rbadge').textContent = rm.code + ' · x' + rm.mult;
-  $('rd').innerHTML = 'Câu ' + (qIdx + 1) + '<small>/' + QUESTIONS.length + '</small>';
+  const roundQs = QUESTIONS.filter(x => x.round === q.round);
+  const roundPos = roundQs.indexOf(q) + 1;
+  $('rbadge').textContent = rm.code;
+  $('rd').innerHTML = 'Câu ' + roundPos + '<small>/' + roundQs.length + '</small>';
 
-  let head = '<div class="qbox"><div class="qtext">' + esc(q.q) + '</div></div>';
+  let head = '<div class="qbox"><div class="qtext">' + (q.qHtml || esc(q.q)) + '</div></div>';
 
   // --- 1. REBUS / SKETCH / SILHOUETTE / KEYWORD (Text input) ---
   if (q.type === 'rebus' || q.type === 'sketch' || q.type === 'silhouette' || q.type === 'keyword'){
@@ -2132,13 +2138,11 @@ function renderQuestionStage(q, qIdx, interactive, onSubmit, onProgress){
     $('stage').innerHTML = head +
       '<div class="puz-wrap">' +
         '<div class="puz-main">' +
+          '<div class="puz-ref"><div style="font-size:11px;color:var(--gold);font-weight:800;margin-bottom:3px">ẢNH MẪU</div>' + puzzleFullSVG(q) + '</div>' +
           '<div class="puz-grid" id="puzGrid"></div>' +
-          '<div class="puz-tray-box"><div class="puz-tray-lbl">⬆ KÉO HOẶC CHẠM MẢNH TỪ DƯỚI ĐƯA LÊN GHÉP VÀO KHUNG</div><div class="puz-tray" id="puzTray"></div></div>' +
+          '<div class="puz-tray-box"><div class="puz-tray" id="puzTray"></div></div>' +
         '</div>' +
-        '<div style="display:flex;flex-direction:column;gap:10px;align-items:center">' +
-          '<div class="puz-ref"><div style="font-size:11.5px;color:var(--gold);font-weight:800;margin-bottom:4px">ẢNH MẪU</div>' + puzzleFullSVG(q) + '</div>' +
-          (IS_HOST ? '<div class="live-feed" id="liveFeed"><h4>⚡ Tiến độ trực tiếp</h4><div class="muted" style="font-size:13px">Đang chờ người chơi ghép...</div></div>' : '<div class="ans-hint" id="puzProg">Kéo hoặc chạm mảnh dưới đưa lên khung!</div>') +
-        '</div>' +
+        (IS_HOST ? '<div class="live-feed" id="liveFeed"><h4>⚡ Tiến độ trực tiếp</h4><div class="muted" style="font-size:13px">Đang chờ người chơi ghép...</div></div>' : '') +
       '</div><div id="revViz"></div>';
 
     const rmGhost = () => { if (ghost){ ghost.remove(); ghost = null; } document.querySelectorAll('.puz-slot.over').forEach(el => el.classList.remove('over')); };
@@ -2237,7 +2241,6 @@ function renderQuestionStage(q, qIdx, interactive, onSubmit, onProgress){
 
     const drawPuz = () => {
       const okCount = board.filter((v, i) => v === i).length;
-      if ($('puzProg')) $('puzProg').textContent = solved ? '🏆 HOÀN THÀNH 9/9 MẢNH!' : 'Đã đúng ' + okCount + '/9 · Kéo hoặc chạm mảnh dưới đưa lên!';
 
       $('puzGrid').innerHTML = board.map((piece, slot) => {
         const isSel = sel && sel.from === 'board' && sel.slot === slot;
@@ -2332,8 +2335,7 @@ function renderQuestionStage(q, qIdx, interactive, onSubmit, onProgress){
         '<div class="cm-side">' +
           '<div class="target-card' + (q.invert ? ' inv' : '') + '">' +
             '<div class="target-ico">' + targetPreview + '</div>' +
-            '<div><b>' + (q.invert ? '⚠️ Đếm ô KHÔNG PHẢI: ' : '🔎 Đếm số lượng: ') + esc(q.targetName.replace('Ô KHÔNG PHẢI ', '')) + '</b>' +
-            '<small>Lưới ' + q.size + '×' + q.size + ' = ' + (q.size * q.size) + ' ô · Đèn nhấp nháy random!</small></div>' +
+            '<div><b>' + (q.invert ? '⚠️ Đếm ô KHÔNG PHẢI: ' : '🔎 Đếm số lượng: ') + esc(q.targetName.replace('Ô KHÔNG PHẢI ', '')) + '</b></div>' +
           '</div>' +
           (interactive
             ? '<form class="ans-form" id="numForm"><input class="ans-in" id="numIn" type="number" inputmode="numeric" min="0" max="99" placeholder="Gõ số..."><button class="btn gold" type="submit" id="numBtn">✓ CHỐT</button></form>'
@@ -3087,7 +3089,9 @@ function hostBoard(betweenRounds){
   show('board');
   const q = QUESTIONS[H.idx];
   const last = H.idx === QUESTIONS.length - 1;
-  $('bKick').textContent = betweenRounds ? 'KẾT THÚC ROUND ' + q.round + ' · ' + rMeta(q).name : 'SAU CÂU ' + (H.idx + 1) + '/' + QUESTIONS.length;
+  const roundQs = QUESTIONS.filter(x => x.round === q.round);
+  const roundPos = roundQs.indexOf(q) + 1;
+  $('bKick').textContent = betweenRounds ? 'KẾT THÚC ROUND ' + q.round + ' · ' + rMeta(q).name : 'ROUND ' + q.round + ' · SAU CÂU ' + roundPos + '/' + roundQs.length;
   $('bTitle').textContent = '🏆 TOP 5 RƯỚC LỘC';
   $('rows').innerHTML = rowsHTML(hostState().top, false);
   $('bMine').textContent = '';
@@ -3258,6 +3262,7 @@ function pStartQ(m){
         $('flags').children[val].classList.add('mine');
         [...$('flags').children].forEach(b => b.disabled = true);
       }
+      $('bottom').classList.remove('hide');
       $('bottom').innerHTML = '<div class="msg ok">✓ Đã gửi câu trả lời! Đang chờ công bố...</div>';
     },
     txt => {
@@ -3265,23 +3270,8 @@ function pStartQ(m){
     }
   );
 
-  const hintTxt = {
-    rebus: 'Nhìn hình và gõ đáp án ngắn (không cần dấu cũng được)!',
-    keyword: 'Gõ nhanh từ khóa 2026 (có hoặc không dấu đều được)!',
-    sketch: 'Đoán càng sớm điểm càng cao — gõ ngay khi nhận ra!',
-    silhouette: 'Ô mờ đang mở dần — gõ tên nhân vật thật nhanh!',
-    scramble: 'Chạm chọn đúng 4 mảnh theo thứ tự (tránh 2 mảnh bẫy)!',
-    puzzle: 'Kéo (hoặc chạm) từng mảnh từ khay dưới đưa lên ghép tranh mẫu!',
-    stack: 'Dùng tay kéo từng viên đá cuội xếp chồng đứng vững 4 cục!',
-    count_input: 'Đếm thật chuẩn bất chấp đèn nhấp nháy rồi gõ số!',
-    mcq: 'Chạm nhanh vào 1 trong 4 đáp án!',
-    voice_mcq: 'Nghe kỹ đoạn voice trên loa (hoặc bấm Phát Voice) rồi chọn!',
-    flag: 'Phản xạ cực nhanh: RED FLAG hay GREEN FLAG?',
-    match: 'Chạm 1–4 bên Trái rồi chạm nghĩa A–D tương ứng bên Phải!',
-    crowd: 'Đoán xem ĐÔNG NGƯỜI NHẤT trong phòng sẽ chọn câu nào!',
-    order: 'Chạm từng thẻ theo đúng thứ tự 1 → 4!'
-  }[q.type] || 'Hoàn thành thử thách trước khi hết giờ!';
-  $('bottom').innerHTML = '<div class="msg">' + hintTxt + '</div>';
+  $('bottom').innerHTML = '';
+  $('bottom').classList.add('hide');
 
   drawTimer(q.time, q.time);
   P.tick = setInterval(() => {
@@ -3289,13 +3279,17 @@ function pStartQ(m){
     drawTimer(left, q.time);
     if (left <= 0){
       clearInterval(P.tick);
-      if (P.picked === null) $('bottom').innerHTML = '<div class="msg no">⏰ Hết giờ rồi! Chờ công bố đáp án...</div>';
+      if (P.picked === null){
+        $('bottom').classList.remove('hide');
+        $('bottom').innerHTML = '<div class="msg no">⏰ Hết giờ rồi! Chờ công bố đáp án...</div>';
+      }
     }
   }, 150);
 }
 
 function pReveal(m, me){
   clearInterval(P.tick);
+  $('bottom').classList.remove('hide');
   const q = QUESTIONS[m.idx];
   if (P.idx !== m.idx){ P.idx = m.idx; renderQuestionStage(q, m.idx, false, () => {}); show('game'); }
   P.score = me.s; P.streak = me.st;
