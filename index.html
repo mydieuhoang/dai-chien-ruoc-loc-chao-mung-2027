@@ -237,6 +237,8 @@ body.host .puz-piece{width:64px;height:64px}
 .puz-ghost svg,.puz-ghost .puz-bg{width:100%;height:100%;display:block}
 .puz-ref{width:120px;text-align:center}
 .puz-ref img,.puz-ref svg{width:100%;display:block;border-radius:10px;border:1.5px solid rgba(246,196,69,.4)}
+.puz-how{width:min(92vw,390px);font-size:13px;line-height:1.4;color:var(--gold2);background:rgba(42,13,20,.82);border:1px solid rgba(246,196,69,.32);border-radius:12px;padding:8px 12px;text-align:center}
+.puz-how b{color:var(--gold)}
 
 /* R1: Neal.fun Beach Stone Stacking Canvas 2D */
 .stk-wrap{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%;max-width:940px}
@@ -2141,6 +2143,7 @@ function renderQuestionStage(q, qIdx, interactive, onSubmit, onProgress){
           '<div class="puz-ref"><div style="font-size:11px;color:var(--gold);font-weight:800;margin-bottom:3px">ẢNH MẪU</div>' + puzzleFullSVG(q) + '</div>' +
           '<div class="puz-grid" id="puzGrid"></div>' +
           '<div class="puz-tray-box"><div class="puz-tray" id="puzTray"></div></div>' +
+          '<div class="puz-how">💡 <b>Cách chơi:</b> Kéo (hoặc chạm) các mảnh ảnh chưa xếp lên đúng ô 1–9 theo ảnh mẫu</div>' +
         '</div>' +
         (IS_HOST ? '<div class="live-feed" id="liveFeed"><h4>⚡ Tiến độ trực tiếp</h4><div class="muted" style="font-size:13px">Đang chờ người chơi ghép...</div></div>' : '') +
       '</div><div id="revViz"></div>';
