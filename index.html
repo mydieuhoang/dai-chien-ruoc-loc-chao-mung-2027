@@ -3056,7 +3056,7 @@ function hostReveal(){
   const last = H.idx === QUESTIONS.length - 1;
   const nextIsNewRound = !last && QUESTIONS[H.idx + 1].round !== q.round;
   $('bottom').innerHTML =
-    '<div class="msg"><span class="ok">✅ ' + rightCount + '/' + H.order.length + ' người vượt qua xuất sắc!</span>' +
+    '<div class="msg"><span class="ok">✅ ' + rightCount + '/' + H.order.length + ' người đúng</span>' +
     '<span class="exp">💡 ' + esc(q.exp) + '</span></div>' +
     '<button class="btn ghost" id="hTop">🏆 Bảng xếp hạng</button>' +
     '<button class="btn gold" id="hNext">' + (last ? 'Công bố Chung Cuộc 🎉' : nextIsNewRound ? 'Xem BXH & Sang Round tiếp →' : 'Câu tiếp theo →') + '</button>';
@@ -3304,8 +3304,8 @@ function pReveal(m, me){
   const g = me.lg || 0;
   if (g > 0) Snd.correct(); else Snd.wrong();
   const status = g > 0
-    ? '<span class="ok">✅ Tuyệt vời! +' + g + ' điểm' + (P.streak >= 2 ? ' (🔥 Chuỗi ' + P.streak + '!)' : '') + '</span>'
-    : '<span class="no">' + (P.picked === null ? '⏰ Chưa kịp hoàn thành · 0 điểm' : '❌ Chưa chính xác · 0 điểm') + '</span>';
+    ? '<span class="ok">✅ Đúng · +' + g + ' điểm</span>'
+    : '<span class="no">' + (P.picked === null ? '⏰ Hết giờ · +0 điểm' : '❌ Sai · +0 điểm') + '</span>';
   $('bottom').innerHTML = '<div class="msg">' + status + '<span class="exp">💡 ' + esc(q.exp) + '</span></div>';
 }
 
