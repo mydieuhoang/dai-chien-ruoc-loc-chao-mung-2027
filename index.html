@@ -173,6 +173,14 @@ body.host .top{padding-right:76px}
 .grow{flex:1}
 .pill{font-weight:800;font-size:15px;background:var(--panel);border:1px solid var(--line);padding:6px 12px;border-radius:999px;white-space:nowrap}
 .pill b{color:var(--gold)}
+.qr-btn{display:none;background:rgba(46,15,22,.9);border:1px solid rgba(246,196,69,.42);color:var(--gold2);font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px;white-space:nowrap}
+body.host .qr-btn{display:inline-flex;align-items:center;gap:5px}
+.qr-btn:hover{border-color:var(--gold);background:#4a1724}
+.qrmodal{position:fixed;inset:0;z-index:80;background:rgba(8,2,4,.84);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+.qrmodal.on{display:flex}
+.qrmodal-card{background:rgba(40,13,19,.98);border:2px solid var(--gold);border-radius:26px;padding:22px 26px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;box-shadow:0 24px 64px rgba(0,0,0,.7);max-width:440px;width:100%}
+#qrPop{background:#fff;border-radius:18px;padding:14px;width:min(56vh,320px);height:min(56vh,320px);display:flex;align-items:center;justify-content:center}
+#qrPop img,#qrPop canvas{width:100%!important;height:100%!important;display:block;image-rendering:pixelated}
 .timer{position:relative;width:54px;height:54px;flex:none;border-radius:50%;background:rgba(32,9,15,.92);box-shadow:0 0 14px rgba(246,196,69,.28)}
 body.host .timer{width:60px;height:60px}
 .timer svg{transform:rotate(-90deg)}
@@ -566,6 +574,7 @@ body.host .msg{font-size:16.5px}
     <div class="rd" id="rd">Câu 1<small>/12</small></div>
     <span class="streak" id="streak">🔥 x2</span>
     <div class="grow"></div>
+    <button class="qr-btn" id="hQrBtn" title="Hiện mã QR để người chơi bị rớt mạng quét vào lại">📱 QR <span id="hQrCode">----</span></button>
     <div class="pill" id="pill"></div>
     <div class="timer" id="timer">
       <svg viewBox="0 0 52 52" width="100%" height="100%">
@@ -590,6 +599,17 @@ body.host .msg{font-size:16.5px}
     <div class="hostbar" id="bBar" style="justify-content:center;margin-top:6px"></div>
   </div>
 </section>
+
+<!-- MID-GAME QR REJOIN MODAL (HOST) -->
+<div class="qrmodal" id="qrModal">
+  <div class="qrmodal-card">
+    <div class="scan">📱 QUÉT ĐỂ VÀO LẠI PHÒNG</div>
+    <div id="qrPop"></div>
+    <div class="roomcode">MÃ PHÒNG <b id="qrPopCode">----</b></div>
+    <div class="muted" style="font-size:13px">Quét lại trên máy cũ sẽ tự vào đúng câu hiện tại &amp; giữ nguyên điểm!</div>
+    <button class="btn gold small" id="qrModalClose">✕ Đóng</button>
+  </div>
+</div>
 
 <script>
 /* =====================================================================
@@ -1128,8 +1148,32 @@ const QUESTIONS = [
     ans: 1,
     exp: 'Ghost Jobs = tin tuyển dụng ảo, không tuyển thật'
   },
+  {
+    round: 3, type: 'mcq', time: 30,
+    q: 'Câu "Trùng sinh tôi vào chùa quét lá đa" dùng trong ngữ cảnh nào?',
+    opts: [
+      'Rủ bạn bè đi du lịch tâm linh đầu năm',
+      'Muốn "rũ bỏ bụi trần" sau kiếp nạn hoặc khen ai đoán như thần',
+      'Chê một bộ phim cổ trang quá dài dòng',
+      'Khoe vừa dọn sạch nhà cửa đón năm mới'
+    ],
+    ans: 1,
+    exp: 'Dùng khi mệt mỏi muốn "rũ bỏ bụi trần" hoặc khen đoán chuẩn'
+  },
+  {
+    round: 3, type: 'mcq', time: 30,
+    q: 'Câu viral "Bạn ấy đã nói vậy rồi thì OK đi" thể hiện thái độ nào?',
+    opts: [
+      'Hoàn toàn đồng tình và ngưỡng mộ đối phương',
+      'Bất lực trước ý kiến khó hiểu, gật đầu cho qua đỡ cãi',
+      'Rủ bạn bè lập hội chơi game mới',
+      'Chốt đơn mua hàng siêu tốc trên livestream'
+    ],
+    ans: 1,
+    exp: 'Bất lực cực hài — gật đầu cho qua đỡ tranh cãi'
+  },
 
-  // --- 2 câu NỐI CẶP 1-2-3-4 <-> A-B-C-D CÓ ĐƯỜNG KẺ ---
+  // --- 2 câu NỐI CẶP 1-2-3-4 <-> A-B-C-D LIỀN KỀ SAU TRẮC NGHIỆM ---
   {
     round: 3, type: 'match', time: 30,
     q: 'Nối 1–4 với nghĩa tương ứng A–D của 4 từ hot 2026:',
@@ -1155,31 +1199,6 @@ const QUESTIONS = [
     ],
     rightOrder: [1, 3, 0, 2],
     exp: '1-C · 2-A · 3-D · 4-B'
-  },
-
-  {
-    round: 3, type: 'mcq', time: 30,
-    q: 'Câu "Trùng sinh tôi vào chùa quét lá đa" dùng trong ngữ cảnh nào?',
-    opts: [
-      'Rủ bạn bè đi du lịch tâm linh đầu năm',
-      'Muốn "rũ bỏ bụi trần" sau kiếp nạn hoặc khen ai đoán như thần',
-      'Chê một bộ phim cổ trang quá dài dòng',
-      'Khoe vừa dọn sạch nhà cửa đón năm mới'
-    ],
-    ans: 1,
-    exp: 'Dùng khi mệt mỏi muốn "rũ bỏ bụi trần" hoặc khen đoán chuẩn'
-  },
-  {
-    round: 3, type: 'mcq', time: 30,
-    q: 'Câu viral "Bạn ấy đã nói vậy rồi thì OK đi" thể hiện thái độ nào?',
-    opts: [
-      'Hoàn toàn đồng tình và ngưỡng mộ đối phương',
-      'Bất lực trước ý kiến khó hiểu, gật đầu cho qua đỡ cãi',
-      'Rủ bạn bè lập hội chơi game mới',
-      'Chốt đơn mua hàng siêu tốc trên livestream'
-    ],
-    ans: 1,
-    exp: 'Bất lực cực hài — gật đầu cho qua đỡ tranh cãi'
   },
 
   // ==================== ROUND 4: XẾP THỨ TỰ THẦN TỐC (5 câu · x1.5) ====================
@@ -2778,6 +2797,8 @@ function hostInit(){
   show('hLobby'); onMsg = hostMsg;
   ROOM = String(Math.floor(1000 + Math.random() * 9000));
   $('roomcode').textContent = ROOM;
+  if ($('hQrCode')) $('hQrCode').textContent = '#' + ROOM;
+  if ($('qrPopCode')) $('qrPopCode').textContent = ROOM;
   listen();
 
   const isTest = new URLSearchParams(location.search).get('test') === '1'
@@ -2788,6 +2809,7 @@ function hostInit(){
   const playerUrl = base + '?vai=nguoichoi&phong=' + ROOM;
   if (/^https?:/.test(location.protocol) && window.QRCode){
     new QRCode($('qr'), {text: playerUrl, width: 640, height: 640, correctLevel: QRCode.CorrectLevel.M});
+    if ($('qrPop')) new QRCode($('qrPop'), {text: playerUrl, width: 420, height: 420, correctLevel: QRCode.CorrectLevel.M});
     $('qrnote').textContent = '⏳ Đang kết nối máy chủ đồng bộ... · Mã phòng ' + ROOM;
     watchNetStatus((ok, via) => {
       $('qrnote').textContent = ok
@@ -2801,6 +2823,9 @@ function hostInit(){
       $('qrnote').textContent = ok ? '🟢 Đồng bộ online (' + via + ') · Mã phòng ' + ROOM : 'Chế độ cục bộ · Mã phòng ' + ROOM;
     });
   }
+  if ($('hQrBtn')) $('hQrBtn').onclick = () => $('qrModal').classList.add('on');
+  if ($('qrModalClose')) $('qrModalClose').onclick = () => $('qrModal').classList.remove('on');
+  if ($('qrModal')) $('qrModal').onclick = e => { if (e.target.id === 'qrModal') $('qrModal').classList.remove('on'); };
 
   $('hOpenPlayer').style.display = isTest ? '' : 'none';
   $('hBots').style.display = isTest ? '' : 'none';
@@ -2850,10 +2875,13 @@ function answeredCount(){ return H.order.filter(id => H.players[id].ans[H.idx]).
 
 function hostState(){
   const rk = ranking();
+  const rem = (H.phase === 'q' && QUESTIONS[H.idx])
+    ? Math.max(1, Math.round(QUESTIONS[H.idx].time - (performance.now() - H.startAt) / 1000))
+    : null;
   return {
-    t: 'state', phase: H.phase, idx: H.idx, qid: H.qid, n: H.order.length,
+    t: 'state', phase: H.phase, idx: H.idx, qid: H.qid, n: H.order.length, rem,
     stats: H.phase === 'reveal' ? H.stats : null,
-    rank: rk.map((p, i) => ({id: p.id, r: i + 1, s: p.score, c: p.correct, st: p.streak, lg: p.lastGain, dr: p.deltaRank})),
+    rank: rk.map((p, i) => ({id: p.id, r: i + 1, s: p.score, c: p.correct, st: p.streak, lg: p.lastGain, dr: p.deltaRank, a: H.phase === 'q' ? !!p.ans[H.idx] : false})),
     top: rk.slice(0, 6).map(p => ({name: p.name, av: p.av, s: p.score, st: p.streak, lg: p.lastGain, dr: p.deltaRank}))
   };
 }
@@ -3124,13 +3152,21 @@ const P = {id: '', name: '', av: '🐱', idx: -1, qid: '', startAt: 0, picked: n
 
 function playerInit(){
   document.body.classList.add('player'); onMsg = playerMsg;
-  let savedName = '', savedAv = '';
-  try {
-    P.id = sessionStorage.getItem('tet27-id') || '';
-    savedName = sessionStorage.getItem('tet27-name') || '';
-    savedAv = sessionStorage.getItem('tet27-av') || '';
-  } catch (e) {}
-  if (!P.id){ P.id = 'p' + Math.random().toString(36).slice(2, 9); try { sessionStorage.setItem('tet27-id', P.id); } catch (e) {} }
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem('tet27-sess') || 'null'); } catch (e) {}
+  const fresh = saved && saved.ts && (Date.now() - saved.ts < 4 * 3600 * 1000);
+  P.id = (saved && saved.id) || '';
+  if (!P.id){
+    try { P.id = sessionStorage.getItem('tet27-id') || ''; } catch (e) {}
+  }
+  if (!P.id) P.id = 'p' + Math.random().toString(36).slice(2, 9);
+  const savedName = (fresh && saved.name) || '';
+  const savedAv = (fresh && saved.av) || '';
+
+  const saveSess = () => {
+    try { localStorage.setItem('tet27-sess', JSON.stringify({id: P.id, name: P.name, av: P.av, room: ROOM, ts: Date.now()})); } catch (e) {}
+    try { sessionStorage.setItem('tet27-id', P.id); } catch (e) {}
+  };
 
   QUICK_EMOJIS.forEach(e => {
     const b = document.createElement('button'); b.type = 'button'; b.textContent = e;
@@ -3151,6 +3187,7 @@ function playerInit(){
 
   if (!ROOM){
     $('roomRow').style.display = '';
+    if (fresh && saved.room) $('roomIn').value = saved.room;
   } else {
     $('pRoomBadge').style.display = '';
     $('pRoomBadge').textContent = '⏳ Phòng #' + ROOM;
@@ -3162,6 +3199,19 @@ function playerInit(){
     listen();
   }
 
+  const doJoin = (n) => {
+    P.name = n; P.joined = true; lastPhase = ''; lastQid = '';
+    saveSess();
+    send({t: 'join', id: P.id, name: n, av: P.av});
+    $('wAv').textContent = P.av; $('wName').textContent = n;
+    $('wTitle').textContent = '✅ Đã vào phòng #' + (ROOM || '2027');
+    $('wStats').style.display = 'none';
+    $('wMsg').textContent = '⏳ Đang đồng bộ với phòng #' + ROOM + '...';
+    show('pWait');
+    setTimeout(() => send({t: 'join', id: P.id, name: P.name, av: P.av}), 600);
+    setTimeout(() => send({t: 'hello'}), 950);
+  };
+
   $('join').onclick = () => {
     if (!ROOM){
       const r = $('roomIn').value.trim();
@@ -3171,19 +3221,16 @@ function playerInit(){
     const n = $('name').value.trim();
     if (!n){ $('name').focus(); $('name').placeholder = 'Bạn chưa nhập tên kìa!'; return; }
     Snd.unlock(); Snd.tap();
-    P.name = n; P.joined = true; lastPhase = ''; lastQid = '';
-    try { sessionStorage.setItem('tet27-name', n); sessionStorage.setItem('tet27-av', P.av); } catch (e) {}
-    send({t: 'join', id: P.id, name: n, av: P.av});
-    $('wAv').textContent = P.av; $('wName').textContent = n;
-    $('wTitle').textContent = '✅ Đã vào phòng #' + (ROOM || '2027');
-    $('wStats').style.display = 'none';
-    $('wMsg').textContent = '⏳ Đang chờ MC bấm BẮT ĐẦU...';
-    show('pWait');
-    setTimeout(() => send({t: 'join', id: P.id, name: P.name, av: P.av}), 700);
-    setTimeout(() => send({t: 'hello'}), 1100);
+    doJoin(n);
   };
   $('name').addEventListener('keydown', e => { if (e.key === 'Enter') $('join').click(); });
-  show('pProfile');
+
+  // Seamless mid-game auto-rejoin if returning to the SAME room within 4 hours!
+  if (ROOM && fresh && saved.room === ROOM && savedName){
+    doJoin(savedName);
+  } else {
+    show('pProfile');
+  }
 }
 
 function setAvatar(e){
@@ -3199,7 +3246,11 @@ function playerMsg(m){
     lastRejoin = Date.now();
     send({t: 'join', id: P.id, name: P.name, av: P.av});
   }
-  const me = rankArr.find(x => x.id === P.id) || {r: '—', s: P.score, c: 0, st: P.streak, lg: 0};
+  const me = rankArr.find(x => x.id === P.id) || {r: '—', s: P.score, c: 0, st: P.streak, lg: 0, a: false};
+  if (me.s !== undefined){
+    P.score = me.s; P.streak = me.st || 0;
+    if ($('game').classList.contains('on') && $('pill')) $('pill').innerHTML = '⭐ <b>' + P.score + '</b>';
+  }
 
   if (m.phase === 'lobby'){
     if (lastPhase !== 'lobby') show('pWait');
@@ -3216,7 +3267,7 @@ function playerMsg(m){
     countdown(() => {});
   }
   else if (m.phase === 'q' && m.qid !== lastQid){
-    pStartQ(m);
+    pStartQ(m, !!me.a);
   }
   else if (m.phase === 'reveal' && lastPhase !== 'reveal'){
     pReveal(m, me);
@@ -3241,16 +3292,17 @@ function playerMsg(m){
   lastPhase = m.phase; lastQid = m.qid;
 }
 
-function pStartQ(m){
+function pStartQ(m, alreadyAns){
   clearInterval(P.tick); clearStageEffects();
-  P.idx = m.idx; P.qid = m.qid; P.picked = null; P.startAt = performance.now();
   const q = QUESTIONS[m.idx];
+  const elapsed = (m.rem != null && m.rem < q.time) ? (q.time - m.rem) * 1000 : 0;
+  P.idx = m.idx; P.qid = m.qid; P.picked = alreadyAns ? '__rejoined__' : null; P.startAt = performance.now() - elapsed;
   show('game');
   $('pill').innerHTML = '⭐ <b>' + P.score + '</b>';
   $('streak').classList.toggle('on', P.streak >= 2);
   $('streak').textContent = '🔥 x' + P.streak;
 
-  renderQuestionStage(q, m.idx, true,
+  renderQuestionStage(q, m.idx, !alreadyAns,
     val => {
       if (P.picked !== null) return;
       const ms = Math.round(performance.now() - P.startAt);
@@ -3273,10 +3325,15 @@ function pStartQ(m){
     }
   );
 
-  $('bottom').innerHTML = '';
-  $('bottom').classList.add('hide');
+  if (alreadyAns){
+    $('bottom').classList.remove('hide');
+    $('bottom').innerHTML = '<div class="msg ok">✓ Đã gửi câu trả lời! Đang chờ công bố...</div>';
+  } else {
+    $('bottom').innerHTML = '';
+    $('bottom').classList.add('hide');
+  }
 
-  drawTimer(q.time, q.time);
+  drawTimer(Math.max(0, q.time - elapsed / 1000), q.time);
   P.tick = setInterval(() => {
     const left = q.time - (performance.now() - P.startAt) / 1000;
     drawTimer(left, q.time);
