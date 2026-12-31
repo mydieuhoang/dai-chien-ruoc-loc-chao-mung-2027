@@ -3165,11 +3165,7 @@ function evaluateAnswer(q, ansObj, prevStreak, crowdWinners){
 
   if (q.type === 'rebus' || q.type === 'sketch' || q.type === 'silhouette' || q.type === 'keyword'){
     const nv = normText(ansObj.val);
-    const nvCompact = nv.replace(/\s+/g, '');
-    const matched = nv && q.accept.some(a => {
-      const na = normText(a);
-      return na === nv || na.replace(/\s+/g, '') === nvCompact;
-    });
+    const matched = nv && q.accept.some(a => normText(a) === nv);
     return matched ? winPts() : {ok: false, pts: 0, newStreak: 0};
   }
   if (q.type === 'scramble'){
