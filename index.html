@@ -380,13 +380,13 @@ body.host .msg{font-size:16.5px}
 .board{align-items:center;justify-content:center;padding:20px 16px;overflow-y:auto;background:radial-gradient(circle at top,#451019,#130508 65%)}
 .bwrap{width:100%;max-width:780px;display:flex;flex-direction:column;gap:12px;text-align:center}
 .bwrap h2{margin:0;font-size:clamp(30px,5.5vw,56px);font-weight:900;color:var(--gold2)}
-.rows{display:flex;flex-direction:column;gap:9px;margin:6px 0}
-.row{display:flex;align-items:center;gap:12px;background:rgba(42,13,20,.92);border:1.5px solid var(--line);border-radius:16px;padding:11px 16px;text-align:left;animation:slide .42s ease-out both}
+.rows{display:flex;flex-direction:column;gap:8px;margin:4px 0}
+.row{display:flex;align-items:center;gap:12px;background:rgba(42,13,20,.92);border:1.5px solid var(--line);border-radius:16px;padding:9px 16px;text-align:left;animation:slide .42s ease-out both}
 .row.r1{border-color:var(--gold);background:linear-gradient(90deg,rgba(246,196,69,.26),rgba(42,13,20,.95))}
 .row.r2{border-color:#cbd5e1}
 .row.r3{border-color:#d97706}
-.row.r6{border-style:dashed;opacity:.86}
-.row.empty{opacity:.35}
+.row.r6,.row.r7{border-style:dashed;opacity:.88}
+.row.empty{opacity:.48}
 @keyframes slide{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
 .rk{width:34px;font-weight:900;font-size:21px;text-align:center}
 .av{font-size:30px;width:40px;text-align:center}
@@ -517,7 +517,7 @@ body.host .msg{font-size:16.5px}
     <div class="spills">
       <div><b>4 Round</b></div>
       <div><b>37 Câu hỏi</b></div>
-      <div><b>Top 5</b></div>
+      <div><b>Top 6</b></div>
     </div>
     <button class="btn gold huge pulse" id="hGo">▶ VÀO GAME</button>
     <div id="bgmHint" style="display:none;font-size:13.5px;color:var(--gold2);opacity:.88;cursor:pointer;margin-top:4px">🎵 Chạm bất kỳ đâu trên màn hình để bật nhạc nền</div>
@@ -533,9 +533,9 @@ body.host .msg{font-size:16.5px}
       <div class="rcard"><i>📱</i><div><b>Quét QR là chiến</b>Quét mã QR, đặt tên &amp; chọn icon. Chơi đồng bộ thời gian thực trên điện thoại!</div></div>
       <div class="rcard"><i>🎨</i><div><b>R1 · Đại Chiến Rước Lộc</b>12 câu · Xếp chữ, Đoán nhân vật, Ghép tranh</div></div>
       <div class="rcard"><i>👁️</i><div><b>R2 · Mắt Thần Chào 2027</b>6 câu · Đếm nhanh &amp; gõ số</div></div>
-      <div class="rcard"><i>🔥</i><div><b>R3 · Bắt Trend 2026</b>10 câu · Trắc nghiệm &amp; Nối cặp</div></div>
+      <div class="rcard"><i>🔥</i><div><b>R3 · Bắt Trend 2026</b>14 câu · Trắc nghiệm &amp; Nối cặp</div></div>
       <div class="rcard"><i>🧩</i><div><b>R4 · Xếp Thứ Tự Thần Tốc</b>5 câu chung kết</div></div>
-      <div class="rcard"><i>🏆</i><div><b>Top 5 nhận thưởng</b>Bằng điểm xét <em>tổng thời gian nhanh hơn</em>. 🥇 150k · 🥈 100k · 🥉 Ba, Tư, Năm 50k · <em>Hạng 6: 0đ 😝</em>.</div></div>
+      <div class="rcard"><i>🏆</i><div><b>Top 6 nhận thưởng</b>Bằng điểm xét <em>tổng thời gian nhanh hơn</em>. 🥇 200k · 🥈 150k · 🥉 100k · Hạng 4, 5, 6: 50k · <em>Hạng 7: 0 đồng lêu lêu 😝</em>.</div></div>
     </div>
     <button class="btn gold huge pulse" id="hOpen">▶ MỞ PHÒNG CHƠI</button>
   </div>
@@ -647,7 +647,7 @@ body.host .msg{font-size:16.5px}
 <section class="screen board" id="board">
   <div class="bwrap">
     <div class="kicker" id="bKick">BẢNG XẾP HẠNG</div>
-    <h2 id="bTitle">🏆 TOP 5 RƯỚC LỘC</h2>
+    <h2 id="bTitle">🏆 TOP 6 RƯỚC LỘC</h2>
     <div class="rows" id="rows"></div>
     <div id="bMine" class="muted" style="font-size:15px"></div>
     <div class="hostbar" id="bBar" style="justify-content:center;margin-top:6px"></div>
@@ -1370,7 +1370,7 @@ const QUESTIONS = [
     exp: '1. Bóng đèn (1879) · 2. Máy bay (1903) · 3. Tivi (1927) · 4. Internet (1969)'
   }
 ];
-const PRIZES = ['150.000đ', '100.000đ', '50.000đ', '50.000đ', '50.000đ', '0đ'];
+const PRIZES = ['200.000đ', '150.000đ', '100.000đ', '50.000đ', '50.000đ', '50.000đ', '0 đồng lêu lêu'];
 const QUICK_EMOJIS = ['🐱','🐶','🦊','🐼','🦁','🐯','🐰','🐻','🐨','🐸','🦄','🐧','🦋','🐝','🐳','🐙','🌸','🌻','🌹','🍀','⭐','🌟','🌙','👑'];
 const BOT_POOL = [
   {id:'bot1', name:'Thảo HR', av:'🦊'},
@@ -3048,7 +3048,7 @@ function hostState(){
     t: 'state', phase: H.phase, idx: H.idx, qid: H.qid, n: H.order.length, rem,
     stats: H.phase === 'reveal' ? H.stats : null,
     rank: rk.map((p, i) => ({id: p.id, r: i + 1, s: p.score, c: p.correct, st: p.streak, lg: p.lastGain, dr: p.deltaRank, a: H.phase === 'q' ? !!p.ans[H.idx] : false})),
-    top: rk.slice(0, 6).map(p => ({name: p.name, av: p.av, s: p.score, st: p.streak, lg: p.lastGain, dr: p.deltaRank}))
+    top: rk.slice(0, 7).map(p => ({name: p.name, av: p.av, s: p.score, st: p.streak, lg: p.lastGain, dr: p.deltaRank}))
   };
 }
 function hostBroadcast(){ send(hostState()); }
@@ -3261,19 +3261,19 @@ function hostReveal(){
 
 function rowsHTML(top, isFinal){
   let h = '';
-  for (let i = 0; i < 6; i++){
-    const p = top[i], six = i === 5;
+  for (let i = 0; i < 7; i++){
+    const p = top[i], lastZero = i === 6;
+    const prz = isFinal ? '<span class="prz' + (lastZero ? ' zero' : '') + '">' + (lastZero ? '😝 ' : '🎁 ') + PRIZES[i] + '</span>' : '';
     if (!p){
-      h += '<div class="row empty' + (six ? ' r6' : '') + '"><span class="rk">' + (i+1) + '</span><span class="av">·</span><div class="nmwrap"><span class="nm muted">Chưa có</span></div><span class="pt">—</span></div>';
+      h += '<div class="row empty' + (lastZero ? ' r7' : '') + '"><span class="rk">' + (i+1) + '</span><span class="av">·</span><div class="nmwrap"><span class="nm muted">Chưa có</span></div><span class="pt">—</span>' + prz + '</div>';
       continue;
     }
     const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : (i + 1);
     const mv = p.dr > 0 ? '<span class="mv up">▲ +' + p.dr + '</span>' : p.dr < 0 ? '<span class="mv dn">▼ ' + p.dr + '</span>' : '<span class="mv fl">•</span>';
     const gn = !isFinal && p.lg > 0 ? '<span class="gain">+' + p.lg + '</span>' : '';
-    const prz = isFinal ? '<span class="prz' + (six ? ' zero' : '') + '">🎁 ' + PRIZES[i] + '</span>' : '';
-    h += '<div class="row' + (i===0?' r1':i===1?' r2':i===2?' r3':'') + (six?' r6':'') + '" style="animation-delay:' + (i * .07) + 's">' +
+    h += '<div class="row' + (i===0?' r1':i===1?' r2':i===2?' r3':'') + (lastZero?' r7':'') + '" style="animation-delay:' + (i * .07) + 's">' +
       '<span class="rk">' + medal + '</span><span class="av">' + p.av + '</span>' +
-      '<div class="nmwrap"><span class="nm">' + esc(p.name) + (isFinal && six ? '<span class="leu">😝</span>' : '') + '</span>' + mv + gn + '</div>' +
+      '<div class="nmwrap"><span class="nm">' + esc(p.name) + (isFinal && lastZero ? '<span class="leu">😝</span>' : '') + '</span>' + mv + gn + '</div>' +
       '<span class="pt">' + p.s + '</span>' + prz + '</div>';
   }
   return h;
@@ -3287,7 +3287,7 @@ function hostBoard(betweenRounds){
   const roundQs = QUESTIONS.filter(x => x.round === q.round);
   const roundPos = roundQs.indexOf(q) + 1;
   $('bKick').textContent = betweenRounds ? 'KẾT THÚC ROUND ' + q.round + ' · ' + rMeta(q).name : 'ROUND ' + q.round + ' · SAU CÂU ' + roundPos + '/' + roundQs.length;
-  $('bTitle').textContent = '🏆 TOP 5 RƯỚC LỘC';
+  $('bTitle').textContent = '🏆 TOP 6 RƯỚC LỘC';
   $('rows').innerHTML = rowsHTML(hostState().top, false);
   $('bMine').textContent = '';
   $('bBar').innerHTML =
@@ -3301,7 +3301,7 @@ function hostFinal(){
   H.phase = 'end'; hostBroadcast();
   show('board');
   $('bKick').textContent = 'CHUNG CUỘC ĐẠI CHIẾN CHÀO 2027';
-  $('bTitle').textContent = '🏆 VINH DANH TOP 5 RƯỚC LỘC';
+  $('bTitle').textContent = '🏆 VINH DANH TOP 6 RƯỚC LỘC';
   $('rows').innerHTML = rowsHTML(hostState().top, true);
   $('bMine').textContent = 'Chúc mừng năm mới 2027 — Bùng Nổ, Bứt Phá, Vạn Sự Như Ý!';
   $('bBar').innerHTML = '<button class="btn gold big" id="bReplay">🔄 Chơi lại từ đầu</button>';
@@ -3442,7 +3442,7 @@ function playerMsg(m){
     $('wTitle').textContent = '🏆 Bảng Xếp Hạng';
     $('wStats').style.display = 'flex';
     $('wStats').innerHTML = '<span>Hạng <b>#' + me.r + '</b></span><span>Điểm <b>' + me.s + '</b></span>';
-    $('wMsg').textContent = 'Ngước lên màn hình lớn xem Top 5 Rước Lộc nhé!';
+    $('wMsg').textContent = 'Ngước lên màn hình lớn xem Top 6 Rước Lộc nhé!';
   }
   else if (m.phase === 'end' && lastPhase !== 'end'){
     clearStageEffects();
@@ -3450,8 +3450,8 @@ function playerMsg(m){
     $('wTitle').textContent = '🎆 CHUNG CUỘC 2027';
     $('wStats').style.display = 'flex';
     $('wStats').innerHTML = '<span>Hạng <b>#' + me.r + '</b></span><span>Tổng điểm <b>' + me.s + '</b></span><span>Đúng <b>' + me.c + '/' + QUESTIONS.length + '</b></span>';
-    $('wMsg').innerHTML = me.r <= 5 ? '🎉 <b>CHÚC MỪNG BẠN LỌT TOP 5 RƯỚC LỘC!</b>' : me.r === 6 ? '😝 Hạng 6 suýt soát! Lêu lêu 0đ nhưng vui là chính!' : 'Chúc mừng năm mới 2027 thật rực rỡ & bùng nổ!';
-    if (me.r <= 5) confetti();
+    $('wMsg').innerHTML = me.r <= 6 ? '🎉 <b>CHÚC MỪNG BẠN LỌT TOP 6 RƯỚC LỘC!</b>' : me.r === 7 ? '😝 Hạng 7 suýt soát! 0 đồng lêu lêu nhưng vui là chính!' : 'Chúc mừng năm mới 2027 thật rực rỡ & bùng nổ!';
+    if (me.r <= 6) confetti();
   }
   lastPhase = m.phase; lastQid = m.qid;
 }
