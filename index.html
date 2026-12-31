@@ -1031,7 +1031,7 @@ const QUESTIONS = [
     q: 'Đây là nhân vật nào?',
     art: 'chaplin', isPort: true,
     displayAns: 'Charlie Chaplin',
-    accept: ['charlie chaplin', 'chaplin', 'sac lo', 'saclô', 'vua he sac lo', 'charlie', 'vua he chaplin'],
+    accept: ['charlie chaplin', 'chaplin', 'sac lo', 'saclo', 'vua he sac lo', 'charlie', 'vua he chaplin'],
     exp: 'Vua hài Charlie Chaplin'
   },
   {
@@ -1039,7 +1039,7 @@ const QUESTIONS = [
     q: 'Đây là nhân vật nào?',
     art: 'monalisa', isPort: true,
     displayAns: 'Mona Lisa',
-    accept: ['mona lisa', 'monalisa', 'nang mona lisa', 'la joconde', 'gioconda'],
+    accept: ['mona lisa', 'monalisa', 'mo na li sa', 'nang mona lisa', 'la joconde', 'gioconda'],
     exp: 'Nàng Mona Lisa'
   },
 
@@ -3106,7 +3106,12 @@ function evaluateAnswer(q, ansObj, prevStreak, crowdWinners){
 
   if (q.type === 'rebus' || q.type === 'sketch' || q.type === 'silhouette' || q.type === 'keyword'){
     const nv = normText(ansObj.val);
-    return q.accept.includes(nv) ? winPts() : {ok: false, pts: 0, newStreak: 0};
+    const nvCompact = nv.replace(/\s+/g, '');
+    const matched = nv && q.accept.some(a => {
+      const na = normText(a);
+      return na === nv || na.replace(/\s+/g, '') === nvCompact;
+    });
+    return matched ? winPts() : {ok: false, pts: 0, newStreak: 0};
   }
   if (q.type === 'scramble'){
     const arr = Array.isArray(ansObj.val) ? ansObj.val : [];
