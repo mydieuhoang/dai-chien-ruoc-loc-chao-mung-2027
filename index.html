@@ -218,17 +218,16 @@ body.host .vis-card.port{width:min(40vh,280px)}
 .sil-tile{background:linear-gradient(135deg,#4f1522,#2c0a12);border-radius:5px;border:1px solid rgba(246,196,69,.22);display:flex;align-items:center;justify-content:center;font-size:14px;color:rgba(246,196,69,.5);transition:opacity .45s,transform .45s}
 .sil-tile.open{opacity:0;transform:scale(.6);pointer-events:none}
 
-/* R1: Scramble Word Tiles (4 numbered drop slots + 6 pool tiles, zero overlap) */
-.scr-slot{width:100%;max-width:740px;background:rgba(28,8,13,.85);border:2px dashed rgba(246,196,69,.45);border-radius:16px;padding:10px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;flex-shrink:0}
-.scr-box{min-height:48px;border:1.5px dashed rgba(246,196,69,.38);border-radius:12px;background:rgba(44,14,22,.5);display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;color:rgba(246,196,69,.5);font-size:14px;font-weight:800;text-align:center;line-height:1.25}
-.scr-box.filled{border-style:solid;border-color:#fff;background:linear-gradient(135deg,#f6c445,#d98a0b);color:#2b1200;cursor:pointer;box-shadow:0 4px 12px rgba(246,196,69,.3)}
-.scr-box .snum{flex:none;width:22px;height:22px;border-radius:50%;background:rgba(246,196,69,.2);color:var(--gold);font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
-.scr-box.filled .snum{background:rgba(43,18,0,.22);color:#2b1200}
-.scr-pool{width:100%;max-width:740px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;flex-shrink:0}
-.stile{background:linear-gradient(135deg,#5a1624,#330b14);border:2px solid rgba(246,196,69,.45);color:var(--gold2);border-radius:12px;padding:11px 10px;font-size:clamp(13.5px,1.8vw,17.5px);font-weight:800;line-height:1.25;text-align:center;transition:transform .12s,opacity .2s}
+/* R1: Scramble Word Tiles (Free empty drop-zone + Drag-and-Drop or Tap, zero overlap) */
+.scr-slot{width:100%;max-width:740px;min-height:66px;height:auto;flex:none;flex-shrink:0;background:rgba(28,8,13,.85);border:2px dashed rgba(246,196,69,.48);border-radius:16px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;transition:border-color .18s,box-shadow .18s,background .18s}
+.scr-slot.over{border-style:solid;border-color:#fff;background:rgba(68,26,18,.92);box-shadow:0 0 0 3px var(--gold),0 0 22px rgba(246,196,69,.45)}
+.scr-pool{width:100%;max-width:740px;flex:none;flex-shrink:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.stile{background:linear-gradient(135deg,#5a1624,#330b14);border:2px solid rgba(246,196,69,.45);color:var(--gold2);border-radius:12px;padding:10px 15px;font-size:clamp(13.5px,1.8vw,17.5px);font-weight:800;line-height:1.25;text-align:center;transition:transform .12s,opacity .2s;touch-action:none;cursor:grab;user-select:none}
 .stile:hover:not(:disabled){transform:translateY(-2px);border-color:#fff}
-.stile.used{opacity:.24;pointer-events:none}
-@media (max-width:640px){.scr-slot{padding:8px;gap:6px}.scr-box{min-height:44px;padding:7px 8px;font-size:13px}.stile{padding:9px 8px;font-size:13.5px}}
+.stile.used{opacity:.22;pointer-events:none}
+.stile.picked{background:linear-gradient(135deg,#f6c445,#d98a0b);color:#2b1200;border-color:#fff;box-shadow:0 4px 12px rgba(246,196,69,.32)}
+.scr-ghost{position:fixed;pointer-events:none;z-index:99;padding:10px 16px;border-radius:12px;background:linear-gradient(135deg,#f6c445,#d98a0b);color:#2b1200;border:2px solid #fff;font-size:15px;font-weight:900;box-shadow:0 12px 28px rgba(0,0,0,.65);transform:translate(-50%,-50%) scale(1.06);white-space:nowrap}
+@media (max-width:640px){.scr-slot{padding:10px 8px;gap:6px;min-height:58px}.scr-pool{gap:6px}.stile{padding:9px 11px;font-size:13.5px}}
 
 /* R1: 3x3 Puzzle (Đưa mảnh từ khay dưới lên khung 3x3) */
 .puz-wrap{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%;max-width:920px}
@@ -476,10 +475,8 @@ body.host .msg{font-size:16.5px}
   body.host .qbox{max-width:1200px;padding:20px 34px;border-radius:22px}
   body.host .qtext{font-size:clamp(24px,2.5vw,34px);line-height:1.4}
   body.host .scr-slot,body.host .scr-pool{max-width:1120px;gap:14px}
-  body.host .scr-slot{padding:16px}
-  body.host .scr-box{min-height:66px;font-size:21px;padding:14px 18px}
-  body.host .scr-box .snum{width:28px;height:28px;font-size:15px}
-  body.host .stile{font-size:21px;padding:16px 20px;border-radius:15px}
+  body.host .scr-slot{padding:18px;min-height:84px}
+  body.host .stile{font-size:21px;padding:15px 22px;border-radius:15px}
   body.host .vis-card.port{width:min(48vh,360px)}
   body.host .puz-grid{width:min(42vh,340px)}
   body.host .puz-piece{width:70px;height:70px}
@@ -2167,45 +2164,99 @@ function renderQuestionStage(q, qIdx, interactive, onSubmit, onProgress){
     }
   }
 
-  // --- 2. SCRAMBLE (Lái vần / Xếp từ 4 ô tương ứng, không đè chữ) ---
+  // --- 2. SCRAMBLE (Khung trống tự do — Kéo thả HOẶC Chạm lên, không đánh số, không đè chữ) ---
   else if (q.type === 'scramble'){
-    const seq = [-1, -1, -1, -1]; // 4 numbered slots (0..3)
-    const renderSlots = () => seq.map((ti, pos) =>
-      ti !== -1
-        ? '<button type="button" class="scr-box filled" data-pos="' + pos + '"><span class="snum">' + (pos + 1) + '</span><span>' + esc(q.tiles[ti]) + '</span></button>'
-        : '<div class="scr-box"><span class="snum">' + (pos + 1) + '</span><span>Ô số ' + (pos + 1) + '</span></div>'
-    ).join('');
-
+    const seq = [];
+    let locked = false, ghost = null;
     $('stage').innerHTML = head +
-      '<div class="scr-slot" id="scrSlot">' + renderSlots() + '</div>' +
+      '<div class="scr-slot" id="scrSlot"><span class="muted">Kéo hoặc chạm 4 mảnh từ dưới đưa lên đây...</span></div>' +
       '<div class="scr-pool" id="scrPool">' + q.tiles.map((t, i) =>
         '<button type="button" class="stile" data-i="' + i + '"' + (!interactive ? ' disabled' : '') + '>' + esc(t) + '</button>'
       ).join('') + '</div>' +
       (interactive ? '<div class="oacts" id="sActs"><button class="btn ghost small" id="sReset">↺ Xếp lại</button><button class="btn gold" id="sSub" disabled>✓ CHỐT CÂU (0/4)</button></div>' : '') +
       '<div id="revViz"></div>';
 
+    const rmScrGhost = () => {
+      if (ghost){ ghost.remove(); ghost = null; }
+      if ($('scrSlot')) $('scrSlot').classList.remove('over');
+    };
+    stageCleanups.push(rmScrGhost);
+
     if (interactive){
-      const refresh = () => {
-        $('scrSlot').innerHTML = renderSlots();
-        document.querySelectorAll('#scrPool .stile').forEach(b => b.classList.toggle('used', seq.includes(+b.dataset.i)));
-        document.querySelectorAll('#scrSlot .scr-box.filled').forEach(b => {
-          b.onclick = () => { seq[+b.dataset.pos] = -1; Snd.tap(); refresh(); };
-        });
-        const filledCount = seq.filter(v => v !== -1).length;
-        $('sSub').disabled = filledCount !== 4;
-        $('sSub').textContent = filledCount === 4 ? '✓ CHỐT CÂU NGAY!' : '✓ CHỐT CÂU (' + filledCount + '/4)';
-      };
-      document.querySelectorAll('#scrPool .stile').forEach(b => {
-        b.onclick = () => {
-          const ti = +b.dataset.i;
-          const emptyIdx = seq.indexOf(-1);
-          if (emptyIdx === -1 || seq.includes(ti)) return;
-          Snd.tap(); seq[emptyIdx] = ti; refresh();
+      const bindTileDrag = (el, label, onTap, onDropSlot, onDropOut) => {
+        el.onpointerdown = e => {
+          if (locked) return;
+          e.preventDefault();
+          const sx = e.clientX, sy = e.clientY;
+          let dragging = false;
+          const onMove = ev => {
+            if (!dragging && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 8){
+              dragging = true;
+              ghost = document.createElement('div');
+              ghost.className = 'scr-ghost';
+              ghost.textContent = label;
+              document.body.appendChild(ghost);
+            }
+            if (dragging && ghost){
+              ghost.style.left = ev.clientX + 'px';
+              ghost.style.top = ev.clientY + 'px';
+              const slotEl = $('scrSlot');
+              if (slotEl){
+                const r = slotEl.getBoundingClientRect();
+                const inside = ev.clientX >= r.left - 12 && ev.clientX <= r.right + 12 && ev.clientY >= r.top - 12 && ev.clientY <= r.bottom + 12;
+                slotEl.classList.toggle('over', inside);
+              }
+            }
+          };
+          const onUp = ev => {
+            removeEventListener('pointermove', onMove);
+            removeEventListener('pointerup', onUp);
+            removeEventListener('pointercancel', onUp);
+            if (dragging){
+              const slotEl = $('scrSlot');
+              const r = slotEl && slotEl.getBoundingClientRect();
+              const inside = r && ev.clientX >= r.left - 12 && ev.clientX <= r.right + 12 && ev.clientY >= r.top - 12 && ev.clientY <= r.bottom + 12;
+              rmScrGhost();
+              if (inside) onDropSlot && onDropSlot();
+              else onDropOut && onDropOut();
+            } else {
+              onTap && onTap();
+            }
+          };
+          addEventListener('pointermove', onMove);
+          addEventListener('pointerup', onUp);
+          addEventListener('pointercancel', onUp);
         };
+      };
+
+      const refresh = () => {
+        $('scrSlot').innerHTML = seq.length
+          ? seq.map((ti, pos) => '<button type="button" class="stile picked" data-pos="' + pos + '">' + esc(q.tiles[ti]) + '</button>').join('')
+          : '<span class="muted">Kéo hoặc chạm 4 mảnh từ dưới đưa lên đây...</span>';
+        document.querySelectorAll('#scrPool .stile').forEach(b => b.classList.toggle('used', seq.includes(+b.dataset.i)));
+        document.querySelectorAll('#scrSlot .stile').forEach(b => {
+          const pos = +b.dataset.pos;
+          const ti = seq[pos];
+          const removeTile = () => { seq.splice(pos, 1); Snd.tap(); refresh(); };
+          bindTileDrag(b, q.tiles[ti], removeTile, null, removeTile);
+        });
+        $('sSub').disabled = seq.length !== 4;
+        $('sSub').textContent = seq.length === 4 ? '✓ CHỐT CÂU NGAY!' : '✓ CHỐT CÂU (' + seq.length + '/4)';
+      };
+
+      document.querySelectorAll('#scrPool .stile').forEach(b => {
+        const ti = +b.dataset.i;
+        const addTile = () => {
+          if (seq.length >= 4 || seq.includes(ti)) return;
+          Snd.tap(); seq.push(ti); refresh();
+        };
+        bindTileDrag(b, q.tiles[ti], addTile, addTile, null);
       });
-      $('sReset').onclick = () => { seq.fill(-1); Snd.tap(); refresh(); };
+
+      $('sReset').onclick = () => { if (locked) return; seq.length = 0; Snd.tap(); refresh(); };
       $('sSub').onclick = () => {
-        document.querySelectorAll('#scrPool .stile, #scrSlot .scr-box').forEach(b => b.disabled = true);
+        locked = true;
+        document.querySelectorAll('#scrPool .stile, #scrSlot .stile').forEach(b => b.disabled = true);
         $('sReset').disabled = true; $('sSub').disabled = true; $('sSub').textContent = '✓ ĐÃ CHỐT';
         onSubmit([...seq]);
       };
