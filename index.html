@@ -191,6 +191,7 @@ body.host .timer span{font-size:19px}
 @keyframes tpulse{to{transform:scale(1.16)}}
 
 .stage{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:10px 14px}
+.stage > *{flex-shrink:0}
 .qbox{width:100%;max-width:980px;background:rgba(42,13,20,.92);border:1.5px solid rgba(246,196,69,.32);border-radius:18px;padding:clamp(10px,1.6vh,18px) clamp(14px,2.2vw,24px);text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.4)}
 .qcat{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;margin-bottom:4px}
 .qtext{font-size:clamp(16px,2.1vw,24px);font-weight:800;line-height:1.35}
@@ -217,13 +218,17 @@ body.host .vis-card.port{width:min(40vh,280px)}
 .sil-tile{background:linear-gradient(135deg,#4f1522,#2c0a12);border-radius:5px;border:1px solid rgba(246,196,69,.22);display:flex;align-items:center;justify-content:center;font-size:14px;color:rgba(246,196,69,.5);transition:opacity .45s,transform .45s}
 .sil-tile.open{opacity:0;transform:scale(.6);pointer-events:none}
 
-/* R1: Scramble Word Tiles */
-.scr-slot{width:100%;max-width:740px;min-height:58px;background:rgba(28,8,13,.85);border:2px dashed rgba(246,196,69,.45);border-radius:16px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
-.scr-pool{width:100%;max-width:740px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.stile{background:linear-gradient(135deg,#5a1624,#330b14);border:2px solid rgba(246,196,69,.45);color:var(--gold2);border-radius:13px;padding:11px 16px;font-size:clamp(15px,2vw,19px);font-weight:800;transition:transform .12s,opacity .2s}
+/* R1: Scramble Word Tiles (4 numbered drop slots + 6 pool tiles, zero overlap) */
+.scr-slot{width:100%;max-width:740px;background:rgba(28,8,13,.85);border:2px dashed rgba(246,196,69,.45);border-radius:16px;padding:10px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;flex-shrink:0}
+.scr-box{min-height:48px;border:1.5px dashed rgba(246,196,69,.38);border-radius:12px;background:rgba(44,14,22,.5);display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;color:rgba(246,196,69,.5);font-size:14px;font-weight:800;text-align:center;line-height:1.25}
+.scr-box.filled{border-style:solid;border-color:#fff;background:linear-gradient(135deg,#f6c445,#d98a0b);color:#2b1200;cursor:pointer;box-shadow:0 4px 12px rgba(246,196,69,.3)}
+.scr-box .snum{flex:none;width:22px;height:22px;border-radius:50%;background:rgba(246,196,69,.2);color:var(--gold);font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.scr-box.filled .snum{background:rgba(43,18,0,.22);color:#2b1200}
+.scr-pool{width:100%;max-width:740px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;flex-shrink:0}
+.stile{background:linear-gradient(135deg,#5a1624,#330b14);border:2px solid rgba(246,196,69,.45);color:var(--gold2);border-radius:12px;padding:11px 10px;font-size:clamp(13.5px,1.8vw,17.5px);font-weight:800;line-height:1.25;text-align:center;transition:transform .12s,opacity .2s}
 .stile:hover:not(:disabled){transform:translateY(-2px);border-color:#fff}
-.stile.used{opacity:.28;pointer-events:none}
-.stile.picked{background:linear-gradient(135deg,#f6c445,#d98a0b);color:#2b1200;border-color:#fff}
+.stile.used{opacity:.24;pointer-events:none}
+@media (max-width:640px){.scr-slot{padding:8px;gap:6px}.scr-box{min-height:44px;padding:7px 8px;font-size:13px}.stile{padding:9px 8px;font-size:13.5px}}
 
 /* R1: 3x3 Puzzle (Đưa mảnh từ khay dưới lên khung 3x3) */
 .puz-wrap{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%;max-width:920px}
@@ -992,28 +997,28 @@ const QUESTIONS = [
   // 9–12: GHÉP TRANH 9 MẢNH (50s)
   {
     round: 1, type: 'puzzle', time: 50, puzzleKey: 'vangogh',
-    q: 'Ghép 9 mảnh tranh "Đêm Đầy Sao":',
+    q: 'Đưa 9 mảnh bên dưới vào khung theo ảnh mẫu "Đêm Đầy Sao" (nhanh nhất điểm cao nhất):',
     initOrder: [4, 0, 7, 2, 8, 1, 6, 3, 5],
     displayAns: 'Đêm Đầy Sao – Van Gogh',
     exp: 'The Starry Night – Van Gogh'
   },
   {
     round: 1, type: 'puzzle', time: 50, puzzleKey: 'clock2027',
-    q: 'Ghép 9 mảnh Đồng Hồ 2027:',
+    q: 'Đưa 9 mảnh bên dưới vào khung theo ảnh mẫu Đồng Hồ 2027:',
     initOrder: [6, 2, 0, 8, 4, 1, 7, 5, 3],
     displayAns: 'Đồng Hồ Giao Thừa 2027',
     exp: 'Hoàn thiện Đồng Hồ 2027'
   },
   {
     round: 1, type: 'puzzle', time: 50, puzzleKey: 'bridge2027',
-    q: 'Ghép 9 mảnh Cầu Pháo Hoa:',
+    q: 'Đưa 9 mảnh bên dưới vào khung theo ảnh mẫu Cầu Pháo Hoa:',
     initOrder: [5, 1, 8, 3, 0, 6, 2, 7, 4],
     displayAns: 'Cầu Pháo Hoa 2027',
     exp: 'Hoàn thiện Cầu Pháo Hoa 2027'
   },
   {
     round: 1, type: 'puzzle', time: 50, puzzleKey: 'eiffel2027',
-    q: 'Ghép 9 mảnh Tháp Eiffel:',
+    q: 'Đưa 9 mảnh bên dưới vào khung theo ảnh mẫu Tháp Eiffel:',
     initOrder: [7, 3, 1, 5, 8, 2, 0, 6, 4],
     displayAns: 'Tháp Eiffel Đêm Giao Thừa',
     exp: 'Hoàn thiện Tháp Eiffel 2027'
@@ -2034,6 +2039,7 @@ function mountStoneStack(canvas, targetBlocks, onProgress, onComplete){
    ===================================================================== */
 function renderQuestionStage(q, qIdx, interactive, onSubmit, onProgress){
   clearStageEffects();
+  try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {}
   const rm = rMeta(q);
   const roundQs = QUESTIONS.filter(x => x.round === q.round);
   const roundPos = roundQs.indexOf(q) + 1;
@@ -2102,46 +2108,52 @@ function renderQuestionStage(q, qIdx, interactive, onSubmit, onProgress){
         e.preventDefault();
         const v = $('txtIn').value.trim();
         if (!v){ $('txtIn').focus(); return; }
+        $('txtIn').blur();
         $('txtIn').disabled = true; $('txtBtn').disabled = true; $('txtBtn').textContent = '✓ ĐÃ GỬI';
         onSubmit(v);
       };
-      setTimeout(() => { try { $('txtIn').focus(); } catch (e) {} }, 120);
     }
   }
 
-  // --- 2. SCRAMBLE (Lái vần / Xếp từ bẫy) ---
+  // --- 2. SCRAMBLE (Lái vần / Xếp từ 4 ô tương ứng, không đè chữ) ---
   else if (q.type === 'scramble'){
-    const seq = [];
+    const seq = [-1, -1, -1, -1]; // 4 numbered slots (0..3)
+    const renderSlots = () => seq.map((ti, pos) =>
+      ti !== -1
+        ? '<button type="button" class="scr-box filled" data-pos="' + pos + '"><span class="snum">' + (pos + 1) + '</span><span>' + esc(q.tiles[ti]) + '</span></button>'
+        : '<div class="scr-box"><span class="snum">' + (pos + 1) + '</span><span>Ô số ' + (pos + 1) + '</span></div>'
+    ).join('');
+
     $('stage').innerHTML = head +
-      '<div class="scr-slot" id="scrSlot"><span class="muted">Chạm 4 mảnh bên dưới để ghép câu hoàn chỉnh...</span></div>' +
+      '<div class="scr-slot" id="scrSlot">' + renderSlots() + '</div>' +
       '<div class="scr-pool" id="scrPool">' + q.tiles.map((t, i) =>
-        '<button class="stile" data-i="' + i + '"' + (!interactive ? ' disabled' : '') + '>' + esc(t) + '</button>'
+        '<button type="button" class="stile" data-i="' + i + '"' + (!interactive ? ' disabled' : '') + '>' + esc(t) + '</button>'
       ).join('') + '</div>' +
       (interactive ? '<div class="oacts" id="sActs"><button class="btn ghost small" id="sReset">↺ Xếp lại</button><button class="btn gold" id="sSub" disabled>✓ CHỐT CÂU (0/4)</button></div>' : '') +
       '<div id="revViz"></div>';
 
     if (interactive){
       const refresh = () => {
-        $('scrSlot').innerHTML = seq.length
-          ? seq.map((ti, pos) => '<button class="stile picked" data-pos="' + pos + '">' + (pos + 1) + '. ' + esc(q.tiles[ti]) + '</button>').join('')
-          : '<span class="muted">Chạm 4 mảnh bên dưới để ghép câu hoàn chỉnh...</span>';
+        $('scrSlot').innerHTML = renderSlots();
         document.querySelectorAll('#scrPool .stile').forEach(b => b.classList.toggle('used', seq.includes(+b.dataset.i)));
-        document.querySelectorAll('#scrSlot .stile').forEach(b => {
-          b.onclick = () => { seq.splice(+b.dataset.pos, 1); Snd.tap(); refresh(); };
+        document.querySelectorAll('#scrSlot .scr-box.filled').forEach(b => {
+          b.onclick = () => { seq[+b.dataset.pos] = -1; Snd.tap(); refresh(); };
         });
-        $('sSub').disabled = seq.length !== 4;
-        $('sSub').textContent = seq.length === 4 ? '✓ CHỐT CÂU NGAY!' : '✓ CHỐT CÂU (' + seq.length + '/4)';
+        const filledCount = seq.filter(v => v !== -1).length;
+        $('sSub').disabled = filledCount !== 4;
+        $('sSub').textContent = filledCount === 4 ? '✓ CHỐT CÂU NGAY!' : '✓ CHỐT CÂU (' + filledCount + '/4)';
       };
       document.querySelectorAll('#scrPool .stile').forEach(b => {
         b.onclick = () => {
           const ti = +b.dataset.i;
-          if (seq.length >= 4 || seq.includes(ti)) return;
-          Snd.tap(); seq.push(ti); refresh();
+          const emptyIdx = seq.indexOf(-1);
+          if (emptyIdx === -1 || seq.includes(ti)) return;
+          Snd.tap(); seq[emptyIdx] = ti; refresh();
         };
       });
-      $('sReset').onclick = () => { seq.length = 0; refresh(); };
+      $('sReset').onclick = () => { seq.fill(-1); Snd.tap(); refresh(); };
       $('sSub').onclick = () => {
-        document.querySelectorAll('#scrPool .stile, #scrSlot .stile').forEach(b => b.disabled = true);
+        document.querySelectorAll('#scrPool .stile, #scrSlot .scr-box').forEach(b => b.disabled = true);
         $('sReset').disabled = true; $('sSub').disabled = true; $('sSub').textContent = '✓ ĐÃ CHỐT';
         onSubmit([...seq]);
       };
@@ -2162,7 +2174,6 @@ function renderQuestionStage(q, qIdx, interactive, onSubmit, onProgress){
           '<div class="puz-ref"><div style="font-size:11px;color:var(--gold);font-weight:800;margin-bottom:3px">ẢNH MẪU</div>' + puzzleFullSVG(q) + '</div>' +
           '<div class="puz-grid" id="puzGrid"></div>' +
           '<div class="puz-tray-box"><div class="puz-tray" id="puzTray"></div></div>' +
-          '<div class="puz-how">💡 <b>Cách chơi:</b> Kéo (hoặc chạm) các mảnh ảnh chưa xếp lên đúng ô 1–9 theo ảnh mẫu</div>' +
         '</div>' +
         (IS_HOST ? '<div class="live-feed" id="liveFeed"><h4>⚡ Tiến độ trực tiếp</h4><div class="muted" style="font-size:13px">Đang chờ người chơi ghép...</div></div>' : '') +
       '</div><div id="revViz"></div>';
@@ -2389,10 +2400,10 @@ function renderQuestionStage(q, qIdx, interactive, onSubmit, onProgress){
         e.preventDefault();
         const raw = $('numIn').value.trim();
         if (raw === '' || isNaN(+raw)){ $('numIn').focus(); return; }
+        $('numIn').blur();
         $('numIn').disabled = true; $('numBtn').disabled = true; $('numBtn').textContent = '✓ ĐÃ CHỐT: ' + raw;
         onSubmit(parseInt(raw, 10));
       };
-      setTimeout(() => { try { $('numIn').focus(); } catch (e) {} }, 120);
     }
   }
 
@@ -2984,16 +2995,11 @@ function hostLaunchQuestion(){
 }
 
 function evaluateAnswer(q, ansObj, prevStreak, crowdWinners){
-  const rm = rMeta(q);
-  const base = Math.round(100 * rm.mult);
-  const maxSpd = Math.round(50 * rm.mult);
+  const base = 100;
+  const maxSpd = 100;
   if (!ansObj) return {ok: false, pts: 0, newStreak: 0};
-  const spd = Math.round((q.time * 1000 - ansObj.ms) / (q.time * 1000) * maxSpd);
-  const winPts = () => {
-    const ns = prevStreak + 1;
-    const bonus = ns >= 2 ? Math.min(80, (ns - 1) * 20) : 0;
-    return {ok: true, pts: base + spd + bonus, newStreak: ns};
-  };
+  const spd = Math.max(0, Math.round((q.time * 1000 - ansObj.ms) / (q.time * 1000) * maxSpd));
+  const winPts = () => ({ok: true, pts: base + spd, newStreak: 0});
 
   if (q.type === 'rebus' || q.type === 'sketch' || q.type === 'silhouette' || q.type === 'keyword'){
     const nv = normText(ansObj.val);
@@ -3104,12 +3110,11 @@ function rowsHTML(top, isFinal){
     }
     const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : (i + 1);
     const mv = p.dr > 0 ? '<span class="mv up">▲ +' + p.dr + '</span>' : p.dr < 0 ? '<span class="mv dn">▼ ' + p.dr + '</span>' : '<span class="mv fl">•</span>';
-    const st = p.st >= 2 ? '<span class="st">🔥x' + p.st + '</span>' : '';
     const gn = !isFinal && p.lg > 0 ? '<span class="gain">+' + p.lg + '</span>' : '';
     const prz = isFinal ? '<span class="prz' + (six ? ' zero' : '') + '">🎁 ' + PRIZES[i] + '</span>' : '';
     h += '<div class="row' + (i===0?' r1':i===1?' r2':i===2?' r3':'') + (six?' r6':'') + '" style="animation-delay:' + (i * .07) + 's">' +
       '<span class="rk">' + medal + '</span><span class="av">' + p.av + '</span>' +
-      '<div class="nmwrap"><span class="nm">' + esc(p.name) + (isFinal && six ? '<span class="leu">😝</span>' : '') + '</span>' + mv + st + gn + '</div>' +
+      '<div class="nmwrap"><span class="nm">' + esc(p.name) + (isFinal && six ? '<span class="leu">😝</span>' : '') + '</span>' + mv + gn + '</div>' +
       '<span class="pt">' + p.s + '</span>' + prz + '</div>';
   }
   return h;
@@ -3277,7 +3282,7 @@ function playerMsg(m){
     show('pWait');
     $('wTitle').textContent = '🏆 Bảng Xếp Hạng';
     $('wStats').style.display = 'flex';
-    $('wStats').innerHTML = '<span>Hạng <b>#' + me.r + '</b></span><span>Điểm <b>' + me.s + '</b></span>' + (me.st >= 2 ? '<span>🔥 <b>x' + me.st + '</b></span>' : '');
+    $('wStats').innerHTML = '<span>Hạng <b>#' + me.r + '</b></span><span>Điểm <b>' + me.s + '</b></span>';
     $('wMsg').textContent = 'Ngước lên màn hình lớn xem Top 5 Rước Lộc nhé!';
   }
   else if (m.phase === 'end' && lastPhase !== 'end'){
@@ -3299,8 +3304,7 @@ function pStartQ(m, alreadyAns){
   P.idx = m.idx; P.qid = m.qid; P.picked = alreadyAns ? '__rejoined__' : null; P.startAt = performance.now() - elapsed;
   show('game');
   $('pill').innerHTML = '⭐ <b>' + P.score + '</b>';
-  $('streak').classList.toggle('on', P.streak >= 2);
-  $('streak').textContent = '🔥 x' + P.streak;
+  $('streak').classList.remove('on');
 
   renderQuestionStage(q, m.idx, !alreadyAns,
     val => {
@@ -3354,8 +3358,7 @@ function pReveal(m, me){
   if (P.idx !== m.idx){ P.idx = m.idx; renderQuestionStage(q, m.idx, false, () => {}); show('game'); }
   P.score = me.s; P.streak = me.st;
   $('pill').innerHTML = '⭐ <b>' + P.score + '</b>';
-  $('streak').classList.toggle('on', P.streak >= 2);
-  $('streak').textContent = '🔥 x' + P.streak;
+  $('streak').classList.remove('on');
   renderRevealOverlay(q, m.stats);
 
   const g = me.lg || 0;
