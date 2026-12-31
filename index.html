@@ -381,6 +381,11 @@ body.host .msg{font-size:16.5px}
 .bwrap{width:100%;max-width:780px;display:flex;flex-direction:column;gap:12px;text-align:center}
 .bwrap h2{margin:0;font-size:clamp(30px,5.5vw,56px);font-weight:900;color:var(--gold2)}
 .rows{display:flex;flex-direction:column;gap:8px;margin:4px 0}
+.rows.top10{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:860px){
+  .bwrap.wide{max-width:1120px}
+  .rows.top10{grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:10px 14px}
+}
 .row{display:flex;align-items:center;gap:12px;background:rgba(42,13,20,.92);border:1.5px solid var(--line);border-radius:16px;padding:9px 16px;text-align:left;animation:slide .42s ease-out both}
 .row.r1{border-color:var(--gold);background:linear-gradient(90deg,rgba(246,196,69,.26),rgba(42,13,20,.95))}
 .row.r2{border-color:#cbd5e1}
@@ -497,7 +502,9 @@ body.host .msg{font-size:16.5px}
   body.host .msg{font-size:20px}
   body.host .bottom .btn{font-size:18px;padding:13px 26px}
   body.host .bwrap{max-width:960px}
-  body.host .row{padding:14px 22px}
+  body.host .bwrap.wide{max-width:1180px}
+  body.host .row{padding:12px 20px}
+  body.host .rows.top10 .row{padding:11px 18px}
   body.host .nm{font-size:22px;max-width:360px}
   body.host .pt{font-size:26px}
 }
@@ -3048,7 +3055,7 @@ function hostState(){
     t: 'state', phase: H.phase, idx: H.idx, qid: H.qid, n: H.order.length, rem,
     stats: H.phase === 'reveal' ? H.stats : null,
     rank: rk.map((p, i) => ({id: p.id, r: i + 1, s: p.score, c: p.correct, st: p.streak, lg: p.lastGain, dr: p.deltaRank, a: H.phase === 'q' ? !!p.ans[H.idx] : false})),
-    top: rk.slice(0, 7).map(p => ({name: p.name, av: p.av, s: p.score, st: p.streak, lg: p.lastGain, dr: p.deltaRank}))
+    top: rk.slice(0, 10).map(p => ({name: p.name, av: p.av, s: p.score, st: p.streak, lg: p.lastGain, dr: p.deltaRank}))
   };
 }
 function hostBroadcast(){ send(hostState()); }
@@ -3260,9 +3267,10 @@ function hostReveal(){
 }
 
 function rowsHTML(top, isFinal){
+  const limit = isFinal ? 7 : 10;
   let h = '';
-  for (let i = 0; i < 7; i++){
-    const p = top[i], lastZero = i === 6;
+  for (let i = 0; i < limit; i++){
+    const p = top[i], lastZero = isFinal && i === 6;
     const prz = isFinal ? '<span class="prz' + (lastZero ? ' zero' : '') + '">' + (lastZero ? '😝 ' : '🎁 ') + PRIZES[i] + '</span>' : '';
     if (!p){
       h += '<div class="row empty' + (lastZero ? ' r7' : '') + '"><span class="rk">' + (i+1) + '</span><span class="av">·</span><div class="nmwrap"><span class="nm muted">Chưa có</span></div><span class="pt">—</span>' + prz + '</div>';
@@ -3271,9 +3279,9 @@ function rowsHTML(top, isFinal){
     const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : (i + 1);
     const mv = p.dr > 0 ? '<span class="mv up">▲ +' + p.dr + '</span>' : p.dr < 0 ? '<span class="mv dn">▼ ' + p.dr + '</span>' : '<span class="mv fl">•</span>';
     const gn = !isFinal && p.lg > 0 ? '<span class="gain">+' + p.lg + '</span>' : '';
-    h += '<div class="row' + (i===0?' r1':i===1?' r2':i===2?' r3':'') + (lastZero?' r7':'') + '" style="animation-delay:' + (i * .07) + 's">' +
+    h += '<div class="row' + (i===0?' r1':i===1?' r2':i===2?' r3':'') + (lastZero?' r7':'') + '" style="animation-delay:' + (i * .06) + 's">' +
       '<span class="rk">' + medal + '</span><span class="av">' + p.av + '</span>' +
-      '<div class="nmwrap"><span class="nm">' + esc(p.name) + (isFinal && lastZero ? '<span class="leu">😝</span>' : '') + '</span>' + mv + gn + '</div>' +
+      '<div class="nmwrap"><span class="nm">' + esc(p.name) + (lastZero ? '<span class="leu">😝</span>' : '') + '</span>' + mv + gn + '</div>' +
       '<span class="pt">' + p.s + '</span>' + prz + '</div>';
   }
   return h;
@@ -3287,7 +3295,9 @@ function hostBoard(betweenRounds){
   const roundQs = QUESTIONS.filter(x => x.round === q.round);
   const roundPos = roundQs.indexOf(q) + 1;
   $('bKick').textContent = betweenRounds ? 'KẾT THÚC ROUND ' + q.round + ' · ' + rMeta(q).name : 'ROUND ' + q.round + ' · SAU CÂU ' + roundPos + '/' + roundQs.length;
-  $('bTitle').textContent = '🏆 TOP 6 RƯỚC LỘC';
+  $('bTitle').textContent = '🏆 BẢNG XẾP HẠNG TOP 10';
+  $('board').querySelector('.bwrap').classList.add('wide');
+  $('rows').className = 'rows top10';
   $('rows').innerHTML = rowsHTML(hostState().top, false);
   $('bMine').textContent = '';
   $('bBar').innerHTML =
@@ -3302,6 +3312,8 @@ function hostFinal(){
   show('board');
   $('bKick').textContent = 'CHUNG CUỘC ĐẠI CHIẾN CHÀO 2027';
   $('bTitle').textContent = '🏆 VINH DANH TOP 6 RƯỚC LỘC';
+  $('board').querySelector('.bwrap').classList.remove('wide');
+  $('rows').className = 'rows';
   $('rows').innerHTML = rowsHTML(hostState().top, true);
   $('bMine').textContent = 'Chúc mừng năm mới 2027 — Bùng Nổ, Bứt Phá, Vạn Sự Như Ý!';
   $('bBar').innerHTML = '<button class="btn gold big" id="bReplay">🔄 Chơi lại từ đầu</button>';
@@ -3442,7 +3454,7 @@ function playerMsg(m){
     $('wTitle').textContent = '🏆 Bảng Xếp Hạng';
     $('wStats').style.display = 'flex';
     $('wStats').innerHTML = '<span>Hạng <b>#' + me.r + '</b></span><span>Điểm <b>' + me.s + '</b></span>';
-    $('wMsg').textContent = 'Ngước lên màn hình lớn xem Top 6 Rước Lộc nhé!';
+    $('wMsg').textContent = 'Ngước lên màn hình lớn xem Bảng Xếp Hạng Top 10 nhé!';
   }
   else if (m.phase === 'end' && lastPhase !== 'end'){
     clearStageEffects();
